@@ -22,11 +22,23 @@ let mapOffsetX = 0;
 let mapOffsetY = 0;
 let dragStart = null;
 
-const categoryLabels = {
-  food: "Food & drink",
-  heritage: "Heritage",
-  outdoors: "Outdoors"
+const categoryLabels = { food: "Food & drink", heritage: "Heritage", outdoors: "Outdoors" };
+const categoryLabelsHi = { food: "खाना-पीना", heritage: "विरासत", outdoors: "घूमने की जगहें" };
+const placeHindi = {
+  "kishore-sagar": {name:"किशोर सागर तालाब", area:"किशोर सागर, गुमानपुरा", teaser:"कोटा की जानी-पहचानी झील किनारे की जगह। जगमंदिर के नज़ारे, शाम की सैर और पास की KST चौपाटी।"},
+  "jagmandir-palace": {name:"जगमंदिर पैलेस", area:"किशोर सागर", teaser:"झील के बीच बना महल, जो किशोर सागर की पहचान है। कोटा के शाही अतीत की एक खूबसूरत झलक।"},
+  "garh-palace": {name:"गढ़ पैलेस", area:"पुराना कोटा", teaser:"कोटा के शासकों, कला और खास स्थापत्य से जुड़ा ऐतिहासिक महल परिसर।"},
+  "chambal-riverfront": {name:"कोटा रिवरफ्रंट", area:"चंबल नदी", teaser:"चंबल किनारे बने भव्य स्मारकों, नक्काशीदार स्थापत्य और नदी के नज़ारों को करीब से देखें।", story:"चंबल नदी के किनारे बना यह सार्वजनिक स्थल अपनी भव्य वास्तुकला और नदी के किनारे बने रास्तों के लिए जाना जाता है। यहाँ की तस्वीरों में सूर्यास्त के समय एक सुंदर मीनार और पत्थर की वास्तुकला से घिरा सीढ़ीनुमा जल-स्थल दिखाई देता है।"},
+  "seven-wonders-park": {name:"सेवन वंडर्स पार्क", area:"किशोर सागर", teaser:"झील किनारे बना पार्क, जहाँ दुनिया की मशहूर इमारतों की छोटी प्रतिकृतियाँ और फोटो लेने लायक नज़ारे मिलते हैं।"},
+  "kota-kachori": {name:"कोटा कचौरी ट्रेल", area:"शहर के अलग-अलग हिस्सों में", teaser:"कोटा के स्वाद की एक खोज: स्थानीय कचौरी, उनकी फिलिंग और नाश्ते की पसंदीदा दुकानों की कहानी।"}
 };
+function localPlace(place, field) {
+  const hi = placeHindi[place.id];
+  return window.tceLanguage?.() === "hi" && hi?.[field] ? hi[field] : place[field];
+}
+function categoryLabel(category) {
+  return window.tceLanguage?.() === "hi" ? (categoryLabelsHi[category] || "खोजें") : (categoryLabels[category] || "Discover");
+}
 const pinColors = { food: "#d58b55", heritage: "#b68b5c", outdoors: "#718c7d" };
 
 function createPlaceCard(place, index) {
@@ -51,27 +63,27 @@ function createPlaceCard(place, index) {
   number.textContent = String(index + 1).padStart(2, "0");
   const symbol = document.createElement("span");
   symbol.className = "place-symbol";
-  symbol.textContent = place.symbol || "✳";
+  symbol.textContent = (place.symbol === "✳" || place.symbol === "✺") ? "◆" : (place.symbol || "◆");
   symbol.setAttribute("aria-hidden", "true");
   const category = document.createElement("span");
   category.className = "place-category";
-  category.textContent = categoryLabels[place.category] || "Discover";
+  category.textContent = categoryLabel(place.category);
   artwork.append(number, symbol, category);
 
   const info = document.createElement("div");
   info.className = "place-info";
   const title = document.createElement("h3");
-  title.textContent = place.name;
+  title.textContent = localPlace(place, "name") || place.name;
   const area = document.createElement("p");
   area.className = "place-area";
-  area.textContent = place.area || "Kota, Rajasthan";
+  area.textContent = localPlace(place, "area") || place.area || "Kota, Rajasthan";
   const story = document.createElement("p");
   story.className = "place-story";
-  story.textContent = place.teaser;
+  story.textContent = localPlace(place, "teaser") || place.teaser;
   const link = document.createElement("a");
   link.className = "place-link";
   link.href = `place.html?id=${encodeURIComponent(place.id)}`;
-  link.textContent = "Read the story ↗";
+  link.textContent = window.tceT("readStory", "Read the story ↗");
   link.setAttribute("aria-label", `Read the guide to ${place.name}`);
   info.append(title, area, story, link);
   article.append(artwork, info);
@@ -85,10 +97,10 @@ function selectMapPlace(place) {
     pin.classList.toggle("is-selected", selected);
     pin.setAttribute("aria-pressed", String(selected));
   });
-  mapPanel.category.textContent = categoryLabels[place.category] || "DISCOVER";
-  mapPanel.title.textContent = place.name;
-  mapPanel.area.textContent = place.area || "Kota, Rajasthan";
-  mapPanel.teaser.textContent = place.teaser;
+  mapPanel.category.textContent = categoryLabel(place.category);
+  mapPanel.title.textContent = localPlace(place, "name") || place.name;
+  mapPanel.area.textContent = localPlace(place, "area") || place.area || "Kota, Rajasthan";
+  mapPanel.teaser.textContent = localPlace(place, "teaser") || place.teaser;
   if (place.images?.cover) {
     mapPanel.image.src = place.images.cover;
     mapPanel.image.alt = `${place.name} — featured photograph`;
@@ -101,7 +113,7 @@ function selectMapPlace(place) {
     mapPanel.image.removeAttribute("src");
   }
   mapPanel.link.href = `place.html?id=${encodeURIComponent(place.id)}`;
-  mapPanel.link.textContent = "Read the story ↗";
+  mapPanel.link.textContent = window.tceT("mapRead", "Read the story ↗");
 }
 
 function renderMap() {
@@ -119,7 +131,7 @@ function renderMap() {
     pin.setAttribute("aria-label", `Show ${place.name} on the map`);
     pin.setAttribute("aria-pressed", "false");
     const symbol = document.createElement("span");
-    symbol.textContent = place.symbol || "✳";
+    symbol.textContent = (place.symbol === "✳" || place.symbol === "✺") ? "◆" : (place.symbol || "◆");
     symbol.setAttribute("aria-hidden", "true");
     pin.append(symbol);
     pin.addEventListener("click", () => selectMapPlace(place));
@@ -180,14 +192,14 @@ function renderPlaces() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const filtered = places.filter(place => {
     const matchesCategory = activeFilter === "all" || place.category === activeFilter;
-    const searchable = `${place.name} ${place.area} ${place.teaser} ${place.category}`.toLocaleLowerCase();
+    const searchable = `${place.name} ${place.area} ${place.teaser} ${place.category} ${localPlace(place, "name") || ""} ${localPlace(place, "teaser") || ""}`.toLocaleLowerCase();
     return matchesCategory && searchable.includes(query);
   });
   grid.replaceChildren();
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
-    empty.textContent = "No places match that search just yet. Try another word or category.";
+    empty.textContent = window.tceT("noResults", "No places match that search just yet. Try another word or category.");
     grid.append(empty);
     return;
   }
@@ -236,4 +248,7 @@ async function initialise() {
     console.error(error);
   }
 }
+document.addEventListener("tce-language-change", () => { if (places.length) { renderPlaces(); if (selectedMapPlace) selectMapPlace(selectedMapPlace); } });
+const cityShare = document.querySelector("#share-city");
+if (cityShare) cityShare.href = "https://wa.me/?text=" + encodeURIComponent("Kota sirf coaching institutes nahi hai! Is sheher ke hidden corners, local food aur beautiful spots discover karo. Explore The City Edit: " + window.location.origin);
 initialise();
