@@ -12,6 +12,10 @@
     "mapPosition": {
       "x": 57,
       "y": 39
+    },
+    "images": {
+      "cover": "assets/images/places/kota/kishor-sagar/cover.jpeg",
+      "gallery": []
     }
   },
   {
@@ -27,6 +31,10 @@
     "mapPosition": {
       "x": 52,
       "y": 34
+    },
+    "images": {
+      "cover": "assets/images/places/kota/jagmandir-palace/cover.jpeg",
+      "gallery": []
     }
   },
   {
@@ -42,6 +50,10 @@
     "mapPosition": {
       "x": 39,
       "y": 53
+    },
+    "images": {
+      "cover": "assets/images/places/kota/garh-palace/cover.jpeg",
+      "gallery": []
     }
   },
   {
@@ -79,6 +91,10 @@
     "mapPosition": {
       "x": 62,
       "y": 45
+    },
+    "images": {
+      "cover": "assets/images/places/kota/seven-wonders-park/cover.jpeg",
+      "gallery": []
     }
   },
   {
@@ -94,6 +110,10 @@
     "mapPosition": {
       "x": 31,
       "y": 30
+    },
+    "images": {
+      "cover": "assets/images/places/kota/kota-kachori/cover.jpeg",
+      "gallery": []
     }
   }
 ]
