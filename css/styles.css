@@ -245,7 +245,7 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
 
 
 /* Immersive map interactions */
-.map-canvas { min-height: 570px; cursor: grab; touch-action: pan-y; }
+.map-canvas { min-height: 570px; cursor: grab; touch-action: none; }
 .map-canvas.is-dragging { cursor: grabbing; }
 .map-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; transition: transform .28s cubic-bezier(.2,.75,.25,1); }
 .map-canvas.is-dragging .map-world { transition: none; }
@@ -260,6 +260,7 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
 .map-hint { position: absolute; z-index: 5; left: 20px; bottom: 18px; padding: 8px 10px; background: rgba(247,245,239,.86); color: #77796f; font-size: 7px; font-weight: 700; letter-spacing: 1.2px; pointer-events: none; }
 .map-legend { z-index: 5; }
 .map-panel-image-wrap { width: 100%; height: 128px; margin-top: 16px; overflow: hidden; background: #e9e8df; }
+.map-panel-image-wrap[hidden] { display: none; }
 .map-panel-image { display: block; width: 100%; height: 100%; object-fit: cover; animation: panel-image-in .35s ease both; }
 @keyframes panel-image-in { from { opacity: .3; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
 .map-place-panel h3 { margin-top: 8px; }
