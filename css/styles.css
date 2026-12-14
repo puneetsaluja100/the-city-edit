@@ -304,3 +304,20 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
 .ticker-separator { display:inline-block; width:5px; height:5px; margin:0 18px 2px; border-radius:50%; background:currentColor; vertical-align:middle; opacity:.65; }
 .map-pin { font-size:0; }
 .map-pin::after { rotate:45deg; }
+
+
+/* Proper Devanagari shaping and spacing when Hindi is selected */
+html[lang="hi"] body,
+html[lang="hi"] button,
+html[lang="hi"] input {
+  font-family: "Noto Sans Devanagari", sans-serif;
+  letter-spacing: normal;
+}
+html[lang="hi"] :is(h1, h2, h3, .map-place-panel h3, .art-caption strong) {
+  font-family: "Noto Serif Devanagari", serif;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+html[lang="hi"] :is(p, a, button, span, label, small, .eyebrow, .section-description, .hero-intro, .place-story, .map-panel-teaser) {
+  letter-spacing: normal;
+}
