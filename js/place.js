@@ -1,5 +1,14 @@
 const content = document.querySelector("#place-content");
 const categoryLabels = { food: "Food & drink", heritage: "Heritage", outdoors: "Outdoors" };
+const placeHindi = {
+  "kishore-sagar":{name:"किशोर सागर तालाब",area:"किशोर सागर, गुमानपुरा",teaser:"कोटा की जानी-पहचानी झील किनारे की जगह। जगमंदिर के नज़ारे, शाम की सैर और पास की KST चौपाटी।"},
+  "jagmandir-palace":{name:"जगमंदिर पैलेस",area:"किशोर सागर",teaser:"झील के बीच बना महल, जो किशोर सागर की पहचान है। कोटा के शाही अतीत की एक खूबसूरत झलक।"},
+  "garh-palace":{name:"गढ़ पैलेस",area:"पुराना कोटा",teaser:"कोटा के शासकों, कला और खास स्थापत्य से जुड़ा ऐतिहासिक महल परिसर।"},
+  "chambal-riverfront":{name:"कोटा रिवरफ्रंट",area:"चंबल नदी",teaser:"चंबल किनारे बने भव्य स्मारकों, नक्काशीदार स्थापत्य और नदी के नज़ारों को करीब से देखें।",story:"चंबल नदी के किनारे बना यह सार्वजनिक स्थल अपनी भव्य वास्तुकला और नदी के किनारे बने रास्तों के लिए जाना जाता है।"},
+  "seven-wonders-park":{name:"सेवन वंडर्स पार्क",area:"किशोर सागर",teaser:"झील किनारे बना पार्क, जहाँ दुनिया की मशहूर इमारतों की छोटी प्रतिकृतियाँ और फोटो लेने लायक नज़ारे मिलते हैं।"},
+  "kota-kachori":{name:"कोटा कचौरी ट्रेल",area:"शहर के अलग-अलग हिस्सों में",teaser:"कोटा के स्वाद की एक खोज: स्थानीय कचौरी, उनकी फिलिंग और नाश्ते की पसंदीदा दुकानों की कहानी।"}
+};
+function localPlace(place, field) { return window.tceLanguage?.() === "hi" && placeHindi[place.id]?.[field] ? placeHindi[place.id][field] : place[field]; }
 
 function addText(tag, className, value, parent) {
   const element = document.createElement(tag);
@@ -23,7 +32,7 @@ function addAction(label, href, className, parent, external = false) {
 }
 
 function renderPlace(place) {
-  const displayName = window.tceLanguage?.() === "hi" ? ({ "kishore-sagar":"किशोर सागर तालाब","jagmandir-palace":"जगमंदिर पैलेस","garh-palace":"गढ़ पैलेस","chambal-riverfront":"कोटा रिवरफ्रंट","seven-wonders-park":"सेवन वंडर्स पार्क","kota-kachori":"कोटा कचौरी ट्रेल" }[place.id] || place.name) : place.name;
+  const displayName = localPlace(place, "name") || place.name;
   document.title = `${displayName} — The City Edit`;
   const hero = document.createElement("section");
   hero.className = "detail-hero";
@@ -47,33 +56,18 @@ function renderPlace(place) {
   heading.className = "detail-heading";
   addText("p", "eyebrow", categoryLabels[place.category] || "A local find", heading);
   addText("h1", "", displayName, heading);
-  addText("p", "detail-area", place.area || "Kota, Rajasthan", heading);
-  addText("p", "detail-teaser", place.teaser || "", heading);
+  addText("p", "detail-area", localPlace(place, "area") || place.area || "Kota, Rajasthan", heading);
+  addText("p", "detail-teaser", localPlace(place, "teaser") || place.teaser || "", heading);
 
   const actions = document.createElement("div");
   actions.className = "detail-actions";
   addAction("Open in Google Maps ↗", place.mapsUrl, "button button-dark", actions, true);
   const share = document.createElement("a");
   share.className = "button button-outline";
-  share.type = "button";
   share.textContent = window.tceT ? window.tceT("sharePlace", "Share on WhatsApp ↗") : "Share on WhatsApp ↗";
   share.href = "https://wa.me/?text=" + encodeURIComponent("Kota ki ek aur khaas jagah discover karo — " + displayName + ". Iski story aur details dekho on The City Edit: " + window.location.href);
   share.target = "_blank";
   share.rel = "noopener noreferrer";
-  share.addEventListener("click", async (event) => { event.preventDefault(); window.open(share.href, "_blank", "noopener"); return; /*
-    const shareData = { title: place.name, text: `Discover ${place.name} with The City Edit`, url: window.location.href };
-    try {
-      if (navigator.share) await navigator.share(shareData);
-      else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(window.location.href);
-        share.textContent = "Link copied ✓";
-      } else {
-        window.prompt("Copy this link", window.location.href);
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") console.error("Could not share this place", error);
-    }
-  }); */
   actions.append(share);
   heading.append(actions);
   hero.append(imageWrap, heading);
