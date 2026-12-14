@@ -1,20 +1,29 @@
 const grid = document.querySelector("#places-grid");
 const searchInput = document.querySelector("#place-search");
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
+const mapMarkers = document.querySelector("#map-markers");
+const mapPanel = {
+  category: document.querySelector("#map-panel-category"),
+  title: document.querySelector("#map-panel-title"),
+  area: document.querySelector("#map-panel-area"),
+  teaser: document.querySelector("#map-panel-teaser"),
+  link: document.querySelector("#map-panel-link")
+};
 
 let places = [];
 let activeFilter = "all";
+let selectedMapPlace = null;
 
 const categoryLabels = {
   food: "Food & drink",
   heritage: "Heritage",
   outdoors: "Outdoors"
 };
+const pinColors = { food: "#d58b55", heritage: "#b68b5c", outdoors: "#718c7d" };
 
 function createPlaceCard(place, index) {
   const article = document.createElement("article");
   article.className = "place-card";
-
   const artwork = document.createElement("div");
   artwork.className = `place-art ${place.category}`;
 
@@ -24,10 +33,7 @@ function createPlaceCard(place, index) {
     cover.src = place.images.cover;
     cover.alt = `${place.name} — photo`;
     cover.loading = "lazy";
-    cover.onerror = () => {
-      cover.remove();
-      artwork.classList.remove("has-image");
-    };
+    cover.onerror = () => { cover.remove(); artwork.classList.remove("has-image"); };
     artwork.classList.add("has-image");
     artwork.append(cover);
   }
@@ -35,76 +41,117 @@ function createPlaceCard(place, index) {
   const number = document.createElement("span");
   number.className = "place-number";
   number.textContent = String(index + 1).padStart(2, "0");
-
   const symbol = document.createElement("span");
   symbol.className = "place-symbol";
   symbol.textContent = place.symbol || "✳";
   symbol.setAttribute("aria-hidden", "true");
-
   const category = document.createElement("span");
   category.className = "place-category";
   category.textContent = categoryLabels[place.category] || "Discover";
-
   artwork.append(number, symbol, category);
 
   const info = document.createElement("div");
   info.className = "place-info";
-
   const title = document.createElement("h3");
   title.textContent = place.name;
-
   const area = document.createElement("p");
   area.className = "place-area";
   area.textContent = place.area || "Kota, Rajasthan";
-
   const story = document.createElement("p");
   story.className = "place-story";
   story.textContent = place.teaser;
-
   const link = document.createElement("a");
   link.className = "place-link";
   link.href = `place.html?id=${encodeURIComponent(place.id)}`;
   link.textContent = "Read the story ↗";
   link.setAttribute("aria-label", `Read the guide to ${place.name}`);
-
   info.append(title, area, story, link);
   article.append(artwork, info);
   return article;
 }
 
+function selectMapPlace(place) {
+  selectedMapPlace = place;
+  mapMarkers.querySelectorAll(".map-pin").forEach(pin => {
+    const selected = pin.dataset.placeId === place.id;
+    pin.classList.toggle("is-selected", selected);
+    pin.setAttribute("aria-pressed", String(selected));
+  });
+  mapPanel.category.textContent = categoryLabels[place.category] || "DISCOVER";
+  mapPanel.title.textContent = place.name;
+  mapPanel.area.textContent = place.area || "Kota, Rajasthan";
+  mapPanel.teaser.textContent = place.teaser;
+  mapPanel.link.href = `place.html?id=${encodeURIComponent(place.id)}`;
+  mapPanel.link.textContent = "Read the story ↗";
+}
+
+function renderMap() {
+  mapMarkers.replaceChildren();
+  places.forEach(place => {
+    if (!place.mapPosition) return;
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = "map-pin";
+    pin.dataset.placeId = place.id;
+    pin.style.left = `${place.mapPosition.x}%`;
+    pin.style.top = `${place.mapPosition.y}%`;
+    pin.style.setProperty("--pin-color", pinColors[place.category] || "#718c7d");
+    pin.title = place.name;
+    pin.setAttribute("aria-label", `Show ${place.name} on the map`);
+    pin.setAttribute("aria-pressed", "false");
+    const symbol = document.createElement("span");
+    symbol.textContent = place.symbol || "✳";
+    symbol.setAttribute("aria-hidden", "true");
+    pin.append(symbol);
+    pin.addEventListener("click", () => selectMapPlace(place));
+    mapMarkers.append(pin);
+  });
+  if (selectedMapPlace) selectMapPlace(selectedMapPlace);
+  else if (places.length) selectMapPlace(places.find(p => p.id === "chambal-riverfront") || places[0]);
+}
+
 function renderPlaces() {
   const query = searchInput.value.trim().toLocaleLowerCase();
-  const filtered = places.filter((place) => {
+  const filtered = places.filter(place => {
     const matchesCategory = activeFilter === "all" || place.category === activeFilter;
     const searchable = `${place.name} ${place.area} ${place.teaser} ${place.category}`.toLocaleLowerCase();
     return matchesCategory && searchable.includes(query);
   });
-
   grid.replaceChildren();
-
-  if (filtered.length === 0) {
+  if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
     empty.textContent = "No places match that search just yet. Try another word or category.";
     grid.append(empty);
     return;
   }
-
   filtered.forEach((place, index) => grid.append(createPlaceCard(place, index)));
 }
 
-filterButtons.forEach((button) => {
+function applyMapFilter() {
+  mapMarkers.querySelectorAll(".map-pin").forEach(pin => {
+    const place = places.find(item => item.id === pin.dataset.placeId);
+    const visible = activeFilter === "all" || place?.category === activeFilter;
+    pin.classList.toggle("is-hidden", !visible);
+  });
+  if (selectedMapPlace && activeFilter !== "all" && selectedMapPlace.category !== activeFilter) {
+    const next = places.find(place => place.category === activeFilter);
+    if (next) selectMapPlace(next);
+  }
+}
+
+filterButtons.forEach(button => {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
-    filterButtons.forEach((item) => {
+    filterButtons.forEach(item => {
       const selected = item === button;
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
     renderPlaces();
+    applyMapFilter();
   });
 });
-
 searchInput.addEventListener("input", renderPlaces);
 
 async function initialise() {
@@ -113,6 +160,7 @@ async function initialise() {
     if (!response.ok) throw new Error(`Could not load Kota places (${response.status})`);
     places = await response.json();
     renderPlaces();
+    renderMap();
   } catch (error) {
     grid.replaceChildren();
     const message = document.createElement("p");
@@ -122,5 +170,4 @@ async function initialise() {
     console.error(error);
   }
 }
-
 initialise();
