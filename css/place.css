@@ -103,3 +103,76 @@ html[lang="hi"] :is(.detail-teaser, .detail-story p, .detail-aside p, .detail-no
 html[lang="hi"] .related-card strong { font-family:"Noto Serif Devanagari",serif; letter-spacing:normal; }
 html[lang="hi"] .related-card small { font-family:"Noto Sans Devanagari",sans-serif; letter-spacing:normal; }
 @media(max-width:480px) { .related-grid { grid-template-columns:1fr; } }
+
+
+/* Place guide refinement — a more immersive editorial feature */
+.place-page { max-width:1320px; padding-top:28px; }
+.place-page-top { margin-bottom:22px; }
+.place-edition { letter-spacing:2px; }
+.detail-hero { position:relative; grid-template-columns:1.12fr .88fr; min-height:500px; background:#eeece4; box-shadow:0 22px 55px rgba(45,43,34,.07); }
+.detail-cover-wrap,.detail-cover,.detail-cover-placeholder { min-height:500px; }
+.detail-cover { filter:saturate(.88) contrast(1.02); }
+.detail-cover-wrap::after { inset:48% 0 0; background:linear-gradient(transparent,rgba(22,28,25,.48)); }
+.detail-cover-label { left:28px; bottom:26px; font-size:9px; letter-spacing:2.2px; }
+.detail-heading { padding:58px clamp(30px,5vw,76px); }
+.detail-heading h1 { font-size:clamp(48px,5.5vw,76px); letter-spacing:-2.8px; }
+.detail-heading .eyebrow { letter-spacing:2px; }
+.detail-area { display:flex; align-items:center; gap:10px; }
+.detail-area::before { content:""; width:22px; height:1px; background:var(--orange); }
+.detail-teaser { font-size:13px; line-height:2.05; }
+.detail-actions { gap:12px; }
+.detail-actions .button { min-height:47px; }
+.detail-body { padding-top:82px; }
+.detail-story h2 { max-width:720px; font-size:clamp(34px,3.5vw,48px); }
+.detail-story .detail-lead { max-width:760px; font-size:16px; line-height:2; }
+.detail-story p { max-width:760px; line-height:2.1; }
+.detail-aside { position:sticky; top:24px; border:0; border-top:3px solid var(--orange); box-shadow:0 12px 35px rgba(45,43,34,.055); }
+.detail-highlights { margin-top:55px; padding:34px 0 40px; }
+.highlight-card { min-height:205px; padding:23px 21px; transition:transform .2s,background .2s; }
+.highlight-card:hover { transform:translateY(-3px); background:#e9e6dc; }
+.highlight-number { font-size:20px; }
+.highlight-card h3 { font-size:19px; }
+.highlight-card p { color:#72756b; font-size:11px; line-height:1.9; }
+.visit-card { padding:25px 22px; background:#e9e9df; }
+.detail-photo-section { margin-top:58px; }
+.detail-photo-section > .eyebrow { margin-bottom:20px; }
+.detail-gallery { gap:16px; }
+.detail-gallery figure { background:#e6e3da; }
+.detail-gallery img { aspect-ratio:5/4; }
+.detail-related { margin-top:58px; padding-top:36px; }
+.related-grid { gap:14px; }
+.related-card { min-height:128px; padding:22px; background:#eeece4; }
+.related-card strong { font-size:20px; }
+@media(max-width:820px) {
+ .detail-hero { grid-template-columns:1fr; }
+ .detail-cover-wrap,.detail-cover,.detail-cover-placeholder { min-height:350px; }
+ .detail-heading { padding:38px 30px 42px; }
+ .detail-body { padding-top:52px; }
+ .detail-aside { position:static; }
+}
+@media(max-width:480px) {
+ .place-page { padding:17px 16px 65px; }
+ .place-page-top { margin-bottom:18px; }
+ .place-edition { font-size:7px; }
+ .detail-cover-wrap,.detail-cover,.detail-cover-placeholder { min-height:260px; max-height:310px; }
+ .detail-heading { padding:30px 22px 33px; }
+ .detail-heading h1 { font-size:43px; letter-spacing:-1.3px; }
+ .detail-teaser { margin-top:17px; line-height:1.9; }
+ .detail-body { padding-top:42px; gap:30px; }
+ .detail-story h2 { font-size:31px; }
+ .detail-story .detail-lead { font-size:14px; }
+ .detail-highlights { margin-top:36px; padding:27px 0 30px; }
+ .highlight-card { padding:19px; }
+ .detail-photo-section,.detail-related { margin-top:42px; }
+ .detail-gallery { grid-template-columns:1fr; gap:12px; }
+ .detail-gallery img { aspect-ratio:4/3; }
+}
+html[lang="hi"] .detail-heading h1,
+html[lang="hi"] .detail-story h2,
+html[lang="hi"] .detail-aside h2,
+html[lang="hi"] .highlight-card h3,
+html[lang="hi"] .visit-card h3,
+html[lang="hi"] .related-card strong {
+  line-height:1.4;
+  letter-spacing:normal;
+}
