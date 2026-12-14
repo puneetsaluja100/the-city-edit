@@ -11,30 +11,30 @@ const placeHindi = {
   "seven-wonders-park":{name:"सेवन वंडर्स पार्क",area:"किशोर सागर",teaser:"झील किनारे बना पार्क, जहाँ दुनिया की मशहूर इमारतों की छोटी प्रतिकृतियाँ और फोटो लेने लायक नज़ारे मिलते हैं।"},
   "kota-kachori":{name:"कोटा कचौरी ट्रेल",area:"शहर के अलग-अलग हिस्सों में",teaser:"कोटा के स्वाद की एक खोज: स्थानीय कचौरी, उनकी फिलिंग और नाश्ते की पसंदीदा दुकानों की कहानी।"}
 };
-const riverfrontEditorial = {
-  en: {
-    kicker:"A RIVERSIDE LANDMARK",
-    intro:"Kota Riverfront is one of the city's most visually striking public spaces along the Chambal. Its scale is best appreciated slowly: look beyond the skyline to carved stone, sculptural details, stepped edges and long views across the water.",
-    second:"The river is the anchor of the experience. Move your gaze between the architecture and the water, notice how the structures frame the river, and leave room for an unhurried photo stop. The changing light gives the stonework a different character through the day.",
-    highlights:[
-      ["01","Architecture worth a closer look","Towers, arches and sculpted surfaces give the river edge a distinctive visual identity."],
-      ["02","Views that open up","Pause to take in the broad river setting and the contrast between built forms and water."],
-      ["03","A slower photo walk","Look for changing reflections, textures and warm light rather than rushing from one frame to the next."]
-    ],
-    visitTitle:"Before you go",
-    visitText:"Check current access, opening hours and ticket information before setting out. Visitor rules can change; we have deliberately left unverified timings and fees out of this guide."
+const placeEditorial = {
+  "kishore-sagar": {
+    en:{kicker:"THE LAKESIDE EDIT",heading:"A lake at the heart of Kota.",intro:"Kishore Sagar is more than a landmark on the city map. It is a place to slow down beside the water, watch the changing reflections and take in the familiar outline of Jagmandir Palace.",second:"Give the lake a little time. Look across the water towards the island palace, notice how the light changes the scene, and leave space for an unhurried walk and a few photographs. The surrounding Kishore Sagar area makes this a natural starting point for a lakeside outing.",highlights:[["01","The view across the water","Pause and take in the lake with Jagmandir forming its distinctive island silhouette."],["02","A slower city moment","Make the water the focus; watch reflections, light and the everyday rhythm around the lake."],["03","A neighbourhood to explore","Use the lakeside as an anchor for discovering other places in the Kishore Sagar area."]],visitTitle:"Make time for the view",visitText:"Choose a comfortable time for being outdoors and check local access and conditions before travelling. This guide does not list unverified opening hours or fees.",related:["jagmandir-palace","seven-wonders-park"],relatedLabel:"MAKE A LAKESIDE DAY OF IT"},
+    hi:{kicker:"झील किनारे कोटा",heading:"शहर के दिल में बसी एक झील।",intro:"किशोर सागर सिर्फ़ शहर के नक्शे पर एक मशहूर जगह नहीं है। यह पानी के किनारे कुछ पल ठहरने, बदलते प्रतिबिंब देखने और जगमंदिर पैलेस की खूबसूरत रूपरेखा निहारने की जगह है।",second:"झील को देखने के लिए थोड़ा समय निकालें। पानी के पार बने द्वीप महल को देखें, रोशनी के साथ बदलते नज़ारे महसूस करें और आराम से टहलने व तस्वीरें लेने का समय रखें।",highlights:[["01","पानी के पार का नज़ारा","ठहरकर झील और उसके बीच दिखते जगमंदिर पैलेस को निहारें।"],["02","शहर की धीमी रफ़्तार","पानी, प्रतिबिंब और झील के आसपास की रोज़मर्रा की हलचल को महसूस करें।"],["03","आसपास की खोज","किशोर सागर को आसपास की दूसरी जगहें देखने की शुरुआत बनाएं।"]],visitTitle:"नज़ारों के लिए समय रखें",visitText:"बाहर घूमने के लिए सुविधाजनक समय चुनें और जाने से पहले स्थानीय प्रवेश व मौजूदा स्थिति की पुष्टि करें। अपुष्ट समय या शुल्क यहाँ नहीं दिए गए हैं।",related:["jagmandir-palace","seven-wonders-park"],relatedLabel:"झील किनारे की सैर को बढ़ाएं"}
   },
-  hi: {
-    kicker:"चंबल किनारे की खास पहचान",
-    intro:"चंबल नदी के किनारे बना कोटा रिवरफ्रंट शहर की सबसे आकर्षक सार्वजनिक जगहों में से एक है। इसे जल्दबाज़ी में देखने के बजाय थोड़ा समय लेकर अनुभव करें—ऊँची संरचनाओं, पत्थर की नक्काशी, सीढ़ीनुमा किनारों और नदी के खुले नज़ारों पर ध्यान दें।",
-    second:"इस जगह का केंद्र चंबल नदी है। कभी वास्तुकला को देखें, कभी पानी की ओर नज़र डालें और तस्वीरों के लिए भी थोड़ा ठहरें। दिन के अलग-अलग समय में बदलती रोशनी पत्थर की बनावट और इमारतों को अलग अंदाज़ देती है।",
-    highlights:[
-      ["01","करीब से देखने लायक वास्तुकला","ऊँची संरचनाएँ, मेहराब और नक्काशीदार सतहें इस जगह को खास पहचान देती हैं।"],
-      ["02","खुले नदी के नज़ारे","कुछ पल रुककर नदी के विस्तार और उसके किनारे बनी संरचनाओं के मेल को देखें।"],
-      ["03","धीरे-धीरे तस्वीरें लें","एक फ्रेम से दूसरे फ्रेम तक भागने के बजाय रोशनी, परछाइयों और पत्थर की बनावट को महसूस करें।"]
-    ],
-    visitTitle:"जाने से पहले",
-    visitText:"निकलने से पहले प्रवेश, खुलने के समय और टिकट से जुड़ी ताज़ा जानकारी की पुष्टि कर लें। नियम बदल सकते हैं, इसलिए इस गाइड में अपुष्ट समय या शुल्क नहीं दिए गए हैं।"
+  "jagmandir-palace": {
+    en:{kicker:"AN ISLAND LANDMARK",heading:"The palace that gives the lake its silhouette.",intro:"Set within Kishore Sagar, Jagmandir Palace is best understood as part of the lake view. Its island setting creates a striking contrast between architecture and water, and makes it one of the most recognisable scenes associated with Kota.",second:"Rather than treating it as a quick photo stop, take a moment to observe the palace from different viewpoints around the lake. Notice its profile against the sky and how the water changes the way the building is framed. Access to the palace itself may differ from the public viewpoints around the lake, so check before planning an entry.",highlights:[["01","An island setting","The water gives the palace a distinct presence within the Kishore Sagar landscape."],["02","A changing frame","Look at the palace from more than one lakeside viewpoint as the light shifts."],["03","Architecture in context","Appreciate the building as part of Kota's historic cityscape, not just as a standalone photograph."]],visitTitle:"Check access before you go",visitText:"Do not assume that a lakeside viewpoint means the palace interior is open. Confirm current entry arrangements, timings and any restrictions locally.",related:["kishore-sagar","seven-wonders-park"],relatedLabel:"EXPLORE THE KISHORE SAGAR AREA"},
+    hi:{kicker:"झील के बीच एक पहचान",heading:"वह महल जो झील की पहचान बन गया।",intro:"किशोर सागर के बीच स्थित जगमंदिर पैलेस को झील के पूरे नज़ारे के हिस्से के रूप में देखना बेहतर है। पानी के बीच इसकी स्थिति स्थापत्य और प्रकृति का सुंदर मेल बनाती है और यह कोटा के सबसे पहचाने जाने वाले दृश्यों में शामिल है।",second:"इसे सिर्फ़ तस्वीर लेने की जगह न समझें। झील के अलग-अलग किनारों से महल को देखें, आसमान के सामने इसकी रूपरेखा पर ध्यान दें और बदलती रोशनी के साथ नज़ारे को महसूस करें। झील के सार्वजनिक नज़ारों और महल के अंदर प्रवेश की व्यवस्था अलग हो सकती है।",highlights:[["01","झील के बीच खास जगह","पानी के बीच होने से महल किशोर सागर के दृश्य को अलग पहचान देता है।"],["02","हर कोण से नया नज़ारा","झील किनारे अलग-अलग जगहों से महल को देखें और बदलती रोशनी पर ध्यान दें।"],["03","इतिहास के संदर्भ में","इमारत को कोटा के ऐतिहासिक शहर-दृश्य के हिस्से के रूप में देखें।"]],visitTitle:"जाने से पहले प्रवेश की पुष्टि करें",visitText:"यह न मानें कि झील किनारे से दिखने का मतलब महल के अंदर प्रवेश भी खुला है। प्रवेश, समय और नियमों की ताज़ा जानकारी स्थानीय रूप से पता करें।",related:["kishore-sagar","seven-wonders-park"],relatedLabel:"किशोर सागर के आसपास और देखें"}
+  },
+  "garh-palace": {
+    en:{kicker:"OLD KOTA HERITAGE",heading:"A closer look at Kota's royal past.",intro:"Garh Palace belongs to the historic heart of Kota. Palace complexes like this are not just grand façades: they bring together courtyards, gateways, decorated surfaces and layers of local history. The most rewarding visit is one that leaves room to look closely.",second:"Notice the relationship between the built spaces and the details—arches, painted or carved surfaces and transitions from one courtyard or passage to another. Go with curiosity rather than a checklist, and allow time for the setting to reveal itself. Specific sections, collections and visitor access should be confirmed before your visit.",highlights:[["01","Look beyond the façade","Pay attention to gateways, courtyards and the details that give a historic complex its character."],["02","A sense of place","Explore how the palace sits within the older urban fabric of Kota."],["03","Take it slowly","Architecture and heritage are easier to appreciate when you are not rushing from room to room."]],visitTitle:"Plan around current access",visitText:"Confirm which areas are open to visitors, current timings, photography rules and ticket details before setting out.",related:["kishore-sagar"],relatedLabel:"CONTINUE EXPLORING KOTA"},
+    hi:{kicker:"पुराने कोटा की विरासत",heading:"कोटा के शाही अतीत को करीब से जानें।",intro:"गढ़ पैलेस पुराने कोटा के ऐतिहासिक केंद्र का हिस्सा है। ऐसे महल परिसर सिर्फ़ भव्य इमारतें नहीं होते—इनमें आंगन, प्रवेश द्वार, सजावटी सतहें और स्थानीय इतिहास की कई परतें मिलती हैं। यहाँ की यात्रा का आनंद तभी है जब आप ध्यान से देखने का समय निकालें।",second:"मुख्य इमारत के साथ-साथ प्रवेश द्वारों, आंगनों, चित्रकारी या नक्काशी और एक हिस्से से दूसरे हिस्से तक जाने वाले रास्तों पर ध्यान दें। जल्दबाज़ी में सब कुछ देखने के बजाय जिज्ञासा के साथ घूमें।",highlights:[["01","मुख्य इमारत से आगे","प्रवेश द्वारों, आंगनों और उन बारीकियों को देखें जो परिसर को खास बनाती हैं।"],["02","जगह का एहसास","समझें कि यह महल पुराने कोटा के शहरी परिवेश का हिस्सा कैसे है।"],["03","आराम से देखें","विरासत और स्थापत्य को समझने के लिए बिना जल्दबाज़ी के समय दें।"]],visitTitle:"मौजूदा प्रवेश व्यवस्था जानें",visitText:"जाने से पहले पता करें कि कौन-से हिस्से खुले हैं, समय क्या है, फोटोग्राफी के नियम और टिकट की जानकारी क्या है।",related:["kishore-sagar"],relatedLabel:"कोटा की खोज जारी रखें"}
+  },
+  "chambal-riverfront": {
+    en:{kicker:"A RIVERSIDE LANDMARK",heading:"Where the river meets the city.",intro:"Kota Riverfront is one of the city's most visually striking public spaces along the Chambal. Its scale is best appreciated slowly: look beyond the skyline to carved stone, sculptural details, stepped edges and long views across the water.",second:"The river is the anchor of the experience. Move your gaze between the architecture and the water, notice how the structures frame the river, and leave room for an unhurried photo stop. The changing light gives the stonework a different character through the day.",highlights:[["01","Architecture worth a closer look","Towers, arches and sculpted surfaces give the river edge a distinctive visual identity."],["02","Views that open up","Pause to take in the broad river setting and the contrast between built forms and water."],["03","A slower photo walk","Look for changing reflections, textures and warm light rather than rushing from one frame to the next."]],visitTitle:"Before you go",visitText:"Check current access, opening hours and ticket information before setting out. Visitor rules can change; we have deliberately left unverified timings and fees out of this guide.",related:["garh-palace"],relatedLabel:"DISCOVER MORE OF KOTA"},
+    hi:{kicker:"चंबल किनारे की खास पहचान",heading:"जहाँ नदी और शहर मिलते हैं।",intro:"चंबल नदी के किनारे बना कोटा रिवरफ्रंट शहर की सबसे आकर्षक सार्वजनिक जगहों में से एक है। इसे जल्दबाज़ी में देखने के बजाय थोड़ा समय लेकर अनुभव करें—ऊँची संरचनाओं, पत्थर की नक्काशी, सीढ़ीनुमा किनारों और नदी के खुले नज़ारों पर ध्यान दें।",second:"इस जगह का केंद्र चंबल नदी है। कभी वास्तुकला को देखें, कभी पानी की ओर नज़र डालें और तस्वीरों के लिए भी थोड़ा ठहरें। दिन के अलग-अलग समय में बदलती रोशनी पत्थर की बनावट और इमारतों को अलग अंदाज़ देती है।",highlights:[["01","करीब से देखने लायक वास्तुकला","ऊँची संरचनाएँ, मेहराब और नक्काशीदार सतहें इस जगह को खास पहचान देती हैं।"],["02","खुले नदी के नज़ारे","कुछ पल रुककर नदी के विस्तार और उसके किनारे बनी संरचनाओं के मेल को देखें।"],["03","धीरे-धीरे तस्वीरें लें","एक फ्रेम से दूसरे फ्रेम तक भागने के बजाय रोशनी, परछाइयों और पत्थर की बनावट को महसूस करें।"]],visitTitle:"जाने से पहले",visitText:"निकलने से पहले प्रवेश, खुलने के समय और टिकट से जुड़ी ताज़ा जानकारी की पुष्टि कर लें। नियम बदल सकते हैं, इसलिए अपुष्ट समय या शुल्क नहीं दिए गए हैं।",related:["garh-palace"],relatedLabel:"कोटा की और जगहें खोजें"}
+  },
+  "seven-wonders-park": {
+    en:{kicker:"A PLAYFUL LAKESIDE STOP",heading:"A world of landmarks, in one park.",intro:"Seven Wonders Park brings miniature interpretations of famous world landmarks together in a lakeside setting in Kota. The appeal is simple: familiar silhouettes become a playful backdrop for a relaxed outing and photographs.",second:"Give yourself time to look at the models rather than only collecting a quick picture. Compare the different shapes and details, then step back and take in the wider setting. It can be paired with other stops around Kishore Sagar for a fuller lakeside day.",highlights:[["01","Recognisable forms","See how famous architectural silhouettes have been reimagined at a smaller scale."],["02","A photo-friendly pause","Try wider frames that include both the models and their surroundings."],["03","Pair it with the lake","Build a broader outing around the Kishore Sagar area instead of making this the only stop."]],visitTitle:"Check the practical details",visitText:"Confirm current opening hours, entry fee, access and any visitor restrictions before travelling. These details can change.",related:["kishore-sagar","jagmandir-palace"],relatedLabel:"EXPLORE NEARBY LAKESIDE PICKS"},
+    hi:{kicker:"झील किनारे एक मज़ेदार पड़ाव",heading:"एक पार्क में दुनिया की मशहूर इमारतें।",intro:"सेवन वंडर्स पार्क में दुनिया की प्रसिद्ध इमारतों की छोटी प्रतिकृतियाँ कोटा के झील किनारे वाले माहौल में देखने को मिलती हैं। इसकी खासियत सरल है—पहचानी जाने वाली इमारतों के छोटे रूप एक आरामदायक सैर और तस्वीरों के लिए मज़ेदार पृष्ठभूमि बनाते हैं।",second:"सिर्फ़ जल्दी से तस्वीर लेकर आगे न बढ़ें। अलग-अलग प्रतिकृतियों के आकार और बारीकियों को देखें, फिर थोड़ा पीछे हटकर पूरे माहौल को महसूस करें। इसे किशोर सागर के आसपास की दूसरी जगहों के साथ जोड़ा जा सकता है।",highlights:[["01","पहचानी जाने वाली आकृतियाँ","मशहूर इमारतों के रूप छोटे आकार में किस तरह दिखते हैं, यह देखें।"],["02","तस्वीरों के लिए अच्छा पड़ाव","ऐसी तस्वीरें लें जिनमें प्रतिकृतियों के साथ आसपास का माहौल भी आए।"],["03","झील के साथ जोड़ें","सिर्फ़ इसी पार्क तक सीमित न रहें; किशोर सागर के आसपास की सैर भी शामिल करें।"]],visitTitle:"जाने से पहले जानकारी लें",visitText:"मौजूदा समय, प्रवेश शुल्क, पहुँच और आगंतुकों के नियमों की पुष्टि करके निकलें। ये जानकारियाँ बदल सकती हैं।",related:["kishore-sagar","jagmandir-palace"],relatedLabel:"झील किनारे की और जगहें देखें"}
+  },
+  "kota-kachori": {
+    en:{kicker:"A LOCAL FOOD QUEST",heading:"Follow the crunch through Kota.",intro:"Kota Kachori Trail is a food story in progress—not a ranking of shops. The idea is to explore the city's kachori culture with an open mind: notice the pastry, the filling, the spice, the chutneys and the way each stop serves its version.",second:"Start with a simple tasting notebook. Record the neighbourhood, what you ordered, the texture, the heat and what made the bite memorable. Ask vendors about their speciality and verify opening times before making a special trip. We will add named stops only after they have been visited and checked.",highlights:[["01","Look for the details","Compare crispness, filling, seasoning and accompaniments—not just appearance."],["02","Ask local questions","Find out what a shop is known for and when its freshest batches are usually available."],["03","Help build the trail","Share a recommendation with its exact location and what makes it worth trying."]],visitTitle:"This trail is being researched",visitText:"We have not yet verified individual shop recommendations, prices or timings. Treat this as a discovery brief, not a list of confirmed outlets.",related:["kishore-sagar"],relatedLabel:"EXPLORE THE CITY BEYOND THE PLATE"},
+    hi:{kicker:"स्थानीय स्वाद की खोज",heading:"कोटा के स्वाद के पीछे चलें।",intro:"कोटा कचौरी ट्रेल अभी बन रही एक स्वाद-यात्रा है—यह दुकानों की रैंकिंग नहीं है। मकसद है शहर की कचौरी को ध्यान से समझना: उसकी परत, भरावन, मसाले, चटनी और हर जगह परोसने का अपना अंदाज़।",second:"स्वाद चखते समय छोटी-सी डायरी बनाएं। मोहल्ला, ऑर्डर, कुरकुरापन, तीखापन और वह खास बात लिखें जो स्वाद को यादगार बनाती है। दुकानदार से उनकी खासियत पूछें और खास तौर पर जाने से पहले समय की पुष्टि करें। दुकानों के नाम तभी जोड़ेंगे जब वहाँ जाकर जानकारी जाँची जाएगी।",highlights:[["01","बारीकियों पर ध्यान दें","सिर्फ़ दिखावट नहीं, कुरकुरापन, भरावन, मसाले और साथ मिलने वाली चटनी भी देखें।"],["02","स्थानीय लोगों से पूछें","जानें कि दुकान किस चीज़ के लिए मशहूर है और ताज़ा कचौरी कब मिलती है।"],["03","ट्रेल बनाने में मदद करें","अपनी पसंदीदा जगह का सही पता और वहाँ जाने की वजह साझा करें।"]],visitTitle:"इस ट्रेल पर अभी काम जारी है",visitText:"अलग-अलग दुकानों, कीमतों या समय की जानकारी अभी सत्यापित नहीं है। इसे खोज की शुरुआत समझें, पक्की दुकानों की सूची नहीं।",related:["kishore-sagar"],relatedLabel:"खाने से आगे भी शहर खोजें"}
   }
 };
 function lang(){ return window.tceLanguage?.() === "hi" ? "hi" : "en"; }
@@ -64,7 +64,7 @@ function shareUrl(){
 }
 function renderPlace(place) {
   const language = lang();
-  const editorial = place.id === "chambal-riverfront" ? riverfrontEditorial[language] : null;
+  const editorial = placeEditorial[place.id]?.[language] || null;
   const displayName = localPlace(place, "name") || place.name;
   document.title = displayName + " — The City Edit";
   const hero = document.createElement("section");
@@ -118,7 +118,7 @@ function renderPlace(place) {
   const story = document.createElement("article");
   story.className = "detail-story";
   addText("p", "eyebrow", editorial ? editorial.kicker : t("closerLook", "A CLOSER LOOK"), story);
-  addText("h2", "", place.id === "chambal-riverfront" ? (language === "hi" ? "नदी, नज़ारे और स्थापत्य।" : "Where the river meets the city.") : t("storyTitle", "The story of this place."), story);
+  addText("h2", "", editorial?.heading || t("storyTitle", "The story of this place."), story);
   addText("p", "detail-lead", editorial ? editorial.intro : (localPlace(place, "story") || localPlace(place, "teaser") || place.story || place.teaser || ""), story);
   if (editorial) {
     addText("p", "", editorial.second, story);
@@ -138,6 +138,27 @@ function renderPlace(place) {
     highlights.append(highlightGrid);
     story.append(highlights);
   }
+  if (editorial?.related?.length) {
+    const relatedSection = document.createElement("section");
+    relatedSection.className = "detail-related";
+    addText("p", "eyebrow", editorial.relatedLabel, relatedSection);
+    const relatedGrid = document.createElement("div");
+    relatedGrid.className = "related-grid";
+    editorial.related.forEach(relatedId => {
+      const relatedPlace = (window.currentTcePlaces || []).find(item => item.id === relatedId);
+      if (!relatedPlace) return;
+      const card = document.createElement("a");
+      card.className = "related-card";
+      card.href = "place.html?id=" + encodeURIComponent(relatedId) + "&lang=" + language;
+      addText("span", "related-arrow", "↗", card);
+      addText("strong", "", localPlace(relatedPlace, "name") || relatedPlace.name, card);
+      addText("small", "", localPlace(relatedPlace, "area") || relatedPlace.area || "Kota", card);
+      relatedGrid.append(card);
+    });
+    relatedSection.append(relatedGrid);
+    story.append(relatedSection);
+  }
+
   const galleryPaths = (place.images?.gallery || []).filter(Boolean);
   if (galleryPaths.length) {
     const gallerySection = document.createElement("section");
@@ -193,6 +214,7 @@ async function initialise() {
     const place = places.find(item => item.id === id);
     if (!place) { showError(); return; }
     window.currentTcePlace = place;
+    window.currentTcePlaces = places;
     renderPlace(place);
   } catch (error) {
     console.error(error);
