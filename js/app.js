@@ -18,6 +18,20 @@ function createPlaceCard(place, index) {
   const artwork = document.createElement("div");
   artwork.className = `place-art ${place.category}`;
 
+  if (place.images?.cover) {
+    const cover = document.createElement("img");
+    cover.className = "place-cover";
+    cover.src = place.images.cover;
+    cover.alt = `${place.name} — photo`;
+    cover.loading = "lazy";
+    cover.onerror = () => {
+      cover.remove();
+      artwork.classList.remove("has-image");
+    };
+    artwork.classList.add("has-image");
+    artwork.append(cover);
+  }
+
   const number = document.createElement("span");
   number.className = "place-number";
   number.textContent = String(index + 1).padStart(2, "0");
