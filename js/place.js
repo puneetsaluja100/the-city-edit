@@ -108,7 +108,6 @@ function renderPlace(place) {
     share.rel = "noopener noreferrer";
   };
   updateShare();
-  document.addEventListener("tce-language-change", updateShare);
   actions.append(share);
   heading.append(actions);
   hero.append(imageWrap, heading);
