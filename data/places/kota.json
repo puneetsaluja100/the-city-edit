@@ -37,9 +37,16 @@
     "name": "Kota Riverfront",
     "category": "outdoors",
     "area": "Chambal River",
-    "teaser": "Kota's striking riverfront along the Chambal, with grand river-facing architecture and scenic views. We'll add your photographs and verify visitor access details before publishing.",
+    "teaser": "Explore Kota's monumental riverfront through its ornate towers, sculpted architecture and riverside views along the Chambal.",
+    "story": "A striking public space along the Chambal River, Kota Riverfront is known for its grand architecture and river-facing promenades. These photographs capture two details of the experience: an ornate tower at sunset and a stepped water feature framed by pale stone architecture.",
     "symbol": "〰",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kota+Riverfront+Chambal+River+Rajasthan",
+    "images": {
+      "cover": "assets/images/places/kota/chambal-riverfront/cover.jpg",
+      "gallery": [
+        "assets/images/places/kota/chambal-riverfront/architecture.jpg"
+      ]
+    },
     "status": "candidate",
     "lastChecked": null
   },
