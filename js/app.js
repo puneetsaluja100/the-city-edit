@@ -130,10 +130,7 @@ function renderMap() {
     pin.title = place.name;
     pin.setAttribute("aria-label", `Show ${place.name} on the map`);
     pin.setAttribute("aria-pressed", "false");
-    const symbol = document.createElement("span");
-    symbol.textContent = (place.symbol === "✳" || place.symbol === "✺") ? "◆" : (place.symbol || "◆");
-    symbol.setAttribute("aria-hidden", "true");
-    pin.append(symbol);
+    pin.setAttribute("aria-label", `Show ${place.name} on the map`);
     pin.addEventListener("click", () => selectMapPlace(place));
     mapMarkers.append(pin);
   });
@@ -250,5 +247,15 @@ async function initialise() {
 }
 document.addEventListener("tce-language-change", () => { if (places.length) { renderPlaces(); if (selectedMapPlace) selectMapPlace(selectedMapPlace); } });
 const cityShare = document.querySelector("#share-city");
-if (cityShare) cityShare.href = "https://wa.me/?text=" + encodeURIComponent("Kota sirf coaching institutes nahi hai! Is sheher ke hidden corners, local food aur beautiful spots discover karo. Explore The City Edit: " + window.location.origin);
+if (cityShare) {
+  const updateCityShare = () => {
+    const message = window.tceLanguage?.() === "hi"
+      ? window.tceT("cityShareHook", "कोटा को नए अंदाज़ में खोजें। The City Edit:")
+      : "Think Kota is only about coaching? Discover its hidden corners, local food and beautiful spots with The City Edit:";
+    const url = window.tceShareUrl ? window.tceShareUrl() : window.location.href;
+    cityShare.href = "https://wa.me/?text=" + encodeURIComponent(message + " " + url);
+  };
+  updateCityShare();
+  document.addEventListener("tce-language-change", updateCityShare);
+}
 initialise();
