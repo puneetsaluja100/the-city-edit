@@ -63,11 +63,9 @@ function createPlaceCard(place, index) {
 
   const link = document.createElement("a");
   link.className = "place-link";
-  link.href = place.mapsUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Explore directions ↗";
-  link.setAttribute("aria-label", `Find directions to ${place.name}`);
+  link.href = `place.html?id=${encodeURIComponent(place.id)}`;
+  link.textContent = "Read the story ↗";
+  link.setAttribute("aria-label", `Read the guide to ${place.name}`);
 
   info.append(title, area, story, link);
   article.append(artwork, info);
