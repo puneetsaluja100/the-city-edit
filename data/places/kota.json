@@ -8,7 +8,11 @@
     "symbol": "≈",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kishore+Sagar+Talab+Kota+Rajasthan",
     "status": "candidate",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 57,
+      "y": 39
+    }
   },
   {
     "id": "jagmandir-palace",
@@ -19,7 +23,11 @@
     "symbol": "⌂",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jagmandir+Palace+Kota+Rajasthan",
     "status": "candidate",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 52,
+      "y": 34
+    }
   },
   {
     "id": "garh-palace",
@@ -30,7 +38,11 @@
     "symbol": "▤",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Garh+Palace+Kota+Rajasthan",
     "status": "candidate",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 39,
+      "y": 53
+    }
   },
   {
     "id": "chambal-riverfront",
@@ -48,7 +60,11 @@
       ]
     },
     "status": "candidate",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 70,
+      "y": 72
+    }
   },
   {
     "id": "seven-wonders-park",
@@ -59,7 +75,11 @@
     "symbol": "✳",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Seven+Wonders+Park+Kota",
     "status": "candidate",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 62,
+      "y": 45
+    }
   },
   {
     "id": "kota-kachori",
@@ -70,6 +90,10 @@
     "symbol": "✺",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kota+kachori+Rajasthan",
     "status": "research-needed",
-    "lastChecked": null
+    "lastChecked": null,
+    "mapPosition": {
+      "x": 31,
+      "y": 30
+    }
   }
 ]
