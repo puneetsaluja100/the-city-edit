@@ -252,8 +252,9 @@ if (cityShare) {
     const message = window.tceLanguage?.() === "hi"
       ? window.tceT("cityShareHook", "कोटा को नए अंदाज़ में खोजें। The City Edit:")
       : "Think Kota is only about coaching? Discover its hidden corners, local food and beautiful spots with The City Edit:";
-    const url = window.tceShareUrl ? window.tceShareUrl() : window.location.href;
-    cityShare.href = "https://wa.me/?text=" + encodeURIComponent(message + " " + url);
+    const url = new URL(window.tceShareUrl ? window.tceShareUrl() : window.location.href);
+    url.hash = "";
+    cityShare.href = "https://wa.me/?text=" + encodeURIComponent(message + " " + url.href);
   };
   updateCityShare();
   document.addEventListener("tce-language-change", updateCityShare);
