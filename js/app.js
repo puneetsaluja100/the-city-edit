@@ -7,12 +7,19 @@ const mapPanel = {
   title: document.querySelector("#map-panel-title"),
   area: document.querySelector("#map-panel-area"),
   teaser: document.querySelector("#map-panel-teaser"),
+  image: document.querySelector("#map-panel-image"),
   link: document.querySelector("#map-panel-link")
 };
 
 let places = [];
 let activeFilter = "all";
 let selectedMapPlace = null;
+const mapCanvas = document.querySelector("#city-map-canvas");
+const mapWorld = document.querySelector("#map-world");
+let mapScale = 1;
+let mapOffsetX = 0;
+let mapOffsetY = 0;
+let dragStart = null;
 
 const categoryLabels = {
   food: "Food & drink",
@@ -81,6 +88,15 @@ function selectMapPlace(place) {
   mapPanel.title.textContent = place.name;
   mapPanel.area.textContent = place.area || "Kota, Rajasthan";
   mapPanel.teaser.textContent = place.teaser;
+  if (place.images?.cover) {
+    mapPanel.image.src = place.images.cover;
+    mapPanel.image.alt = `${place.name} — featured photograph`;
+    mapPanel.image.hidden = false;
+    mapPanel.image.onerror = () => { mapPanel.image.hidden = true; };
+  } else {
+    mapPanel.image.hidden = true;
+    mapPanel.image.removeAttribute("src");
+  }
   mapPanel.link.href = `place.html?id=${encodeURIComponent(place.id)}`;
   mapPanel.link.textContent = "Read the story ↗";
 }
@@ -109,6 +125,53 @@ function renderMap() {
   if (selectedMapPlace) selectMapPlace(selectedMapPlace);
   else if (places.length) selectMapPlace(places.find(p => p.id === "chambal-riverfront") || places[0]);
 }
+
+function applyMapTransform() {
+  mapWorld.style.transform = `translate(${mapOffsetX}px, ${mapOffsetY}px) scale(${mapScale})`;
+  document.querySelector("#map-zoom-in").disabled = mapScale >= 2.4;
+  document.querySelector("#map-zoom-out").disabled = mapScale <= 1;
+}
+function zoomMap(delta) {
+  const previous = mapScale;
+  mapScale = Math.min(2.4, Math.max(1, mapScale + delta));
+  if (mapScale === 1) { mapOffsetX = 0; mapOffsetY = 0; }
+  else if (mapScale > previous) { mapOffsetX *= mapScale / previous; mapOffsetY *= mapScale / previous; }
+  applyMapTransform();
+}
+function resetMap() {
+  mapScale = 1; mapOffsetX = 0; mapOffsetY = 0;
+  applyMapTransform();
+}
+document.querySelector("#map-zoom-in").addEventListener("click", () => zoomMap(.25));
+document.querySelector("#map-zoom-out").addEventListener("click", () => zoomMap(-.25));
+document.querySelector("#map-reset").addEventListener("click", resetMap);
+mapCanvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  zoomMap(event.deltaY < 0 ? .12 : -.12);
+}, { passive: false });
+mapCanvas.addEventListener("pointerdown", event => {
+  if (event.target.closest("button") || event.target.closest("a")) return;
+  dragStart = {x:event.clientX,y:event.clientY,offsetX:mapOffsetX,offsetY:mapOffsetY};
+  mapCanvas.classList.add("is-dragging");
+  mapCanvas.setPointerCapture(event.pointerId);
+});
+mapCanvas.addEventListener("pointermove", event => {
+  if (!dragStart) return;
+  mapOffsetX = dragStart.offsetX + event.clientX - dragStart.x;
+  mapOffsetY = dragStart.offsetY + event.clientY - dragStart.y;
+  const maxX = (mapCanvas.clientWidth * (mapScale - 1)) / 2;
+  const maxY = (mapCanvas.clientHeight * (mapScale - 1)) / 2;
+  mapOffsetX = Math.max(-maxX, Math.min(maxX, mapOffsetX));
+  mapOffsetY = Math.max(-maxY, Math.min(maxY, mapOffsetY));
+  applyMapTransform();
+});
+function endMapDrag() {
+  dragStart = null;
+  mapCanvas.classList.remove("is-dragging");
+}
+mapCanvas.addEventListener("pointerup", endMapDrag);
+mapCanvas.addEventListener("pointercancel", endMapDrag);
+applyMapTransform();
 
 function renderPlaces() {
   const query = searchInput.value.trim().toLocaleLowerCase();
