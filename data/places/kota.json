@@ -1,0 +1,68 @@
+[
+  {
+    "id": "kishore-sagar",
+    "name": "Kishore Sagar Lake",
+    "category": "outdoors",
+    "area": "Kishore Sagar",
+    "teaser": "A historic lake at the heart of Kota, with the island palace of Jagmandir as its unmistakable centrepiece.",
+    "symbol": "≈",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kishore+Sagar+Lake+Kota+Rajasthan",
+    "status": "candidate",
+    "lastChecked": null
+  },
+  {
+    "id": "jagmandir-palace",
+    "name": "Jagmandir Palace",
+    "category": "heritage",
+    "area": "Kishore Sagar",
+    "teaser": "An island palace that gives the lake its iconic silhouette. A story of Kota's royal past worth exploring.",
+    "symbol": "⌂",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jagmandir+Palace+Kota+Rajasthan",
+    "status": "candidate",
+    "lastChecked": null
+  },
+  {
+    "id": "garh-palace",
+    "name": "Garh Palace",
+    "category": "heritage",
+    "area": "Old Kota",
+    "teaser": "A historic palace complex associated with Kota's rulers, art and distinctive regional architecture.",
+    "symbol": "▤",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Garh+Palace+Kota+Rajasthan",
+    "status": "candidate",
+    "lastChecked": null
+  },
+  {
+    "id": "chambal-riverfront",
+    "name": "Chambal Riverfront",
+    "category": "outdoors",
+    "area": "Chambal River",
+    "teaser": "A striking public riverfront project along the Chambal. Check current access rules and visiting information before going.",
+    "symbol": "〰",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chambal+Riverfront+Kota",
+    "status": "candidate",
+    "lastChecked": null
+  },
+  {
+    "id": "seven-wonders-park",
+    "name": "Seven Wonders Park",
+    "category": "outdoors",
+    "area": "Kishore Sagar",
+    "teaser": "A lakeside park known for its miniature versions of famous world landmarks and photo-friendly views.",
+    "symbol": "✳",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Seven+Wonders+Park+Kota",
+    "status": "candidate",
+    "lastChecked": null
+  },
+  {
+    "id": "kota-kachori",
+    "name": "Kota Kachori Trail",
+    "category": "food",
+    "area": "Across the city",
+    "teaser": "A city food story waiting to be mapped: compare local kachori styles, fillings and favourite breakfast stops.",
+    "symbol": "✺",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kota+kachori+Rajasthan",
+    "status": "research-needed",
+    "lastChecked": null
+  }
+]
