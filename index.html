@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -21,20 +22,20 @@
       <a href="#about">Our point of view</a>
       <a href="#suggest">Suggest a place</a>
     </nav>
-    <a class="header-cta" href="#discover">Explore Kota <span aria-hidden="true">↗</span></a>
+    <div class="header-actions"><button class="language-toggle" type="button" aria-label="Switch language">हिंदी</button><a class="header-cta" href="#discover" data-i18n="exploreKota">Explore Kota <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A little more local</p>
-        <h1>Every city<br>has a <em>story.</em></h1>
-        <p class="hero-intro">The places, flavours and little discoveries that make a city feel like yours. Thoughtfully picked, one city at a time.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="eyebrowLocal">A little more local</span></p>
+        <h1 data-i18n="heroTitle">Every city<br>has a <em>story.</em></h1>
+        <p class="hero-intro" data-i18n="heroIntro">The places, flavours and little discoveries that make a city feel like yours. Thoughtfully picked, one city at a time.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#discover">Explore the city <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#about">What is The City Edit?</a>
+          <a class="button button-dark" href="#discover" data-i18n="exploreCity">Explore the city <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#about" data-i18n="whatIs">What is The City Edit?</a><a class="text-link whatsapp-share" id="share-city" href="#" target="_blank" rel="noopener" data-i18n="shareKota">Share Kota on WhatsApp ↗</a>
         </div>
-        <div class="hero-note"><span class="note-dot"></span> Starting our journey in Kota, Rajasthan</div>
+        <div class="hero-note"><span class="note-dot"></span> <span data-i18n="startingKota">Starting our journey in Kota, Rajasthan</span></div>
       </div>
       <div class="hero-art" aria-label="Illustrated inspiration from Kota, Rajasthan">
         <div class="art-sun"></div>
@@ -47,7 +48,7 @@
         </div>
         <div class="art-arch arch-one"></div><div class="art-arch arch-two"></div>
         <div class="art-ground"></div>
-        <div class="art-caption"><span>✳</span><div><strong>Kota, Rajasthan</strong><small>Our first city. Many stories to go.</small></div></div>
+        <div class="art-caption"><span class="ornament-dot" aria-hidden="true"></span><div><strong>Kota, Rajasthan</strong><small data-i18n="firstCity">Our first city. Many stories to go.</small></div></div>
         <div class="art-stamp">LOCAL<br>LOVED<br>FOUND</div>
       </div>
     </section>
@@ -115,7 +116,7 @@
           <p class="map-panel-area" id="map-panel-area">Kota, Rajasthan</p>
           <p class="map-panel-teaser" id="map-panel-teaser">Tap one of the pins to discover a place, its story and where to find it.</p>
           <a class="map-panel-link" id="map-panel-link" href="#discover">Explore the places below ↗</a>
-          <div class="map-panel-foot"><span>✳</span> GOOD PLACES. GOOD STORIES.</div>
+          <div class="map-panel-foot"><span class="ornament-dot" aria-hidden="true"></span> <span data-i18n="goodPlaces">GOOD PLACES. GOOD STORIES.</span></div>
         </aside>
       </div>
       <p class="map-caption">Pins are editorial markers, not turn-by-turn directions. Open a place for its map location.</p>
@@ -146,7 +147,7 @@
       <div class="places-grid" id="places-grid" aria-live="polite">
         <p class="loading-state">Finding the good stuff...</p>
       </div>
-      <p class="editorial-note"><span>✳</span> A considered edit, not an endless list. Every place is here for a reason.</p>
+      <p class="editorial-note"><span class="ornament-dot" aria-hidden="true"></span> <span data-i18n="editorialNote">A considered edit, not an endless list. Every place is here for a reason.</span></p>
     </section>
 
     <section class="manifesto" id="about">
