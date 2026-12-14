@@ -30,9 +30,12 @@
     }
   };
   const params = new URLSearchParams(window.location.search);
-  const sharedLanguage = params.get("lang");
-  if (sharedLanguage === "hi" || sharedLanguage === "en") localStorage.setItem("tce-language", sharedLanguage);
-  const getLanguage = () => (sharedLanguage === "hi" || sharedLanguage === "en") ? sharedLanguage : (localStorage.getItem("tce-language") || "en");
+  const initialSharedLanguage = params.get("lang");
+  if (initialSharedLanguage === "hi" || initialSharedLanguage === "en") localStorage.setItem("tce-language", initialSharedLanguage);
+  const getLanguage = () => {
+    const urlLanguage = params.get("lang");
+    return (urlLanguage === "hi" || urlLanguage === "en") ? urlLanguage : (localStorage.getItem("tce-language") || "en");
+  };
   window.tceShareUrl = () => { const url = new URL(window.location.href); url.searchParams.set("lang", getLanguage()); return url.href; };
   window.tceLanguage = getLanguage;
   window.tceT = (key, fallback) => getLanguage() === "hi" ? (translations.hi[key] || fallback || key) : (fallback || key);
