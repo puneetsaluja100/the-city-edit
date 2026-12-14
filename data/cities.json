@@ -1,0 +1,11 @@
+[
+  {
+    "id": "kota",
+    "name": "Kota",
+    "state": "Rajasthan",
+    "country": "India",
+    "status": "first-edition",
+    "tagline": "More than you came looking for.",
+    "contentFile": "data/places/kota.json"
+  }
+]
