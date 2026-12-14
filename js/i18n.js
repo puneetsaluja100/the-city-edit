@@ -26,10 +26,14 @@
       detailsPending:"समय, शुल्क और घूमने की सही जानकारी की पुष्टि के बाद यहाँ जोड़ी जाएगी।",
       verifiedNote:"हम वही जानकारी साझा करते हैं जिसकी पुष्टि की गई हो। कुछ बदल गया हो तो हमें बताइए।",
       mapFooter:"पसंदीदा जगहें · उनकी कहानियाँ", mapCaption:"ये पिन केवल जगहों का संकेत हैं, रास्ता बताने वाला नक्शा नहीं।",
-      readGuide:"पूरी गाइड पढ़ें ↗", cityShareHook:"Kota sirf coaching institutes nahi hai! Is sheher ke hidden corners, local food aur beautiful spots discover karo. Explore The City Edit:"
+      readGuide:"पूरी गाइड पढ़ें ↗", cityShareHook:"कोटा को सिर्फ कोचिंग के लिए जानते हैं? आइए, इसके खूबसूरत नज़ारों, स्थानीय स्वाद और अनोखी जगहों को भी खोजें। The City Edit के साथ कोटा को नए अंदाज़ में जानें:"
     }
   };
-  const getLanguage = () => localStorage.getItem("tce-language") || "en";
+  const params = new URLSearchParams(window.location.search);
+  const sharedLanguage = params.get("lang");
+  if (sharedLanguage === "hi" || sharedLanguage === "en") localStorage.setItem("tce-language", sharedLanguage);
+  const getLanguage = () => (sharedLanguage === "hi" || sharedLanguage === "en") ? sharedLanguage : (localStorage.getItem("tce-language") || "en");
+  window.tceShareUrl = () => { const url = new URL(window.location.href); url.searchParams.set("lang", getLanguage()); return url.href; };
   window.tceLanguage = getLanguage;
   window.tceT = (key, fallback) => getLanguage() === "hi" ? (translations.hi[key] || fallback || key) : (fallback || key);
   function applyLanguage() {
@@ -57,7 +61,12 @@
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.dataset.enPlaceholder = el.placeholder);
     document.querySelectorAll(".language-toggle").forEach(button => button.addEventListener("click", () => {
-      localStorage.setItem("tce-language", getLanguage() === "hi" ? "en" : "hi");
+      const next = getLanguage() === "hi" ? "en" : "hi";
+      localStorage.setItem("tce-language", next);
+      params.set("lang", next);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState({}, "", url.href);
       applyLanguage();
     }));
     applyLanguage();
