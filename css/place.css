@@ -75,3 +75,18 @@
  .detail-gallery { grid-template-columns:1fr; }
  .detail-aside { padding:21px 19px; }
 }
+
+/* Avoid broken-looking Devanagari spacing in Hindi place guides */
+html[lang="hi"] .detail-heading h1,
+html[lang="hi"] .detail-story h2,
+html[lang="hi"] .detail-aside h2,
+html[lang="hi"] .highlight-card h3,
+html[lang="hi"] .visit-card h3 {
+  font-family: "Noto Serif Devanagari", serif;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+html[lang="hi"] :is(.detail-teaser, .detail-story p, .detail-aside p, .detail-note, .detail-area, .place-edition, .back-link) {
+  font-family: "Noto Sans Devanagari", sans-serif;
+  letter-spacing: normal;
+}
