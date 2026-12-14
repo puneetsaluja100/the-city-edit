@@ -17,7 +17,7 @@
   <header class="site-header">
     <a class="wordmark" href="#" aria-label="The City Edit home">the city <span>edit.</span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#discover">Discover</a>
+      <a href="#city-map">Explore the map</a>
       <a href="#about">Our point of view</a>
       <a href="#suggest">Suggest a place</a>
     </nav>
@@ -54,6 +54,65 @@
 
     <section class="ticker" aria-label="What we explore">
       <div>GOOD FOOD <span>✳</span> LOCAL STORIES <span>✳</span> HIDDEN GEMS <span>✳</span> CITY WALKS <span>✳</span> LITTLE DISCOVERIES <span>✳</span></div>
+    </section>
+
+
+    <section class="city-map-section section-wrap" id="city-map">
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">KOTA, AT A GLANCE</p>
+          <h2>Find your way to <em>something good.</em></h2>
+        </div>
+        <p class="section-description">A little map of places worth knowing. Pick a pin, find a story, and make a day of it.</p>
+      </div>
+
+      <div class="map-explorer">
+        <div class="map-canvas" id="city-map-canvas" aria-label="Illustrated map of Kota with interactive place markers">
+          <div class="map-topline"><span>THE KOTA EDIT</span><span>RAJASTHAN · INDIA</span></div>
+          <svg class="city-map-drawing" viewBox="0 0 1000 560" role="img" aria-label="Decorative illustrated map showing the Chambal River, roads, parks and neighbourhoods. Locations are approximate.">
+            <defs>
+              <pattern id="mapDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9c9b8" opacity=".55"/></pattern>
+            </defs>
+            <rect width="1000" height="560" fill="#eeece2"/>
+            <rect width="1000" height="560" fill="url(#mapDots)"/>
+            <path class="map-park" d="M65 90 Q190 35 310 105 T505 125 L475 245 Q340 285 240 220 T55 250Z"/>
+            <path class="map-park" d="M620 55 Q760 20 910 90 L945 220 Q820 255 720 195 T600 180Z"/>
+            <path class="map-river-shadow" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
+            <path class="map-river" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
+            <path class="map-road" d="M65 500 C180 390 210 300 335 245 S540 185 650 65"/>
+            <path class="map-road-edge" d="M65 500 C180 390 210 300 335 245 S540 185 650 65"/>
+            <path class="map-road" d="M160 25 C240 130 390 170 500 250 S730 335 970 275"/>
+            <path class="map-road-edge" d="M160 25 C240 130 390 170 500 250 S730 335 970 275"/>
+            <path class="map-road" d="M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
+            <path class="map-road-edge" d="M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
+            <path class="map-lane" d="M80 300 L220 270 L340 310 L455 285 L585 310 L730 255 L920 300"/>
+            <path class="map-lane" d="M300 40 L350 150 L420 220 L410 360"/>
+            <path class="map-lane" d="M760 30 L735 145 L790 235 L850 330"/>
+            <g class="map-labels">
+              <text x="115" y="160">NAYAPURA</text><text x="710" y="110">GUMANPURA</text>
+              <text x="365" y="330">OLD KOTA</text><text x="760" y="455">CHAMBAL RIVER</text>
+              <text x="525" y="90">TALWANDI</text><text x="105" y="365">DADABARI</text>
+            </g>
+            <g class="map-landmark"><circle cx="490" cy="215" r="18"/><path d="M481 220 L481 210 L490 202 L499 210 L499 220 M486 220 V212 H494 V220"/></g>
+            <text class="map-landmark-label" x="515" y="220">KOTA</text>
+            <text class="map-water-label" x="385" y="455" transform="rotate(-13 385 455)">CHAMBAL</text>
+            <text class="map-scale" x="28" y="530">A CURATED CITY MAP · NOT TO SCALE</text>
+          </svg>
+          <div class="map-markers" id="map-markers"></div>
+          <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
+          <div class="map-legend"><span><i class="legend-dot food"></i>Food</span><span><i class="legend-dot heritage"></i>Heritage</span><span><i class="legend-dot outdoors"></i>Outdoors</span></div>
+        </div>
+        <aside class="map-place-panel" id="map-place-panel" aria-live="polite">
+          <p class="eyebrow">YOUR NEXT FIND</p>
+          <span class="map-panel-category" id="map-panel-category">OUTDOORS</span>
+          <h3 id="map-panel-title">Pick a place on the map</h3>
+          <p class="map-panel-area" id="map-panel-area">Kota, Rajasthan</p>
+          <p class="map-panel-teaser" id="map-panel-teaser">Tap one of the pins to discover a place, its story and where to find it.</p>
+          <a class="map-panel-link" id="map-panel-link" href="#discover">Explore the places below ↗</a>
+          <div class="map-panel-foot"><span>✳</span> GOOD PLACES. GOOD STORIES.</div>
+        </aside>
+      </div>
+      <p class="map-caption">Pins are editorial markers, not turn-by-turn directions. Open a place for its map location.</p>
     </section>
 
     <section class="discover section-wrap" id="discover">
