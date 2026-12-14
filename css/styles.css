@@ -281,3 +281,19 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
   .map-river-flow, .map-park, .map-pin { animation: none !important; }
   .map-world { transition: none; }
 }
+
+/* Language and sharing controls */
+.header-actions { display:flex; align-items:center; gap:18px; }
+.language-toggle { border:1px solid var(--line); background:transparent; color:var(--ink); padding:8px 11px; font-size:11px; font-weight:700; cursor:pointer; }
+.language-toggle:hover { border-color:var(--orange); color:var(--orange-dark); }
+.whatsapp-share { color:#356b54; border-color:#9db6a5; }
+.ornament-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--orange); vertical-align:middle; }
+.map-panel-foot .ornament-dot { flex:0 0 7px; }
+@media (max-width:600px) {
+  .site-header { gap:10px; }
+  .header-actions { gap:10px; }
+  .header-cta { white-space:nowrap; }
+  .language-toggle { padding:7px 9px; }
+  .hero-actions { flex-wrap:wrap; gap:14px 18px; }
+  .whatsapp-share { display:inline-block; }
+}
