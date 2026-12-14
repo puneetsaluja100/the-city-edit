@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/place.css">
+  <script src="js/i18n.js" defer></script>
   <script src="js/place.js" defer></script>
 </head>
 <body>
@@ -22,12 +23,12 @@
       <a href="index.html#about">Our point of view</a>
       <a href="index.html#suggest">Suggest a place</a>
     </nav>
-    <a class="header-cta" href="index.html#discover">Explore Kota <span aria-hidden="true">↗</span></a>
+    <div class="header-actions"><button class="language-toggle" type="button" aria-label="Switch language">हिंदी</button><a class="header-cta" href="index.html#discover" data-i18n="exploreKota">Explore Kota <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main id="main" class="place-page">
     <div class="place-page-top">
-      <a class="back-link" href="index.html#discover">← Back to the Kota edit</a>
+      <a class="back-link" href="index.html#discover" data-i18n="backToEdit">← Back to the Kota edit</a>
       <span class="place-edition">THE CITY EDIT · KOTA, RAJASTHAN</span>
     </div>
     <div id="place-content" aria-live="polite">
