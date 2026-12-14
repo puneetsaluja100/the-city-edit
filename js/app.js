@@ -63,7 +63,7 @@ function createPlaceCard(place, index) {
   number.textContent = String(index + 1).padStart(2, "0");
   const symbol = document.createElement("span");
   symbol.className = "place-symbol";
-  symbol.textContent = (place.symbol === "✳" || place.symbol === "✺") ? "◆" : (place.symbol || "◆");
+  symbol.textContent = "◆";
   symbol.setAttribute("aria-hidden", "true");
   const category = document.createElement("span");
   category.className = "place-category";
