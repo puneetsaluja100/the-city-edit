@@ -297,3 +297,6 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
   .hero-actions { flex-wrap:wrap; gap:14px 18px; }
   .whatsapp-share { display:inline-block; }
 }
+
+.map-panel-foot > span:first-child { flex:0 0 7px; width:7px; height:7px; border-radius:50%; background:var(--orange); font-size:0; }
+.map-panel-foot > span:last-child { color:inherit; font-size:7px; }
