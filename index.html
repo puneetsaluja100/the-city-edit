@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="The City Edit is your thoughtful guide to India's cities — local food, heritage, hidden gems and stories worth sharing.">
+  <title>The City Edit — Every city has a story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="The City Edit home">the city <span>edit.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a>
+      <a href="#about">Our point of view</a>
+      <a href="#suggest">Suggest a place</a>
+    </nav>
+    <a class="header-cta" href="#discover">Explore Kota <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A little more local</p>
+        <h1>Every city<br>has a <em>story.</em></h1>
+        <p class="hero-intro">The places, flavours and little discoveries that make a city feel like yours. Thoughtfully picked, one city at a time.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#discover">Explore the city <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#about">What is The City Edit?</a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> Starting our journey in Kota, Rajasthan</div>
+      </div>
+      <div class="hero-art" aria-label="Illustrated inspiration from Kota, Rajasthan">
+        <div class="art-sun"></div>
+        <div class="art-label art-label-top">THE FIRST EDITION <span>01 / INDIA</span></div>
+        <div class="art-lake"></div>
+        <div class="art-palace">
+          <div class="palace-roof"></div>
+          <div class="palace-body"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="palace-base"></div>
+        </div>
+        <div class="art-arch arch-one"></div><div class="art-arch arch-two"></div>
+        <div class="art-ground"></div>
+        <div class="art-caption"><span>✳</span><div><strong>Kota, Rajasthan</strong><small>Our first city. Many stories to go.</small></div></div>
+        <div class="art-stamp">LOCAL<br>LOVED<br>FOUND</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="What we explore">
+      <div>GOOD FOOD <span>✳</span> LOCAL STORIES <span>✳</span> HIDDEN GEMS <span>✳</span> CITY WALKS <span>✳</span> LITTLE DISCOVERIES <span>✳</span></div>
+    </section>
+
+    <section class="discover section-wrap" id="discover">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE FIRST CITY EDITION</p>
+          <h2>Say hello to <em>Kota.</em></h2>
+        </div>
+        <p class="section-description">More than a student town. We're looking beyond the obvious to find the food, heritage and everyday places that give Kota its character.</p>
+      </div>
+
+      <div class="explore-toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="place-search" type="search" placeholder="Find a place or a story..." autocomplete="off" aria-label="Search places">
+        </label>
+        <div class="filters" role="group" aria-label="Filter places by category">
+          <button class="filter-chip is-active" data-filter="all" aria-pressed="true">All finds</button>
+          <button class="filter-chip" data-filter="food" aria-pressed="false">Food</button>
+          <button class="filter-chip" data-filter="heritage" aria-pressed="false">Heritage</button>
+          <button class="filter-chip" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+        </div>
+      </div>
+
+      <div class="places-grid" id="places-grid" aria-live="polite">
+        <p class="loading-state">Finding the good stuff...</p>
+      </div>
+      <p class="editorial-note"><span>✳</span> A considered edit, not an endless list. Every place is here for a reason.</p>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-mark">tce<span>.</span></div>
+      <div class="manifesto-copy">
+        <p class="eyebrow">A NOTE FROM THE EDITORS</p>
+        <h2>Not everything.<br><em>Just the things worth finding.</em></h2>
+        <p>Think of us as that local friend who knows the little breakfast place, the lane with a story and the sunset spot you would've missed. We bring together useful details and the stories behind them — city by city.</p>
+      </div>
+      <div class="manifesto-aside"><span>01</span><p>Curious by nature.<br>Local by choice.</p></div>
+    </section>
+
+    <section class="suggest-section section-wrap" id="suggest">
+      <div>
+        <p class="eyebrow">KNOW A PLACE?</p>
+        <h2>Good finds are<br>better <em>shared.</em></h2>
+      </div>
+      <div class="suggest-copy">
+        <p>Have a favourite Kota spot, a family-run food joint or a corner with a story? Tell us about it. We're always looking for the next local discovery.</p>
+        <a class="button button-outline" href="mailto:hello@thecityedit.in?subject=Suggest%20a%20place">Suggest a place <span aria-hidden="true">↗</span></a>
+        <small>Contact link is a temporary placeholder; we'll set up a proper submission form before launch.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark wordmark-footer" href="#">the city <span>edit.</span></a>
+    <p>Every city has a story. <span>Starting in India.</span></p>
+    <span class="footer-small">INDEPENDENTLY CURATED · MADE WITH CURIOSITY</span>
+  </footer>
+</body>
+</html>
