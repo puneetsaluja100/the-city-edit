@@ -1,7 +1,7 @@
 (() => {
   const translations = {
     hi: {
-      exploreKota:"कोटा देखें", eyebrowLocal:"थोड़ा और करीब से जानें", heroTitle:"हर शहर की<br>अपनी एक <em>कहानी।</em>",
+      discoverPage:"जगहें देखें", placeEdition:"द सिटी एडिट · कोटा, राजस्थान", footerLine:"हर शहर की अपनी कहानी है। शुरुआत भारत से।", exploreKota:"कोटा देखें", eyebrowLocal:"थोड़ा और करीब से जानें", heroTitle:"हर शहर की<br>अपनी एक <em>कहानी।</em>",
       heroIntro:"वे जगहें, स्वाद और छोटी-छोटी खोजें जो किसी शहर को अपना बना देती हैं। हर शहर से चुनी हुई खास बातें।",
       exploreCity:"शहर को जानें", whatIs:"The City Edit क्या है?", startingKota:"हमारी शुरुआत कोटा, राजस्थान से", firstCity:"हमारा पहला शहर। कहानियाँ अभी बाकी हैं।",
       shareKota:"WhatsApp पर कोटा शेयर करें ↗", goodPlaces:"अच्छी जगहें। शानदार कहानियाँ।",
