@@ -8,6 +8,7 @@ const mapPanel = {
   area: document.querySelector("#map-panel-area"),
   teaser: document.querySelector("#map-panel-teaser"),
   image: document.querySelector("#map-panel-image"),
+  imageWrap: document.querySelector(".map-panel-image-wrap"),
   link: document.querySelector("#map-panel-link")
 };
 
@@ -92,9 +93,11 @@ function selectMapPlace(place) {
     mapPanel.image.src = place.images.cover;
     mapPanel.image.alt = `${place.name} — featured photograph`;
     mapPanel.image.hidden = false;
-    mapPanel.image.onerror = () => { mapPanel.image.hidden = true; };
+    mapPanel.imageWrap.hidden = false;
+    mapPanel.image.onerror = () => { mapPanel.image.hidden = true; mapPanel.imageWrap.hidden = true; };
   } else {
     mapPanel.image.hidden = true;
+    mapPanel.imageWrap.hidden = true;
     mapPanel.image.removeAttribute("src");
   }
   mapPanel.link.href = `place.html?id=${encodeURIComponent(place.id)}`;
