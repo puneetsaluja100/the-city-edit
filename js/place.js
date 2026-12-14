@@ -1,5 +1,5 @@
 const content = document.querySelector("#place-content");
-const categoryLabels = { food: "Food & drink", heritage: "Heritage", outdoors: "Outdoors" };
+const categoryLabels = window.tceLanguage?.() === "hi" ? { food: "खाना-पीना", heritage: "विरासत", outdoors: "घूमने की जगहें" } : { food: "Food & drink", heritage: "Heritage", outdoors: "Outdoors" };
 const placeHindi = {
   "kishore-sagar":{name:"किशोर सागर तालाब",area:"किशोर सागर, गुमानपुरा",teaser:"कोटा की जानी-पहचानी झील किनारे की जगह। जगमंदिर के नज़ारे, शाम की सैर और पास की KST चौपाटी।"},
   "jagmandir-palace":{name:"जगमंदिर पैलेस",area:"किशोर सागर",teaser:"झील के बीच बना महल, जो किशोर सागर की पहचान है। कोटा के शाही अतीत की एक खूबसूरत झलक।"},
@@ -54,7 +54,7 @@ function renderPlace(place) {
 
   const heading = document.createElement("div");
   heading.className = "detail-heading";
-  addText("p", "eyebrow", categoryLabels[place.category] || "A local find", heading);
+  addText("p", "eyebrow", categoryLabels[place.category] || (window.tceLanguage?.() === "hi" ? "स्थानीय जगह" : "A local find"), heading);
   addText("h1", "", displayName, heading);
   addText("p", "detail-area", localPlace(place, "area") || place.area || "Kota, Rajasthan", heading);
   addText("p", "detail-teaser", localPlace(place, "teaser") || place.teaser || "", heading);
@@ -79,7 +79,7 @@ function renderPlace(place) {
   story.className = "detail-story";
   addText("p", "eyebrow", window.tceT ? window.tceT("closerLook", "A CLOSER LOOK") : "A CLOSER LOOK", story);
   addText("h2", "", window.tceT ? window.tceT("storyTitle", "The story of this place.") : "The story of this place.", story);
-  addText("p", "", place.story || place.teaser || "We're working on the story behind this place. Check back soon.", story);
+  addText("p", "", localPlace(place, "story") || localPlace(place, "teaser") || place.story || place.teaser || "We are working on the story behind this place.", story);
 
   const galleryPaths = (place.images?.gallery || []).filter(Boolean);
   if (galleryPaths.length) {
