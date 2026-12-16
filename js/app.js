@@ -85,12 +85,14 @@ function createPlaceCard(place, index) {
   link.href = `place.html?id=${encodeURIComponent(place.id)}`;
   link.textContent = window.tceT("readStory", "Read the story ↗");
   link.setAttribute("aria-label", `Read the guide to ${place.name}`);
+  link.addEventListener("click", () => { if (window.tceTrack) window.tceTrack("place_link_click", {place_id: place.id, place_name: place.name, source: "place_card"}); });
   info.append(title, area, story, link);
   article.append(artwork, info);
   return article;
 }
 
 function selectMapPlace(place) {
+  if (window.tceTrack) window.tceTrack("map_place_select", {place_id: place.id, place_name: place.name});
   selectedMapPlace = place;
   mapMarkers.querySelectorAll(".map-pin").forEach(pin => {
     const selected = pin.dataset.placeId === place.id;
