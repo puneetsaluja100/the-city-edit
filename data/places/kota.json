@@ -68,7 +68,13 @@
     "images": {
       "cover": "assets/images/places/kota/chambal-riverfront/cover.jpg",
       "gallery": [
-        "assets/images/places/kota/chambal-riverfront/architecture.jpg"
+        "assets/images/places/kota/chambal-riverfront/architecture.jpg",
+        "assets/images/places/kota/chambal-riverfront/gallery-01.JPG",
+        "assets/images/places/kota/chambal-riverfront/gallery-02.JPG",
+        "assets/images/places/kota/chambal-riverfront/gallery-03.jpg",
+        "assets/images/places/kota/chambal-riverfront/gallery-04.jpg",
+        "assets/images/places/kota/chambal-riverfront/gallery-05.jpg",
+        "assets/images/places/kota/chambal-riverfront/gallery-06.jpg"
       ]
     },
     "status": "candidate",
