@@ -233,3 +233,17 @@ html[lang="hi"] .related-card strong {
 html[lang="hi"] .riverfront-booking h3 { font-family:"Noto Serif Devanagari",serif; line-height:1.5; }
 html[lang="hi"] .riverfront-booking :is(p,li,a) { font-family:"Noto Sans Devanagari",sans-serif; letter-spacing:normal; }
 @media(max-width:480px) { .riverfront-booking { padding:19px 17px; } .riverfront-booking h3 { font-size:20px; } }
+
+
+/* Riverfront editorial depth: signature ghats and architectural stories */
+.riverfront-feature-section { margin:48px 0 42px; padding-top:28px; border-top:1px solid var(--line, #dedbd2); }
+.riverfront-feature-heading { max-width:520px; margin:8px 0 22px; font:500 clamp(25px,3vw,34px)/1.18 var(--serif); color:var(--ink, #30362f); }
+.riverfront-feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line, #dedbd2); border:1px solid var(--line, #dedbd2); }
+.riverfront-feature-card { position:relative; min-height:205px; padding:22px 22px 24px; background:var(--paper, #f7f5ef); }
+.riverfront-feature-number { display:block; margin-bottom:22px; color:var(--orange-dark, #a45b3d); font:500 13px/1 var(--serif); }
+.riverfront-feature-kicker { margin:0 0 8px; color:var(--orange-dark, #a45b3d); font-size:8px; font-weight:700; letter-spacing:1.25px; }
+.riverfront-feature-card h4 { margin:0 0 9px; color:var(--ink, #30362f); font:500 21px/1.2 var(--serif); }
+.riverfront-feature-description { max-width:44ch; margin:0; color:var(--muted, #74756d); font-size:10px; line-height:1.8; }
+html[lang="hi"] .riverfront-feature-heading, html[lang="hi"] .riverfront-feature-card h4 { font-family:"Noto Serif Devanagari",serif; line-height:1.5; }
+html[lang="hi"] .riverfront-feature-kicker, html[lang="hi"] .riverfront-feature-description { font-family:"Noto Sans Devanagari",sans-serif; letter-spacing:normal; }
+@media(max-width:600px) { .riverfront-feature-grid { grid-template-columns:1fr; } .riverfront-feature-card { min-height:0; padding:19px; } .riverfront-feature-number { margin-bottom:15px; } }
