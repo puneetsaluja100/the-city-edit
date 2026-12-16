@@ -164,16 +164,32 @@ function renderPlace(place) {
     const gallerySection = document.createElement("section");
     gallerySection.className = "detail-photo-section";
     addText("p", "eyebrow", language === "hi" ? "तस्वीरों में कोटा" : "A CLOSER LOOK IN FRAMES", gallerySection);
+    const galleryIntro = document.createElement("div");
+    galleryIntro.className = "detail-gallery-intro";
+    addText("h3", "", language === "hi" ? "नदी को अलग-अलग नज़रों से देखें।" : "The riverfront, from a few different angles.", galleryIntro);
+    addText("p", "", language === "hi" ? "किसी तस्वीर पर टैप करें और उसे बड़े रूप में देखें।" : "A small collection of details, architecture and riverside views. Select any frame to take a closer look.", galleryIntro);
+    addText("span", "detail-gallery-count", String(galleryPaths.length).padStart(2, "0") + (language === "hi" ? " तस्वीरें" : " FRAMES"), galleryIntro);
+    gallerySection.append(galleryIntro);
     const gallery = document.createElement("div");
     gallery.className = "detail-gallery";
     galleryPaths.forEach((src, index) => {
       const figure = document.createElement("figure");
+      figure.className = "detail-gallery-item";
+      const trigger = document.createElement("button");
+      trigger.className = "detail-gallery-trigger";
+      trigger.type = "button";
+      trigger.setAttribute("aria-label", (language === "hi" ? "तस्वीर " : "View photo ") + (index + 1) + " " + (language === "hi" ? "बड़े रूप में" : "larger"));
       const image = document.createElement("img");
       image.src = src;
       image.alt = displayName + " — " + (language === "hi" ? "तस्वीर " : "photo ") + (index + 1);
       image.loading = "lazy";
+      image.decoding = "async";
       image.onerror = () => figure.remove();
-      figure.append(image);
+      trigger.append(image);
+      const indexLabel = addText("span", "detail-gallery-index", String(index + 1).padStart(2, "0"), trigger);
+      indexLabel.setAttribute("aria-hidden", "true");
+      trigger.addEventListener("click", () => openPhotoViewer(galleryPaths, index, displayName, language));
+      figure.append(trigger);
       gallery.append(figure);
     });
     gallerySection.append(gallery);
@@ -204,6 +220,37 @@ function renderPlace(place) {
   body.append(story, aside);
   content.append(body);
 }
+
+function openPhotoViewer(paths, startIndex, title, language) {
+  let dialog = document.querySelector("#photo-viewer");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "photo-viewer";
+    dialog.className = "photo-viewer";
+    dialog.setAttribute("aria-label", language === "hi" ? "तस्वीर दर्शक" : "Photo viewer");
+    dialog.innerHTML = '<div class="photo-viewer-top"><span class="photo-viewer-title"></span><button class="photo-viewer-close" type="button" aria-label="Close photo viewer">×</button></div><div class="photo-viewer-stage"><button class="photo-viewer-nav photo-viewer-prev" type="button" aria-label="Previous photo">‹</button><img class="photo-viewer-image" alt=""><button class="photo-viewer-nav photo-viewer-next" type="button" aria-label="Next photo">›</button></div><div class="photo-viewer-caption" aria-live="polite"></div>';
+    document.body.append(dialog);
+    dialog.querySelector(".photo-viewer-close").addEventListener("click", () => dialog.close());
+    dialog.querySelector(".photo-viewer-prev").addEventListener("click", () => show(-1));
+    dialog.querySelector(".photo-viewer-next").addEventListener("click", () => show(1));
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  }
+  let current = startIndex;
+  const image = dialog.querySelector(".photo-viewer-image");
+  const caption = dialog.querySelector(".photo-viewer-caption");
+  const show = delta => {
+    current = (current + delta + paths.length) % paths.length;
+    image.src = paths[current];
+    image.alt = title + " — " + (language === "hi" ? "तस्वीर " : "photo ") + (current + 1);
+    caption.textContent = String(current + 1).padStart(2, "0") + " / " + String(paths.length).padStart(2, "0");
+    dialog.querySelector(".photo-viewer-prev").disabled = paths.length < 2;
+    dialog.querySelector(".photo-viewer-next").disabled = paths.length < 2;
+  };
+  dialog.querySelector(".photo-viewer-title").textContent = title;
+  show(0);
+  if (!dialog.open) dialog.showModal();
+}
+
 async function initialise() {
   const id = new URLSearchParams(window.location.search).get("id");
   if (!id) { showError(); return; }
