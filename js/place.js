@@ -77,6 +77,27 @@ function renderPlace(place) {
   const editorial = placeEditorial[place.id]?.[language] || null;
   const displayName = localPlace(place, "name") || place.name;
   document.title = displayName + " — The City Edit";
+  if (window.tceSetSeo) {
+    const description = (editorial?.intro || localPlace(place, "teaser") || place.teaser || "Discover this place in Kota with The City Edit.").replace(/\s+/g, " ").slice(0, 155);
+    const canonical = "https://thecityedit.netlify.app/place.html?id=" + encodeURIComponent(place.id);
+    const image = place.images?.cover ? new URL(place.images.cover, window.location.href).href : "https://thecityedit.netlify.app/assets/images/brand/the-city-edit-social.jpg";
+    window.tceSetSeo({
+      title: displayName + " in Kota, Rajasthan — The City Edit",
+      description,
+      url: canonical,
+      image,
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "TouristAttraction",
+        "name": displayName,
+        "description": description,
+        "url": canonical,
+        "image": image,
+        "address": {"@type":"PostalAddress","addressLocality":"Kota","addressRegion":"Rajasthan","addressCountry":"IN"},
+        "containedInPlace": {"@type":"City","name":"Kota"}
+      }
+    });
+  }
   const hero = document.createElement("section");
   hero.className = "detail-hero" + (place.id === "chambal-riverfront" ? " detail-hero-riverfront" : "");
   const imageWrap = document.createElement("div");
@@ -310,6 +331,7 @@ async function initialise() {
     const places = await response.json();
     const place = places.find(item => item.id === id);
     if (!place) { showError(); return; }
+    if (window.tceTrack) window.tceTrack("place_view", {place_id: place.id, place_name: place.name, language: lang()});
     window.currentTcePlace = place;
     window.currentTcePlaces = places;
     renderPlace(place);
