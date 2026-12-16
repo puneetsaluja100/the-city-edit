@@ -1,0 +1,43 @@
+{
+  "heritage-trail": {
+    "kicker": "THE HERITAGE EDIT",
+    "title": "Stories in stone.",
+    "intro": "Step into the older layers of Kota. This edit brings together the city's royal architecture and the details that reward a slower look.",
+    "note": "A thoughtful starting point for anyone curious about Kota's history and built heritage.",
+    "stops": [
+      "garh-palace",
+      "jagmandir-palace"
+    ]
+  },
+  "lakeside-day": {
+    "kicker": "THE LAKESIDE EDIT",
+    "title": "A little by the water.",
+    "intro": "Make room for a slower side of Kota. Begin with the lake, take in the island palace and let the Kishore Sagar neighbourhood set the pace.",
+    "note": "A relaxed collection centred around the Kishore Sagar area. Check local access before travelling.",
+    "stops": [
+      "kishore-sagar",
+      "jagmandir-palace",
+      "seven-wonders-park"
+    ]
+  },
+  "photo-stops": {
+    "kicker": "THE PHOTO EDIT",
+    "title": "Chase a better frame.",
+    "intro": "From striking riverside architecture to the lake's changing reflections, discover places where Kota's character makes a memorable photograph.",
+    "note": "Light changes throughout the day; treat these as inspiration rather than guaranteed photography conditions.",
+    "stops": [
+      "chambal-riverfront",
+      "kishore-sagar",
+      "seven-wonders-park"
+    ]
+  },
+  "local-flavours": {
+    "kicker": "THE FOOD EDIT",
+    "title": "Come hungry.",
+    "intro": "Kota's food story deserves more than a quick stop. Start with its beloved kachori culture and discover the flavours locals return to.",
+    "note": "This is an editorial food-trail starting point. Individual vendors and verified addresses will be added as they are researched.",
+    "stops": [
+      "kota-kachori"
+    ]
+  }
+}
