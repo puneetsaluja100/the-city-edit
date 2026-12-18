@@ -79,7 +79,7 @@ function renderPlace(place) {
   document.title = displayName + " — The City Edit";
   if (window.tceSetSeo) {
     const description = (editorial?.intro || localPlace(place, "teaser") || place.teaser || "Discover this place in Kota with The City Edit.").replace(/\s+/g, " ").slice(0, 155);
-    const canonical = place.id === "chambal-riverfront" ? "https://thecityedit.netlify.app/kota-riverfront.html" : "https://thecityedit.netlify.app/place.html?id=" + encodeURIComponent(place.id);
+    const canonical = place.id === "chambal-riverfront" ? "https://thecityedit.netlify.app/kota/places/kota-riverfront/" : "https://thecityedit.netlify.app/place.html?id=" + encodeURIComponent(place.id);
     const image = place.images?.cover ? new URL(place.images.cover, window.location.href).href : "https://thecityedit.netlify.app/assets/images/places/kota/chambal-riverfront/cover.jpg";
     window.tceSetSeo({
       title: displayName + " in Kota, Rajasthan — The City Edit",
