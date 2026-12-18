@@ -358,3 +358,9 @@ html[lang="hi"] .riverfront-feature-kicker, html[lang="hi"] .riverfront-feature-
 @media(prefers-reduced-motion:reduce) {
   .detail-cover,.detail-gallery img { transition:none; }
 }
+
+
+/* Photo journal interaction polish */
+.detail-gallery-trigger { border:0; border-radius:0; }
+.detail-gallery-index { position:absolute; right:12px; bottom:11px; color:#fff; font-size:9px; font-weight:700; letter-spacing:1px; text-shadow:0 1px 8px #000; pointer-events:none; }
+.photo-viewer-image { width:auto; height:auto; }
