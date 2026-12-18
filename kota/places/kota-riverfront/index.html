@@ -95,13 +95,13 @@
           <p class="eyebrow">A CLOSER LOOK IN FRAMES</p>
           <div class="detail-gallery-intro"><h3>The riverfront, from a few different angles.</h3><p>A small collection of details, architecture and riverside views, photographed for The City Edit.</p><span class="detail-gallery-count">07 FRAMES</span></div>
           <div class="detail-gallery">
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/architecture.jpg" alt="Architectural detail at Kota Riverfront" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-01.JPG" alt="Kota Riverfront view, photograph 2" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-02.JPG" alt="Kota Riverfront view, photograph 3" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-03.jpg" alt="Kota Riverfront view, photograph 4" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-04.jpg" alt="Kota Riverfront view, photograph 5" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-05.jpg" alt="Kota Riverfront view, photograph 6" loading="lazy"></figure>
-            <figure class="detail-gallery-item"><img src="/assets/images/places/kota/chambal-riverfront/gallery-06.jpg" alt="Kota Riverfront view, photograph 7" loading="lazy"></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="0" aria-label="Open photograph 1"><img src="/assets/images/places/kota/chambal-riverfront/architecture.jpg" alt="Architectural detail at Kota Riverfront" loading="lazy"><span class="detail-gallery-index">01 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="1" aria-label="Open photograph 2"><img src="/assets/images/places/kota/chambal-riverfront/gallery-01.JPG" alt="Kota Riverfront view, photograph 2" loading="lazy"><span class="detail-gallery-index">02 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="2" aria-label="Open photograph 3"><img src="/assets/images/places/kota/chambal-riverfront/gallery-02.JPG" alt="Kota Riverfront view, photograph 3" loading="lazy"><span class="detail-gallery-index">03 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="3" aria-label="Open photograph 4"><img src="/assets/images/places/kota/chambal-riverfront/gallery-03.jpg" alt="Kota Riverfront view, photograph 4" loading="lazy"><span class="detail-gallery-index">04 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="4" aria-label="Open photograph 5"><img src="/assets/images/places/kota/chambal-riverfront/gallery-04.jpg" alt="Kota Riverfront view, photograph 5" loading="lazy"><span class="detail-gallery-index">05 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="5" aria-label="Open photograph 6"><img src="/assets/images/places/kota/chambal-riverfront/gallery-05.jpg" alt="Kota Riverfront view, photograph 6" loading="lazy"><span class="detail-gallery-index">06 / 07</span></button></figure>
+            <figure class="detail-gallery-item"><button class="detail-gallery-trigger" type="button" data-gallery-index="6" aria-label="Open photograph 7"><img src="/assets/images/places/kota/chambal-riverfront/gallery-06.jpg" alt="Kota Riverfront view, photograph 7" loading="lazy"><span class="detail-gallery-index">07 / 07</span></button></figure>
           </div>
         </section>
         <section class="detail-related">
@@ -126,6 +126,42 @@
       </aside>
     </section>
   </main>
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Kota Riverfront photo gallery">
+    <div class="photo-viewer-top"><span class="photo-viewer-title">Kota Riverfront · Photo journal</span><button class="photo-viewer-close" type="button" aria-label="Close gallery">×</button></div>
+    <div class="photo-viewer-stage"><button class="photo-viewer-nav photo-viewer-prev" type="button" aria-label="Previous photograph">‹</button><img class="photo-viewer-image" alt=""><button class="photo-viewer-nav photo-viewer-next" type="button" aria-label="Next photograph">›</button></div>
+    <p class="photo-viewer-caption" aria-live="polite"></p>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('photo-viewer');
+      const triggers = [...document.querySelectorAll('.detail-gallery-trigger')];
+      if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
+      const image = dialog.querySelector('.photo-viewer-image');
+      const caption = dialog.querySelector('.photo-viewer-caption');
+      const previous = dialog.querySelector('.photo-viewer-prev');
+      const next = dialog.querySelector('.photo-viewer-next');
+      let active = 0;
+      const show = (index) => {
+        active = (index + triggers.length) % triggers.length;
+        const source = triggers[active].querySelector('img');
+        image.src = source.currentSrc || source.src;
+        image.alt = source.alt;
+        caption.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(triggers.length).padStart(2, '0');
+      };
+      triggers.forEach((trigger, index) => trigger.addEventListener('click', () => {
+        show(index);
+        dialog.showModal();
+      }));
+      previous.addEventListener('click', () => show(active - 1));
+      next.addEventListener('click', () => show(active + 1));
+      dialog.querySelector('.photo-viewer-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') show(active - 1);
+        if (event.key === 'ArrowRight') show(active + 1);
+      });
+    })();
+  </script>
   <footer class="site-footer">
     <a class="wordmark wordmark-footer" href="/">the city <span>edit.</span></a>
     <p>Every city has a story. <span>Starting in India.</span></p>
