@@ -364,3 +364,9 @@ html[lang="hi"] .riverfront-feature-kicker, html[lang="hi"] .riverfront-feature-
 .detail-gallery-trigger { border:0; border-radius:0; }
 .detail-gallery-index { position:absolute; right:12px; bottom:11px; color:#fff; font-size:9px; font-weight:700; letter-spacing:1px; text-shadow:0 1px 8px #000; pointer-events:none; }
 .photo-viewer-image { width:auto; height:auto; }
+
+
+/* Clear, scannable visitor information on the Riverfront guide */
+.riverfront-visit-list{display:grid;gap:11px;margin:16px 0 20px;padding:0;list-style:none}
+.riverfront-visit-list li{padding-left:14px;border-left:2px solid rgba(170,103,72,.42);color:var(--muted);font-size:12px;line-height:1.65}
+.riverfront-visit-list strong{color:var(--ink);font-weight:600}
