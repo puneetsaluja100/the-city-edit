@@ -39,6 +39,11 @@ function localPlace(place, field) {
 function categoryLabel(category) {
   return window.tceLanguage?.() === "hi" ? (categoryLabelsHi[category] || "खोजें") : (categoryLabels[category] || "Discover");
 }
+function placeUrl(place) {
+  return place.id === "chambal-riverfront"
+    ? "/kota/places/kota-riverfront/"
+    : `/place.html?id=${encodeURIComponent(place.id)}`;
+}
 const pinColors = { food: "#d58b55", heritage: "#b68b5c", outdoors: "#718c7d" };
 
 function createPlaceCard(place, index) {
@@ -82,7 +87,7 @@ function createPlaceCard(place, index) {
   story.textContent = localPlace(place, "teaser") || place.teaser;
   const link = document.createElement("a");
   link.className = "place-link";
-  link.href = `place.html?id=${encodeURIComponent(place.id)}`;
+  link.href = placeUrl(place);
   link.textContent = window.tceT("readStory", "Read the story ↗");
   link.setAttribute("aria-label", `Read the guide to ${place.name}`);
   link.addEventListener("click", () => { if (window.tceTrack) window.tceTrack("place_link_click", {place_id: place.id, place_name: place.name, source: "place_card"}); });
@@ -114,7 +119,7 @@ function selectMapPlace(place) {
     mapPanel.imageWrap.hidden = true;
     mapPanel.image.removeAttribute("src");
   }
-  mapPanel.link.href = `place.html?id=${encodeURIComponent(place.id)}`;
+  mapPanel.link.href = placeUrl(place);
   mapPanel.link.textContent = window.tceT("mapRead", "Read the story ↗");
 }
 
