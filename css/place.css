@@ -411,3 +411,37 @@ html[lang="hi"] .place-section-nav a { font-family:"Noto Sans Devanagari",sans-s
   .place-section-nav-label { flex:0 0 auto; }
   .place-section-nav a { flex:0 0 auto; }
 }
+
+
+/* Optional editorial fact strip for places with useful, verified context */
+.detail-stat-strip {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:1160px; margin:0 auto; padding:27px 0 24px;
+  border-bottom:1px solid var(--line);
+}
+.detail-stat {
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+  padding:0 24px; border-left:1px solid var(--line);
+}
+.detail-stat:first-child { padding-left:0; border-left:0; }
+.detail-stat strong {
+  color:var(--ink); font:500 clamp(25px,3vw,36px)/1 var(--serif);
+  letter-spacing:-1px;
+}
+.detail-stat span {
+  color:var(--muted); font-size:9px; font-weight:700;
+  letter-spacing:1.2px; text-transform:uppercase;
+}
+html[lang="hi"] .detail-stat strong {
+  font-family:"Noto Serif Devanagari",serif; letter-spacing:normal;
+}
+html[lang="hi"] .detail-stat span {
+  font-family:"Noto Sans Devanagari",sans-serif; letter-spacing:normal;
+}
+@media(max-width:600px) {
+  .detail-stat-strip { padding:21px 0 18px; }
+  .detail-stat { padding:0 12px; gap:7px; }
+  .detail-stat strong { font-size:25px; }
+  .detail-stat span { font-size:8px; line-height:1.5; letter-spacing:.5px; }
+  html[lang="hi"] .detail-stat span { letter-spacing:normal; }
+}
