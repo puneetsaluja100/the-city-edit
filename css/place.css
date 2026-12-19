@@ -377,3 +377,37 @@ html[lang="hi"] .riverfront-feature-kicker, html[lang="hi"] .riverfront-feature-
 .detail-gallery-caption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:34px 54px 16px 16px;background:linear-gradient(transparent,rgba(12,16,16,.78));color:#fff;font-family:"DM Sans",sans-serif;font-size:11px;line-height:1.5;letter-spacing:.1px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .detail-gallery-index{z-index:2}
 @media(max-width:600px){.detail-gallery-caption{font-size:10px;padding:26px 42px 12px 11px}}
+
+
+/* Reusable guide navigation — quick access to the useful parts of each place */
+.place-section-nav {
+  display:flex; align-items:center; flex-wrap:wrap; gap:9px 22px;
+  min-height:62px; margin:0; padding:13px 2px;
+  border-bottom:1px solid var(--line);
+}
+.place-section-nav-label {
+  margin-right:4px; color:var(--orange-dark); font-size:8px;
+  font-weight:700; letter-spacing:1.6px;
+}
+.place-section-nav a {
+  position:relative; padding:7px 0; color:#66695f;
+  font-size:10px; font-weight:600; transition:color .2s;
+}
+.place-section-nav a::after {
+  content:""; position:absolute; left:0; right:100%; bottom:1px;
+  height:1px; background:var(--orange); transition:right .2s;
+}
+.place-section-nav a:hover { color:var(--ink); }
+.place-section-nav a:hover::after,.place-section-nav a:focus-visible::after { right:0; }
+.detail-story [id],.detail-aside[id] { scroll-margin-top:28px; }
+html[lang="hi"] .place-section-nav-label,
+html[lang="hi"] .place-section-nav a { font-family:"Noto Sans Devanagari",sans-serif; letter-spacing:normal; }
+@media(max-width:600px) {
+  .place-section-nav {
+    flex-wrap:nowrap; gap:18px; margin:0 -14px; padding:12px 14px;
+    overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+  }
+  .place-section-nav::-webkit-scrollbar { display:none; }
+  .place-section-nav-label { flex:0 0 auto; }
+  .place-section-nav a { flex:0 0 auto; }
+}
