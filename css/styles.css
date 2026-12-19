@@ -489,3 +489,90 @@ html[lang="hi"] :is(.hero-intro,.section-description,.place-story,.place-area,.p
 .map-controls button { border-radius:2px; }
 .map-hint { border:1px solid rgba(117,119,103,.1); }
 @media (prefers-reduced-motion:reduce) { .map-park-detail,.map-tree-dots circle { animation:none!important; } }
+
+
+/* City Edit map markers — quiet category dots, numbered editorial trail stops */
+.map-pin {
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  transform:translate(-50%,-50%);
+  rotate:0deg;
+  border:2px solid rgba(248,247,240,.96);
+  border-radius:50%;
+  background:var(--pin-color,#718c7d);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(43,45,37,.18);
+  font-size:0;
+  transition:width .2s ease,height .2s ease,background .2s ease,box-shadow .2s ease,scale .2s ease;
+}
+.map-pin::after {
+  position:absolute;
+  inset:0;
+  width:auto;
+  height:auto;
+  top:auto;
+  left:auto;
+  translate:0 0;
+  rotate:0deg;
+  border-radius:50%;
+  background:transparent;
+  box-shadow:none;
+  content:"";
+}
+.map-pin-number {
+  display:none;
+  position:relative;
+  z-index:1;
+  color:#fff;
+  font:700 9px/1 "DM Sans",sans-serif;
+  letter-spacing:.1px;
+}
+.map-pin:hover,.map-pin:focus-visible {
+  z-index:4;
+  scale:1.12;
+  outline:2px solid rgba(48,52,43,.65);
+  outline-offset:3px;
+}
+.map-pin.is-selected {
+  z-index:5;
+  width:37px;
+  height:37px;
+  background:#c96b49;
+  border-color:#fffaf0;
+  box-shadow:0 0 0 5px rgba(201,107,73,.2),0 5px 14px rgba(32,35,31,.22);
+}
+.map-pin.is-trail-stop {
+  width:32px;
+  height:32px;
+  background:#a9784f;
+  box-shadow:0 2px 9px rgba(43,45,37,.2);
+}
+.map-pin.is-trail-stop .map-pin-number { display:block; }
+.map-pin.is-trail-stop.is-selected {
+  width:39px;
+  height:39px;
+  background:#c96b49;
+  box-shadow:0 0 0 6px rgba(201,107,73,.22),0 5px 14px rgba(32,35,31,.24);
+}
+.map-pin::before {
+  bottom:calc(100% + 8px);
+  transform:none;
+  padding:7px 10px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:3px;
+  background:#30332c;
+  font-size:9px;
+  box-shadow:0 4px 12px rgba(32,35,31,.16);
+}
+.map-pin.is-hidden { display:none; }
+@media(max-width:600px) {
+  .map-pin { width:29px;height:29px; }
+  .map-pin.is-selected { width:35px;height:35px; }
+  .map-pin.is-trail-stop { width:31px;height:31px; }
+  .map-pin.is-trail-stop.is-selected { width:37px;height:37px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .map-pin { transition:none; }
+}
