@@ -69,7 +69,7 @@ Long-form place copy (headings, highlights, visit notes, related places) and the
 - **Illustrated map.** An inline SVG with absolutely positioned pin buttons. It supports drag to pan, mouse-wheel and button zoom (1x to 2.4x) and a reset. Selecting a pin updates a side panel with the image, teaser and a link to the guide.
 - **Photo gallery.** A native `<dialog>` viewer with previous and next controls. JSON-driven pages use `openPhotoViewer()` in `js/place.js`. The static Riverfront page has its own inline script.
 - **SEO.** `js/seo.js` provides `tceSetSeo()`, which updates the title, description, canonical URL, Open Graph and Twitter tags and JSON-LD on JS-rendered pages. Static pages carry their metadata in the HTML. JSON-LD types used: `WebSite`, `CollectionPage` and `TouristAttraction`. `sitemap.xml` and `robots.txt` are maintained by hand.
-- **Analytics.** `js/analytics.js` loads GA4 using the measurement ID in `js/analytics-config.js` and exposes `tceTrack()`. Custom events: `place_link_click`, `map_place_select`, `place_view` and `experience_view`. See [privacy.html](privacy.html) for the visitor-facing notice.
+- **Analytics.** `js/analytics.js` loads GA4 using the measurement ID in `js/analytics-config.js` and exposes `tceTrack()`. It loads on every page except the privacy notice. Custom events: `place_link_click`, `map_place_select`, `place_view` and `experience_view`. See [privacy.html](privacy.html) for the visitor-facing notice.
 - **Cache busting.** Asset URLs in the HTML carry a manual `?v=YYYYMMDD-N` suffix. Bump it when you change a CSS or JS file.
 
 ## Project structure
@@ -124,7 +124,7 @@ Then open <http://localhost:8000>. Serve from the repo root: the static pages un
 ## Adding content
 
 **A place**
-1. Add images under `assets/images/places/kota/<place-id>/`.
+1. Add images under `assets/images/places/kota/<place-id>/`. Export them as real JPEGs about 2000px on the long edge (roughly 0.2 to 0.5 MB each); the gallery grid loads them directly.
 2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `place.html?id=<place-id>`.
 3. Optional: add long-form copy to `placeEditorial` in `js/place.js`, plus Hindi text to `placeHindi` in both `js/place.js` and `js/app.js`. Without them the page falls back to the JSON text in English.
 4. Add the URL to `sitemap.xml` and a card to `kota/places/index.html`, which is hand-maintained.
@@ -149,9 +149,7 @@ The site is hosted on Netlify at <https://thecityedit.netlify.app>. The reposito
 
 - **Front end is still Kota-specific.** `js/app.js`, `js/place.js` and `js/experience.js` fetch `data/places/kota.json` (and the Kota experiences) directly, and `data/cities.json` is unused. A second city needs small code changes as well as new data files.
 - **Some content is outside JSON.** Long-form place copy and Hindi text are in JS, and `placeHindi` is duplicated in two files. Homepage experience cards and the directory cards are hand-written HTML, so a new place or experience means edits in several files.
-- **Analytics and runtime SEO are not on every page.** Only `index.html` and `place.html` load `analytics.js` and `seo.js`. `experience.html` loads only `experience.js`, so its `experience_view` event and dynamic meta tags do not fire. The static `/kota/` pages and the Riverfront guide have no analytics.
 - **Hindi is partial.** The static Riverfront guide, the directory pages and the experience pages are English only.
-- **Very large gallery photos.** The Riverfront gallery originals range from about 0.25 MB to 11.8 MB, and three are over 10 MB. The gallery grid loads them directly, so resize and compress them (for example to about 2000px wide) before adding more galleries.
 - **Verification is incomplete.** No place has `lastChecked` set, and only the Riverfront guide has verified visit details. "Suggest a place" is a `mailto:` placeholder rather than a form.
 
 ## Roadmap
