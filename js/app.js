@@ -2,6 +2,8 @@ const grid = document.querySelector("#places-grid");
 const searchInput = document.querySelector("#place-search");
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
 const mapMarkers = document.querySelector("#map-markers");
+const mapTrailOptions = document.querySelector("#map-trail-options");
+const mapTrailNote = document.querySelector("#map-trail-note");
 const mapPanel = {
   category: document.querySelector("#map-panel-category"),
   title: document.querySelector("#map-panel-title"),
@@ -16,6 +18,8 @@ const mapPanel = {
 let places = [];
 let activeFilter = "all";
 let selectedMapPlace = null;
+let mapExperiences = {};
+let activeMapTrail = "all";
 const mapCanvas = document.querySelector("#city-map-canvas");
 const mapWorld = document.querySelector("#map-world");
 let mapScale = 1;
@@ -134,6 +138,63 @@ function selectMapPlace(place) {
   };
 }
 
+function renderMapTrails() {
+  if (!mapTrailOptions) return;
+  mapTrailOptions.replaceChildren();
+  const allButton = document.createElement("button");
+  allButton.type = "button";
+  allButton.className = "map-trail-chip";
+  allButton.dataset.mapTrail = "all";
+  allButton.textContent = "All places";
+  allButton.setAttribute("aria-pressed", "false");
+  allButton.addEventListener("click", () => selectMapTrail("all"));
+  mapTrailOptions.append(allButton);
+  Object.entries(mapExperiences).forEach(([id, trail]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "map-trail-chip";
+    button.dataset.mapTrail = id;
+    button.textContent = trail.kicker.replace(/^THE /, "").replace(/ EDIT$/, "");
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => selectMapTrail(id));
+    mapTrailOptions.append(button);
+  });
+  updateMapTrailUI();
+}
+
+function selectMapTrail(id) {
+  activeMapTrail = id;
+  updateMapTrailUI();
+  applyMapFilter();
+  const trail = mapExperiences[id];
+  const stops = trail?.stops || places.map(place => place.id);
+  const firstVisible = places.find(place => stops.includes(place.id) &&
+    (activeFilter === "all" || place.category === activeFilter));
+  if (firstVisible) selectMapPlace(firstVisible);
+  if (window.tceTrack) window.tceTrack("map_trail_select", {
+    trail_id: id,
+    trail_name: trail?.kicker || "All places",
+    stop_count: stops.length
+  });
+}
+
+function updateMapTrailUI() {
+  mapTrailOptions?.querySelectorAll("[data-map-trail]").forEach(button => {
+    const selected = button.dataset.mapTrail === activeMapTrail;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  const trail = mapExperiences[activeMapTrail];
+  if (mapTrailNote) {
+    if (trail) {
+      const count = trail.stops?.length || 0;
+      mapTrailNote.textContent = `${trail.intro} · ${count} curated ${count === 1 ? "stop" : "stops"}.`;
+    } else {
+      mapTrailNote.textContent = "Explore all the places in our Kota edit.";
+    }
+  }
+}
+
 function renderMap() {
   mapMarkers.replaceChildren();
   places.forEach(place => {
@@ -222,14 +283,22 @@ function renderPlaces() {
 }
 
 function applyMapFilter() {
+  const trailStops = mapExperiences[activeMapTrail]?.stops;
   mapMarkers.querySelectorAll(".map-pin").forEach(pin => {
     const place = places.find(item => item.id === pin.dataset.placeId);
-    const visible = activeFilter === "all" || place?.category === activeFilter;
-    pin.classList.toggle("is-hidden", !visible);
+    const matchesCategory = activeFilter === "all" || place?.category === activeFilter;
+    const matchesTrail = !trailStops || trailStops.includes(place?.id);
+    pin.classList.toggle("is-hidden", !(matchesCategory && matchesTrail));
   });
-  if (selectedMapPlace && activeFilter !== "all" && selectedMapPlace.category !== activeFilter) {
-    const next = places.find(place => place.category === activeFilter);
-    if (next) selectMapPlace(next);
+  const selectedVisible = selectedMapPlace &&
+    (activeFilter === "all" || selectedMapPlace.category === activeFilter) &&
+    (!trailStops || trailStops.includes(selectedMapPlace.id));
+  if (!selectedVisible) {
+    const firstVisible = places.find(place =>
+      (activeFilter === "all" || place.category === activeFilter) &&
+      (!trailStops || trailStops.includes(place.id))
+    );
+    if (firstVisible) selectMapPlace(firstVisible);
   }
 }
 
@@ -252,6 +321,13 @@ async function initialise() {
     const response = await fetch("data/places/kota.json");
     if (!response.ok) throw new Error(`Could not load Kota places (${response.status})`);
     places = await response.json();
+    try {
+      const trailResponse = await fetch("data/experiences/kota.json");
+      if (trailResponse.ok) mapExperiences = await trailResponse.json();
+    } catch (trailError) {
+      console.warn("Kota map trails could not be loaded.", trailError);
+    }
+    renderMapTrails();
     renderPlaces();
     renderMap();
   } catch (error) {
