@@ -170,7 +170,7 @@ function selectMapTrail(id) {
   const stops = trail?.stops || places.map(place => place.id);
   const firstVisible = places.find(place => stops.includes(place.id) &&
     (activeFilter === "all" || place.category === activeFilter));
-  if (firstVisible) selectMapPlace(firstVisible);
+  if (firstVisible && selectedMapPlace?.id !== firstVisible.id) selectMapPlace(firstVisible);
   if (window.tceTrack) window.tceTrack("map_trail_select", {
     trail_id: id,
     trail_name: trail?.kicker || "All places",
