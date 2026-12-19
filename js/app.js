@@ -207,9 +207,13 @@ function renderMap() {
     pin.style.top = `${place.mapPosition.y}%`;
     pin.style.setProperty("--pin-color", pinColors[place.category] || "#718c7d");
     pin.title = place.name;
+    pin.dataset.category = place.category;
+    const number = document.createElement("span");
+    number.className = "map-pin-number";
+    number.setAttribute("aria-hidden", "true");
+    pin.append(number);
     pin.setAttribute("aria-label", `Show ${place.name} on the map`);
     pin.setAttribute("aria-pressed", "false");
-    pin.setAttribute("aria-label", `Show ${place.name} on the map`);
     pin.addEventListener("click", () => selectMapPlace(place));
     mapMarkers.append(pin);
   });
@@ -287,8 +291,15 @@ function applyMapFilter() {
   mapMarkers.querySelectorAll(".map-pin").forEach(pin => {
     const place = places.find(item => item.id === pin.dataset.placeId);
     const matchesCategory = activeFilter === "all" || place?.category === activeFilter;
-    const matchesTrail = !trailStops || trailStops.includes(place?.id);
+    const stopIndex = trailStops?.indexOf(place?.id) ?? -1;
+    const matchesTrail = !trailStops || stopIndex >= 0;
+    const number = pin.querySelector(".map-pin-number");
     pin.classList.toggle("is-hidden", !(matchesCategory && matchesTrail));
+    pin.classList.toggle("is-trail-stop", Boolean(trailStops && stopIndex >= 0));
+    if (number) number.textContent = trailStops && stopIndex >= 0 ? String(stopIndex + 1).padStart(2, "0") : "";
+    pin.setAttribute("aria-label", trailStops && stopIndex >= 0
+      ? `Stop ${stopIndex + 1}: ${place.name}`
+      : `Show ${place.name} on the map`);
   });
   const selectedVisible = selectedMapPlace &&
     (activeFilter === "all" || selectedMapPlace.category === activeFilter) &&
