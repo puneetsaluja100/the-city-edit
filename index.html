@@ -118,34 +118,48 @@
           <div class="map-world" id="map-world">
           <svg class="city-map-drawing" viewBox="0 0 1000 560" preserveAspectRatio="none" role="img" aria-label="Decorative illustrated map showing the Chambal River, roads, parks and neighbourhoods. Locations are approximate.">
             <defs>
-              <pattern id="mapDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9c9b8" opacity=".55"/></pattern>
+              <pattern id="mapDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#b9b6a8" opacity=".34"/></pattern>
+              <pattern id="mapBlocks" width="92" height="82" patternUnits="userSpaceOnUse">
+                <path d="M8 9h24v17H8z M48 7h31v25H48z M13 48h39v22H13z M62 48h19v17H62z" fill="#e4e0d3" opacity=".55" stroke="#d5d0c2" stroke-width="1"/>
+              </pattern>
+              <pattern id="waterLines" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M2 8q7-4 14 0t14 0" fill="none" stroke="#f4f5ed" stroke-width="1" opacity=".5"/></pattern>
             </defs>
-            <rect width="1000" height="560" fill="#eeece2"/>
+            <rect width="1000" height="560" fill="#f1efe6"/>
+            <rect width="1000" height="560" fill="url(#mapBlocks)" opacity=".62"/>
             <rect width="1000" height="560" fill="url(#mapDots)"/>
             <path class="map-park" d="M65 90 Q190 35 310 105 T505 125 L475 245 Q340 285 240 220 T55 250Z"/>
+            <path class="map-park-detail" d="M90 126Q190 76 286 128T458 148M84 202Q205 165 300 215T450 211"/>
             <path class="map-park" d="M620 55 Q760 20 910 90 L945 220 Q820 255 720 195 T600 180Z"/>
+            <path class="map-park-detail" d="M654 93Q770 52 890 112M635 158Q770 126 914 184"/>
+            <path class="map-park" d="M770 345Q850 310 930 355L965 435Q875 475 795 430Z"/>
+            <g class="map-tree-dots">
+              <circle cx="115" cy="145" r="5"/><circle cx="147" cy="119" r="4"/><circle cx="180" cy="175" r="5"/><circle cx="225" cy="132" r="4"/><circle cx="278" cy="190" r="5"/><circle cx="330" cy="155" r="4"/><circle cx="390" cy="184" r="5"/><circle cx="690" cy="105" r="5"/><circle cx="738" cy="78" r="4"/><circle cx="795" cy="145" r="5"/><circle cx="850" cy="105" r="4"/><circle cx="890" cy="165" r="5"/><circle cx="820" cy="385" r="4"/><circle cx="880" cy="410" r="5"/>
+            </g>
             <path class="map-river-shadow" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
+            <path class="map-river-bank" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
             <path class="map-river" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
+            <path class="map-river-texture" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
             <path class="map-river-flow" d="M-30 425 C120 350 170 470 300 395 S470 340 560 400 S760 485 850 375 S960 300 1040 335"/>
-            <path class="map-road" d="M65 500 C180 390 210 300 335 245 S540 185 650 65"/>
             <path class="map-road-edge" d="M65 500 C180 390 210 300 335 245 S540 185 650 65"/>
-            <path class="map-road" d="M160 25 C240 130 390 170 500 250 S730 335 970 275"/>
+            <path class="map-road" d="M65 500 C180 390 210 300 335 245 S540 185 650 65"/>
             <path class="map-road-edge" d="M160 25 C240 130 390 170 500 250 S730 335 970 275"/>
-            <path class="map-road" d="M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
+            <path class="map-road" d="M160 25 C240 130 390 170 500 250 S730 335 970 275"/>
             <path class="map-road-edge" d="M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
+            <path class="map-road" d="M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
+            <path class="map-road-centre" d="M65 500 C180 390 210 300 335 245 S540 185 650 65 M160 25 C240 130 390 170 500 250 S730 335 970 275 M500 560 C540 445 600 350 680 270 S835 145 980 105"/>
             <path class="map-lane" d="M80 300 L220 270 L340 310 L455 285 L585 310 L730 255 L920 300"/>
-            <path class="map-lane" d="M300 40 L350 150 L420 220 L410 360"/>
-            <path class="map-lane" d="M760 30 L735 145 L790 235 L850 330"/>
+            <path class="map-lane" d="M300 40 L350 150 L420 220 L410 360 M760 30 L735 145 L790 235 L850 330"/>
+            <path class="map-lane" d="M45 190L175 225L260 285 M550 35L590 150L690 205 M180 515L300 460L430 480 M850 230L920 190L990 205"/>
             <g class="map-labels">
               <text x="115" y="160">NAYAPURA</text><text x="710" y="110">GUMANPURA</text>
               <text x="365" y="330">OLD KOTA</text><text x="760" y="455">CHAMBAL RIVER</text>
               <text x="525" y="90">TALWANDI</text><text x="105" y="365">DADABARI</text>
             </g>
-            <g class="map-landmark"><circle cx="490" cy="215" r="18"/><path d="M481 220 L481 210 L490 202 L499 210 L499 220 M486 220 V212 H494 V220"/></g>
-            <text class="map-landmark-label" x="515" y="220">KOTA</text>
+            <g class="map-landmark"><circle cx="490" cy="215" r="23"/><circle cx="490" cy="215" r="15"/><path d="M481 220 L481 210 L490 202 L499 210 L499 220 M486 220 V212 H494 V220"/></g>
+            <text class="map-landmark-label" x="520" y="220">KOTA</text>
             <text class="map-water-label" x="385" y="455" transform="rotate(-13 385 455)">CHAMBAL</text>
             <text class="map-scale" x="28" y="530">A CURATED CITY MAP · NOT TO SCALE</text>
-          </svg>
+
             <div class="map-markers" id="map-markers"></div>
           </div>
           <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
