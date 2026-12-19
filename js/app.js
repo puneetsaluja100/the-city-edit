@@ -9,7 +9,8 @@ const mapPanel = {
   teaser: document.querySelector("#map-panel-teaser"),
   image: document.querySelector("#map-panel-image"),
   imageWrap: document.querySelector(".map-panel-image-wrap"),
-  link: document.querySelector("#map-panel-link")
+  link: document.querySelector("#map-panel-link"),
+  directions: document.querySelector("#map-panel-directions")
 };
 
 let places = [];
@@ -121,6 +122,16 @@ function selectMapPlace(place) {
   }
   mapPanel.link.href = placeUrl(place);
   mapPanel.link.textContent = window.tceT("mapRead", "Read the story ↗");
+  if (place.mapsUrl) {
+    mapPanel.directions.href = place.mapsUrl;
+    mapPanel.directions.hidden = false;
+  } else {
+    mapPanel.directions.hidden = true;
+    mapPanel.directions.removeAttribute("href");
+  }
+  mapPanel.directions.onclick = () => {
+    if (window.tceTrack) window.tceTrack("map_directions_click", {place_id: place.id, place_name: place.name});
+  };
 }
 
 function renderMap() {
