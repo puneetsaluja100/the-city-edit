@@ -218,6 +218,12 @@ h2 { margin: 0; font-size: clamp(40px, 5vw, 59px); line-height: 1.12; }
 .map-panel-teaser { margin: 21px 0 22px; color: #74766d; font-size: 11px; line-height: 1.85; }
 .map-panel-link { display: inline-block; padding-bottom: 5px; border-bottom: 1px solid #aaa99f; font-size: 10px; font-weight: 700; }
 .map-panel-link:hover { color: var(--orange-dark); border-color: var(--orange); }
+.map-panel-directions { display:inline-block; margin-top:13px; color:#74766d; font-size:9px; font-weight:600; text-decoration:none; border-bottom:1px solid #c9c8bd; padding-bottom:4px; }
+.map-panel-directions:hover { color:var(--orange-dark); border-color:var(--orange); }
+.map-panel-directions[hidden] { display:none; }
+.map-pin::before { content:attr(title); position:absolute; left:50%; bottom:39px; translate:-50% 4px; transform:rotate(45deg); transform-origin:center; padding:6px 9px; border-radius:2px; background:#242821; color:#fff; font:600 9px/1.2 "DM Sans",Arial,sans-serif; letter-spacing:.1px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .16s,translate .16s; }
+.map-pin:hover::before,.map-pin:focus-visible::before,.map-pin.is-selected::before { opacity:1; translate:-50% 0; }
+
 .map-panel-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 35px; color: #9a9b90; font-size: 7px; font-weight: 700; letter-spacing: 1.3px; }
 .map-panel-foot span { color: var(--orange); font-size: 17px; }
 .map-caption { margin: 13px 0 0; color: #85867c; font-size: 9px; text-align: right; }
