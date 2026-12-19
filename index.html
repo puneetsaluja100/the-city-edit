@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261219-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261219-2">
   <script src="js/analytics-config.js?v=20261216-1" defer></script>
   <script src="js/analytics.js?v=20261216-1" defer></script>
   <script src="js/seo.js?v=20261216-1" defer></script>
@@ -165,13 +165,15 @@
         </div>
         <aside class="map-place-panel" id="map-place-panel" aria-live="polite">
           <p class="eyebrow">YOUR NEXT FIND</p>
-          <span class="map-panel-category" id="map-panel-category">OUTDOORS</span>
           <div class="map-panel-image-wrap"><img class="map-panel-image" id="map-panel-image" alt="" hidden></div>
+          <span class="map-panel-category" id="map-panel-category">OUTDOORS</span>
           <h3 id="map-panel-title">Pick a place on the map</h3>
           <p class="map-panel-area" id="map-panel-area">Kota, Rajasthan</p>
           <p class="map-panel-teaser" id="map-panel-teaser">Tap one of the pins to discover a place, its story and where to find it.</p>
-          <a class="map-panel-link" id="map-panel-link" href="#discover">Explore the places below ↗</a>
-          <a class="map-panel-directions" id="map-panel-directions" href="#" target="_blank" rel="noopener noreferrer" hidden>Open location in Google Maps ↗</a>
+          <div class="map-panel-actions">
+            <a class="map-panel-link" id="map-panel-link" href="#discover">Explore the places below ↗</a>
+            <a class="map-panel-directions" id="map-panel-directions" href="#" target="_blank" rel="noopener noreferrer" hidden>Open location in Google Maps ↗</a>
+          </div>
           <div class="map-panel-foot"><span class="ornament-dot" aria-hidden="true"></span> <span data-i18n="goodPlaces">GOOD PLACES. GOOD STORIES.</span></div>
         </aside>
       </div>
