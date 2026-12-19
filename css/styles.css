@@ -516,11 +516,17 @@ html[lang="hi"] :is(.hero-intro,.section-description,.place-story,.place-area,.p
   left:auto;
   translate:0 0;
   rotate:0deg;
+  width:7px;
+  height:7px;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
   border-radius:50%;
-  background:transparent;
-  box-shadow:none;
+  background:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,.18);
   content:"";
 }
+.map-pin.is-trail-stop::after { display:none; }
 .map-pin-number {
   display:none;
   position:relative;
