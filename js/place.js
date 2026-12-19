@@ -30,13 +30,13 @@ const placeEditorial = {
 ["SAHITYA GHAT","A place shaped like a book","The riverfront’s official project site describes a book-shaped embankment that also works as an amphitheatre—a fitting setting for a ghat dedicated to literature and creative expression."],
 ["GRAND NANDI GHAT","A monumental focal point","The project’s own description highlights a large sandstone Nandi with a Nataraja figure in the backdrop. It is one of the riverfront’s more theatrical, photograph-friendly settings."],
 ["NAYAPURA BAWDI","A stepwell within the riverfront","The project site describes this stepwell as being built with Bansi Paharpur stone. Its stepped geometry offers a different experience from the open promenade."]
-],related:["kishore-sagar","garh-palace"],relatedLabel:"MAKE MORE OF YOUR KOTA VISIT"},
+],quickFacts:[["2.75 km","of riverfront"],["26","themed ghats"],["2","river banks"]],related:["kishore-sagar","garh-palace"],relatedLabel:"MAKE MORE OF YOUR KOTA VISIT"},
     hi:{kicker:"चंबल किनारे की खास पहचान",heading:"चंबल के किनारे बना भव्य खुला स्थापत्य।",intro:"कोटा रिवरफ्रंट, कोटा बैराज से नयापुरा पुलिया तक चंबल के लगभग 2.75 किलोमीटर लंबे हिस्से को वास्तुकला, मूर्तिकला और सार्वजनिक जगहों की एक खुली श्रृंखला में बदल देता है। नदी के दोनों किनारों पर बने 26 थीम वाले घाट इसे एक अलग पहचान देते हैं—यहाँ नदी किनारे सैर भी है, स्थापत्य की प्रदर्शनी भी और कुछ पल ठहरकर पानी को देखने की जगह भी।",second:"इसे देखने का मज़ा इसके अलग-अलग रूपों में है। कहीं बावड़ी और नक्काशीदार पत्थर की छतरियाँ दिखती हैं, तो कहीं दुनिया की मशहूर इमारतों से प्रेरित स्थापत्य या चंबल का खुला विस्तार। यह आधुनिक सार्वजनिक स्थापत्य का भव्य और थोड़ा नाटकीय रूप है—और इन सबके बीच चंबल नदी ही इस जगह को एक सूत्र में बाँधती है।",highlights:[["01","नदी किनारे फैला खुला कैनवस","दोनों किनारों पर बने 26 थीम वाले घाट नदी के साथ अलग-अलग अनुभवों की श्रृंखला बनाते हैं।"],["02","एक सैर में दुनिया की झलक","वर्ल्ड हेरिटेज घाट पर लाल किला, चीनी पैगोडा और लौवर संग्रहालय जैसी इमारतों से प्रेरित स्थापत्य रूप देखने को मिलते हैं।"],["03","हर जगह की अपनी कहानी","किताब की आकृति वाले साहित्य घाट, विशाल नंदी घाट और नयापुरा की बावड़ी जैसे हिस्सों को ध्यान से देखें।"]],visitTitle:"जाने से पहले",visitText:"निकलने से पहले प्रवेश, खुलने के समय और टिकट से जुड़ी ताज़ा जानकारी की पुष्टि कर लें। नियम बदल सकते हैं, इसलिए अपुष्ट समय या शुल्क नहीं दिए गए हैं।",features:[
 ["वर्ल्ड हेरिटेज घाट","दुनिया की स्थापत्य झलक","राजस्थान पर्यटन के अनुसार यहाँ लाल किला, चीनी पैगोडा और लौवर संग्रहालय सहित नौ प्रसिद्ध इमारतों से प्रेरित स्थापत्य रूप बनाए गए हैं। इन्हें मूल इमारतों की हूबहू प्रतिकृति नहीं, बल्कि उनसे प्रेरित रचनाओं की तरह देखें।"],
 ["साहित्य घाट","किताब की आकृति वाला घाट","रिवरफ्रंट की आधिकारिक परियोजना वेबसाइट के अनुसार यहाँ किताब के आकार का किनारा बनाया गया है, जो एम्फीथिएटर की तरह भी काम करता है। साहित्य और रचनात्मकता को समर्पित इस घाट की यही खासियत है।"],
 ["ग्रैंड नंदी घाट","भव्य नंदी की पहचान","परियोजना की वेबसाइट यहाँ विशाल बलुआ पत्थर के नंदी और पीछे नटराज की आकृति का उल्लेख करती है। यह रिवरफ्रंट के सबसे नाटकीय और तस्वीरों के लिए आकर्षक हिस्सों में से एक है।"],
 ["नयापुरा बावड़ी","रिवरफ्रंट के बीच एक बावड़ी","परियोजना की वेबसाइट के अनुसार यह बावड़ी बंसी पहाड़पुर पत्थर से बनाई गई है। इसकी सीढ़ीनुमा बनावट खुले नदी किनारे से बिल्कुल अलग अनुभव देती है।"]
-],related:["kishore-sagar","garh-palace"],relatedLabel:"कोटा की सैर को आगे बढ़ाएँ"}
+],quickFacts:[["2.75 किमी","रिवरफ्रंट की लंबाई"],["26","थीम वाले घाट"],["2","नदी के किनारे"]],related:["kishore-sagar","garh-palace"],relatedLabel:"कोटा की सैर को आगे बढ़ाएँ"}
   },
   "seven-wonders-park": {
     en:{kicker:"A PLAYFUL LAKESIDE STOP",heading:"A world of landmarks, in one park.",intro:"Seven Wonders Park brings miniature interpretations of famous world landmarks together in a lakeside setting in Kota. The appeal is simple: familiar silhouettes become a playful backdrop for a relaxed outing and photographs.",second:"Give yourself time to look at the models rather than only collecting a quick picture. Compare the different shapes and details, then step back and take in the wider setting. It can be paired with other stops around Kishore Sagar for a fuller lakeside day.",highlights:[["01","Recognisable forms","See how famous architectural silhouettes have been reimagined at a smaller scale."],["02","A photo-friendly pause","Try wider frames that include both the models and their surroundings."],["03","Pair it with the lake","Build a broader outing around the Kishore Sagar area instead of making this the only stop."]],visitTitle:"Check the practical details",visitText:"Confirm current opening hours, entry fee, access and any visitor restrictions before travelling. These details can change.",related:["kishore-sagar","jagmandir-palace"],relatedLabel:"EXPLORE NEARBY LAKESIDE PICKS"},
@@ -161,7 +161,20 @@ function renderPlace(place) {
     link.textContent = label;
     pageNav.append(link);
   });
-  content.replaceChildren(hero, pageNav);
+  let statStrip = null;
+  if (editorial?.quickFacts?.length) {
+    statStrip = document.createElement("section");
+    statStrip.className = "detail-stat-strip";
+    statStrip.setAttribute("aria-label", language === "hi" ? "रिवरफ्रंट के कुछ तथ्य" : "Riverfront at a glance");
+    editorial.quickFacts.forEach(([value, label]) => {
+      const stat = document.createElement("div");
+      stat.className = "detail-stat";
+      addText("strong", "", value, stat);
+      addText("span", "", label, stat);
+      statStrip.append(stat);
+    });
+  }
+  content.replaceChildren(...[hero, statStrip, pageNav].filter(Boolean));
 
   const body = document.createElement("section");
   body.className = "detail-body";
