@@ -445,3 +445,16 @@ html[lang="hi"] :is(.hero-intro,.section-description,.place-story,.place-area,.p
 .followup-copy small{color:var(--muted);font-size:10px;line-height:1.5}
 .followup-arrow{color:var(--orange);font-size:16px}
 @media(max-width:600px){.experience-followup{margin-top:34px;padding-top:22px}.experience-followup-links{grid-template-columns:1fr;gap:9px}.experience-followup-link{min-height:68px}}
+
+/* Curated trail controls for the existing city map */
+.map-trails{display:flex;flex-direction:column;gap:12px;margin:0 0 18px;padding:17px 19px;background:rgba(248,247,242,.72);border:1px solid #d8d7cc}
+.map-trails-heading{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.map-trails-heading>span{font-size:8px;font-weight:700;letter-spacing:1.6px;color:var(--orange-dark)}
+.map-trails-heading small{font-size:10px;color:var(--muted)}
+.map-trail-options{display:flex;gap:8px;flex-wrap:wrap}
+.map-trail-chip{min-height:34px;padding:0 13px;border:1px solid #d8d7cc;border-radius:30px;background:transparent;color:#5f6258;font-size:9px;font-weight:600;letter-spacing:.15px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.map-trail-chip:hover{border-color:#9b9d8e;color:var(--ink)}
+.map-trail-chip.is-active{border-color:var(--ink);background:var(--ink);color:#fff}
+.map-trail-chip:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.map-trail-note{margin:0;color:#77796f;font-size:10px;line-height:1.65}
+@media(max-width:600px){.map-trails{gap:10px;margin-bottom:13px;padding:14px}.map-trails-heading{gap:5px;flex-direction:column}.map-trail-options{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}.map-trail-chip{flex:0 0 auto;min-height:36px}.map-trail-note{font-size:9px}}
