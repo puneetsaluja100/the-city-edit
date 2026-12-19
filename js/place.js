@@ -142,12 +142,32 @@ function renderPlace(place) {
   actions.append(share);
   heading.append(actions);
   hero.append(imageWrap, heading);
-  content.replaceChildren(hero);
+
+  // A small section navigator makes longer editorial guides easier to scan.
+  const hasGallery = Boolean(place.images?.gallery?.some(Boolean));
+  const pageNav = document.createElement("nav");
+  pageNav.className = "place-section-nav";
+  pageNav.setAttribute("aria-label", language === "hi" ? "इस गाइड में" : "On this page");
+  addText("span", "place-section-nav-label", language === "hi" ? "इस गाइड में" : "IN THIS GUIDE", pageNav);
+  const navItems = [
+    ["place-story", language === "hi" ? "कहानी" : "The story"],
+    ...(editorial ? [["place-details", language === "hi" ? "क्या देखें" : "What to notice"]] : []),
+    ...(hasGallery ? [["place-photos", language === "hi" ? "तस्वीरें" : "Photo story"]] : []),
+    ["place-visit", language === "hi" ? "यात्रा की जानकारी" : "Plan your visit"]
+  ];
+  navItems.forEach(([target, label]) => {
+    const link = document.createElement("a");
+    link.href = "#" + target;
+    link.textContent = label;
+    pageNav.append(link);
+  });
+  content.replaceChildren(hero, pageNav);
 
   const body = document.createElement("section");
   body.className = "detail-body";
   const story = document.createElement("article");
   story.className = "detail-story";
+  story.id = "place-story";
   addText("p", "eyebrow", editorial ? editorial.kicker : t("closerLook", "A CLOSER LOOK"), story);
   addText("h2", "", editorial?.heading || t("storyTitle", "The story of this place."), story);
   addText("p", "detail-lead", editorial ? editorial.intro : (localPlace(place, "story") || localPlace(place, "teaser") || place.story || place.teaser || ""), story);
@@ -155,6 +175,7 @@ function renderPlace(place) {
     addText("p", "", editorial.second, story);
     const highlights = document.createElement("section");
     highlights.className = "detail-highlights";
+    highlights.id = "place-details";
     addText("p", "eyebrow", language === "hi" ? "यहाँ क्या देखें" : "THE DETAILS", highlights);
     const highlightGrid = document.createElement("div");
     highlightGrid.className = "highlight-grid";
@@ -213,6 +234,7 @@ function renderPlace(place) {
   if (galleryPaths.length) {
     const gallerySection = document.createElement("section");
     gallerySection.className = "detail-photo-section";
+    gallerySection.id = "place-photos";
     addText("p", "eyebrow", language === "hi" ? "तस्वीरों में कोटा" : "A CLOSER LOOK IN FRAMES", gallerySection);
     const galleryIntro = document.createElement("div");
     galleryIntro.className = "detail-gallery-intro";
@@ -248,6 +270,7 @@ function renderPlace(place) {
 
   const aside = document.createElement("aside");
   aside.className = "detail-aside";
+  aside.id = "place-visit";
   addText("p", "eyebrow", t("planVisit", "PLAN YOUR VISIT"), aside);
   addText("h2", "", t("usefulBits", "The useful bits."), aside);
   if (place.id === "chambal-riverfront") {
