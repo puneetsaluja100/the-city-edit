@@ -776,3 +776,108 @@ html[lang="hi"] :is(.hero-intro,.section-description,.place-story,.place-area,.p
   .map-panel-link { min-height:44px; }
   .map-panel-foot { margin-top:20px; padding-top:14px; }
 }
+
+
+/* Homepage layout redesign — stronger editorial composition */
+.hero {
+  width:100%; max-width:1600px; min-height:690px; margin:0 auto;
+  padding-top:76px; padding-bottom:82px;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:5.5%;
+}
+.hero-copy { max-width:560px; position:relative; z-index:2; }
+.hero h1 { max-width:540px; font-size:clamp(76px,8.4vw,118px); line-height:.91; letter-spacing:-5px; }
+.hero-intro { max-width:370px; font-size:14px; line-height:2; }
+.hero-art { height:540px; min-width:0; }
+.hero-art::after {
+  content:"KOTA / 01"; position:absolute; z-index:7; right:24px; bottom:22px;
+  color:rgba(255,250,239,.78); font:600 8px/1 var(--sans); letter-spacing:2px;
+}
+.hero-note { padding-top:15px; border-top:1px solid var(--line); max-width:310px; }
+.ticker { padding:20px 0; }
+.experiences-section { padding-top:112px; padding-bottom:116px; }
+.experiences-section .section-heading { margin-bottom:48px; }
+.experiences-grid {
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  grid-template-rows:repeat(2,minmax(250px,1fr)); gap:16px;
+}
+.experience-card { min-height:300px; }
+.experience-card-featured { grid-row:1 / span 2; min-height:620px; }
+.experience-card-featured .experience-card-copy { left:34px; right:34px; bottom:36px; }
+.experience-card-featured .experience-card-copy strong { max-width:520px; font-size:clamp(38px,4.4vw,58px); }
+.experience-card-featured .experience-card-copy small { max-width:390px; font-size:12px; }
+.experience-card-featured .experience-index { top:25px; left:28px; }
+.experience-card:not(.experience-card-featured) .experience-card-copy { left:22px; right:20px; bottom:20px; }
+.experience-card:not(.experience-card-featured) .experience-card-copy strong { font-size:clamp(24px,2.4vw,32px); }
+.experience-followup { max-width:900px; margin-top:52px; }
+.city-map-section { padding-top:108px; padding-bottom:108px; }
+.map-heading { margin-bottom:42px; }
+.map-explorer { grid-template-columns:minmax(0,1fr) 300px; }
+.discover { padding-top:112px; padding-bottom:118px; }
+.discover .section-heading { margin-bottom:50px; }
+.explore-toolbar { margin-top:0; margin-bottom:30px; }
+.places-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:48px 24px; }
+.place-card { grid-column:span 4; }
+.place-card:first-child {
+  grid-column:span 12; display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);
+  align-items:center; gap:clamp(24px,5vw,72px);
+  padding-bottom:38px; border-bottom:1px solid var(--line);
+}
+.place-card:first-child .place-art { height:clamp(300px,35vw,450px); }
+.place-card:first-child .place-info { max-width:440px; padding:24px 0; }
+.place-card:first-child .place-info h3 { font-size:clamp(30px,3.4vw,44px); line-height:1.08; }
+.place-card:first-child .place-story { max-width:370px; font-size:12px; line-height:1.95; }
+.place-card:first-child .place-area { margin-top:13px; }
+.place-card:first-child .place-link { margin-top:22px; }
+.place-card:not(:first-child) .place-art { height:230px; }
+.manifesto { grid-template-columns:.35fr 2fr .65fr; padding-top:94px; padding-bottom:94px; }
+.manifesto-mark { font-size:78px; }
+.suggest-section { padding-top:115px; padding-bottom:120px; }
+@media(max-width:900px) {
+  .hero { min-height:0; grid-template-columns:.9fr 1.1fr; gap:4%; padding-top:66px; padding-bottom:70px; }
+  .hero h1 { font-size:clamp(62px,8vw,84px); letter-spacing:-3.5px; }
+  .hero-art { height:410px; }
+  .experience-card-featured { min-height:540px; }
+  .experiences-grid { grid-template-rows:repeat(2,minmax(240px,1fr)); }
+  .place-card { grid-column:span 6; }
+  .place-card:first-child { grid-column:span 12; }
+  .map-explorer { grid-template-columns:minmax(0,1fr) 270px; }
+}
+@media(max-width:600px) {
+  .hero { display:flex; flex-direction:column; align-items:stretch; gap:34px; padding:52px 20px 54px; }
+  .hero-copy { max-width:none; }
+  .hero h1 { max-width:390px; font-size:clamp(64px,16vw,82px); letter-spacing:-3.2px; }
+  .hero-intro { max-width:340px; }
+  .hero-art { width:100%; height:340px; }
+  .hero-note { margin-top:28px; }
+  .experiences-section { padding-top:74px; padding-bottom:78px; }
+  .experiences-section .section-heading { margin-bottom:28px; }
+  .experiences-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto; gap:10px; }
+  .experience-card,.experience-card-featured { grid-row:auto; grid-column:auto; min-height:245px; }
+  .experience-card-featured { grid-column:1 / -1; min-height:360px; }
+  .experience-card-featured .experience-card-copy { left:18px; right:18px; bottom:20px; }
+  .experience-card-featured .experience-card-copy strong { font-size:34px; }
+  .experience-card-featured .experience-index { top:16px; left:17px; }
+  .experience-card:not(.experience-card-featured) .experience-card-copy { left:12px; right:10px; bottom:12px; }
+  .experience-card:not(.experience-card-featured) .experience-card-copy strong { font-size:21px; }
+  .experience-card-copy small { font-size:9px; }
+  .experience-card-copy b { font-size:8px; }
+  .city-map-section { padding-top:72px; padding-bottom:76px; }
+  .discover { padding-top:76px; padding-bottom:80px; }
+  .discover .section-heading { margin-bottom:28px; }
+  .places-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 13px; }
+  .place-card,.place-card:first-child { grid-column:span 2; display:block; padding-bottom:0; border-bottom:0; }
+  .place-card:first-child .place-art { height:clamp(220px,66vw,330px); }
+  .place-card:first-child .place-info { padding:14px 1px 0; }
+  .place-card:first-child .place-info h3 { font-size:25px; }
+  .place-card:first-child .place-story { font-size:11px; }
+  .place-card:not(:first-child) { grid-column:span 1; }
+  .place-card:not(:first-child) .place-art { height:clamp(132px,39vw,180px); }
+  .place-card:not(:first-child) .place-info h3 { font-size:17px; }
+  .place-card:not(:first-child) .place-story { font-size:9px; }
+  .manifesto { padding:54px 20px; }
+  .suggest-section { padding-top:74px; padding-bottom:78px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .experience-card>img,.place-card,.place-cover { transition:none!important; }
+}
