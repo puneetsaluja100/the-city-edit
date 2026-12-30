@@ -158,4 +158,49 @@ See [PLAN.md](PLAN.md) for milestones and editorial rules.
 
 ---
 
-*This README was last checked against the code on 19 December 2026.*
+## Maintenance baseline (30 December 2026)
+
+This section is the working source of truth for future maintenance. Before proposing or making a change, read this README and inspect the relevant live files on the default branch. Do not assume an item is unfinished just because an old checklist says so.
+
+### Verified as implemented in the repository
+
+| Area | Current evidence | Status |
+| --- | --- | --- |
+| Clean Kota Riverfront URL | `/kota/places/kota-riverfront/` exists as a static page and is linked from the homepage | Implemented |
+| Kota landing pages | `/kota/` and `/kota/places/` are part of the site structure | Implemented |
+| Riverfront editorial page | Static guide includes story, seven gallery frames, visit information, official booking link and related places | Implemented |
+| Homepage experiences | Four experience cards and a follow-up link to the Riverfront guide are present in `index.html` | Implemented |
+| Internal discovery links | Homepage links to the Riverfront guide and Kota city guide; Riverfront links to related place guides | Partially implemented; audit the full linking graph before changing |
+| SEO foundations | Canonical/meta/social tags, structured data, `sitemap.xml`, `robots.txt`, and Google Search Console verification markup are present | Implemented; validate live indexing separately |
+| GA4 tracking | `js/analytics-config.js` and `js/analytics.js` are loaded by the homepage; custom events are documented in this README | Implemented in code; live data/consent behaviour should be checked separately |
+| English/Hindi | Homepage and JS-rendered place template have language support | Partially implemented; static Riverfront, directory and experience pages remain English-only |
+| WhatsApp sharing and directions | Homepage and Riverfront page include share/directions actions | Implemented on those pages; check other page templates separately |
+| Kota content model | Six place entries and four experience routes are described in the data model | Implemented as an initial editorial set, not yet fully fact-verified |
+| Multi-city architecture | `data/cities.json` exists, but current rendering scripts still load Kota-specific data | Not implemented |
+
+### Known work still requiring verification or implementation
+
+- The product plan in `PLAN.md` is older than the current site. Its unchecked items include work that is already present, such as share/directions actions and analytics. Reconcile `PLAN.md` with the live code before treating it as an active task list.
+- The place data currently marks entries as `candidate` or `research-needed`; `lastChecked` is null in the inspected Kota data. Do not present all place facts as verified.
+- A suggestion form is not implemented; the current suggestion path is a mailto placeholder.
+- Multi-city rendering is not data-driven yet; the city registry is currently unused by the front-end scripts.
+- Hindi coverage is incomplete on static directory, Riverfront and experience pages.
+- Review mobile and desktop behaviour on the live site before changing visual details. Do not assume previously reported visual issues remain.
+- Analytics being present in source code does not prove that events are being received correctly. Verify the live GA4 property before drawing performance conclusions.
+
+### Change and approval protocol
+
+1. **Audit first.** Read this README, inspect the relevant source files and recent commits, and check the live page when the change affects user-visible behaviour.
+2. **Compare before deciding.** Classify each candidate as already implemented, partially implemented, broken, unverified or genuinely missing. Do not repeat completed work.
+3. **Choose the highest-value next change.** Prioritise user impact, SEO/indexability, editorial trust, mobile usability and effort. Explain why it is the next action.
+4. **Prepare one reviewable proposal.** State the exact files, intended change, expected benefit, risks and how it will be tested. Bundle only tightly related changes.
+5. **Wait for approval before changing production code or publishing.** After approval, make the smallest coherent change, inspect the diff, run available checks and report the exact commit/deployment status. Never imply that a code commit is live until deployment is verified.
+6. **Update this README and `PLAN.md` after the change.** Record what changed, what was tested, and what remains open so the next review starts from the actual state.
+
+### Current next step
+
+Reconcile `PLAN.md` with the implemented site and create a fresh, prioritised backlog from a source-code and live-site audit. Do not start another visual or SEO change until that audit identifies a concrete gap.
+
+---
+
+*README reviewed against the repository on 30 December 2026. Live-site behaviour and analytics delivery are not certified by this source-code review.*
