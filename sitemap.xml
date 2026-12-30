@@ -9,8 +9,8 @@
   <url><loc>https://thecityedit.netlify.app/place.html?id=garh-palace</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://thecityedit.netlify.app/place.html?id=seven-wonders-park</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://thecityedit.netlify.app/place.html?id=kota-kachori</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://thecityedit.netlify.app/experience.html?id=heritage-trail</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thecityedit.netlify.app/experience.html?id=lakeside-day</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thecityedit.netlify.app/experience.html?id=photo-stops</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thecityedit.netlify.app/experience.html?id=local-flavours</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thecityedit.netlify.app/experience?id=heritage-trail</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thecityedit.netlify.app/experience?id=lakeside-day</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thecityedit.netlify.app/experience?id=photo-stops</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thecityedit.netlify.app/experience?id=local-flavours</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
