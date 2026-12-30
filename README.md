@@ -207,11 +207,11 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
-| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | Ready to audit | Inventory live URLs; check HTTP status, indexability, canonical, robots directives, sitemap inclusion, title/description, H1 and structured data. Record evidence and exact affected URLs. |
+| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | In progress | Initial Search Console checks: homepage and clean Riverfront URL are indexed; /kota/ and /kota/places/ are currently unknown to Google; sampled experience template URLs are not indexed at their sitemap form. Sitemap was downloaded 28 Dec with zero errors/warnings. Complete the remaining URL inventory and validate live responses. |
 | SEO-02 | Google Search Console coverage and performance review | Needs verification | Compare indexed, excluded, discovered and crawled-not-indexed URLs with the sitemap; inspect queries/pages and date range. Separate GSC facts from hypotheses. |
 | SEO-03 | Internal-link and crawl-path audit | Partially implemented | Map links between homepage, Kota, directory, experiences and place guides; identify orphan/weakly linked pages and propose only justified links. |
 | SEO-04 | Search snippet and page-intent improvements | Needs verification | Review title, description, H1 and content intent for pages with impressions but weak/no clicks; avoid changing pages without query evidence. |
-| SEO-05 | Technical SEO and structured-data validation | Needs verification | Validate canonical consistency, sitemap/robots responses, redirects, JSON-LD and social metadata on live URLs; fix only confirmed issues. |
+| SEO-05 | Technical SEO and structured-data validation | Needs verification; canonical mismatch found | Search Console reports /experience?id=lakeside-day as indexed with Google-selected canonical at that URL, while the declared canonical is /experience.html (without the id). Source links and sitemap use /experience.html?id=... and JS attempts to set an id-specific canonical. Resolve the route/canonical mismatch based on live rendered behaviour, then validate sitemap, redirects and structured data. |
 | SEO-06 | Content depth and topical coverage for Kota | Needs verification | Compare each guide against search intent and editorial quality; prioritise missing useful information, original media and genuinely helpful related links. |
 | SEO-07 | Performance and mobile SEO | Needs verification | Measure representative mobile/desktop pages and Core Web Vitals where available; document bottlenecks before proposing optimisations. |
 
@@ -229,7 +229,7 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
-| DATA-01 | Verify GA4 is receiving valid production events | Needs verification | Confirm correct property/measurement ID, realtime or debug events, page views and custom events; check consent/privacy behaviour. |
+| DATA-01 | Verify GA4 is receiving valid production events | Needs verification; account label requires confirmation | Windsor.ai currently shows a connected GA4 account labelled “wedding-design-website”, not “The City Edit”. This label alone does not prove the wrong property is connected. Confirm its property and measurement ID match thecityedit.netlify.app before trusting reports; then verify realtime/debug events, page views, custom events and consent behaviour. |
 | DATA-02 | Verify Google Search Console property and sitemap health | Needs verification | Confirm the exact property, submitted sitemap status and current indexing signals. |
 | DATA-03 | Define a small growth dashboard and reporting cadence | Not implemented | Agree core measures: organic clicks/impressions/CTR/position, landing pages, engaged sessions and meaningful content interactions. |
 | DATA-04 | Add or refine events only where measurement gaps are demonstrated | Needs verification | Document event names, parameters and intended decisions; avoid collecting unnecessary personal data. |
@@ -269,6 +269,16 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 | CITY-02 | Move editorial copy and translations into a maintainable content model | Partially implemented | Reduce duplicated Hindi objects and hand-maintained cards; define a migration that does not regress existing pages. |
 | CITY-03 | Define reusable city landing-page and map patterns | Partially implemented | Identify which components can be shared and which should remain city-specific; retain crawlable landing pages. |
 | CITY-04 | Select and launch the second city | Later / gated | Choose only after the Kota content and publishing workflow are reliable and the choice is supported by audience/editorial opportunity. |
+
+### SEO audit evidence snapshot (30 December 2026)
+
+- Connected Search Console property: https://thecityedit.netlify.app/.
+- Sitemap: https://thecityedit.netlify.app/sitemap.xml; last downloaded 28 December 2026; zero errors and zero warnings.
+- URL inspection: homepage is submitted and indexed; clean Kota Riverfront URL is submitted and indexed; /kota/ and /kota/places/ are currently unknown to Google; the sampled /experience.html?id=... URLs are also unknown to Google.
+- A separately inspected /experience?id=lakeside-day URL is indexed, but Google-selected canonical is /experience?id=lakeside-day while the declared canonical is /experience.html (without the experience id). Source links and sitemap use /experience.html?id=...; the JavaScript SEO helper attempts to set an id-specific canonical. Treat this as a confirmed canonical inconsistency requiring route/rendering validation, not yet proof of its cause.
+- Last-28-day Search Console page data returned 1 click and 158 impressions across the three returned pages. The Riverfront page received 154 impressions, zero clicks and average position 10.6948. The query “river front kota” returned 84 impressions, zero clicks and average position 9.7143. Search Console data can be delayed by roughly 2–3 days; do not treat the latest dates as complete.
+- The homepage and Riverfront URL passed URL inspection. Neither returned rich results.
+- These checks are an initial audit sample, not a full crawl of every sitemap URL.
 
 ### Execution order and decision rules
 
