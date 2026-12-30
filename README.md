@@ -197,9 +197,94 @@ This section is the working source of truth for future maintenance. Before propo
 5. **Wait for approval before changing production code or publishing.** After approval, make the smallest coherent change, inspect the diff, run available checks and report the exact commit/deployment status. Never imply that a code commit is live until deployment is verified.
 6. **Update this README and `PLAN.md` after the change.** Record what changed, what was tested, and what remains open so the next review starts from the actual state.
 
-### Current next step
+## Prioritised product and maintenance backlog
 
-Reconcile `PLAN.md` with the implemented site and create a fresh, prioritised backlog from a source-code and live-site audit. Do not start another visual or SEO change until that audit identifies a concrete gap.
+This backlog supersedes the unchecked task lists in the older PLAN.md. Statuses describe repository evidence as of 30 December 2026; anything requiring live-site, Search Console, GA4, device or external-provider access remains unverified until checked. Items are ordered by value and dependency, not by the order in which they appeared in the original plan.
+
+Status key: **Ready to audit** = evidence gathering can start; **Needs verification** = implementation or live behaviour is uncertain; **Not implemented** = repository evidence shows a missing capability; **Later** = intentionally deferred.
+
+### P0 — SEO and discoverability (start here)
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | Ready to audit | Inventory live URLs; check HTTP status, indexability, canonical, robots directives, sitemap inclusion, title/description, H1 and structured data. Record evidence and exact affected URLs. |
+| SEO-02 | Google Search Console coverage and performance review | Needs verification | Compare indexed, excluded, discovered and crawled-not-indexed URLs with the sitemap; inspect queries/pages and date range. Separate GSC facts from hypotheses. |
+| SEO-03 | Internal-link and crawl-path audit | Partially implemented | Map links between homepage, Kota, directory, experiences and place guides; identify orphan/weakly linked pages and propose only justified links. |
+| SEO-04 | Search snippet and page-intent improvements | Needs verification | Review title, description, H1 and content intent for pages with impressions but weak/no clicks; avoid changing pages without query evidence. |
+| SEO-05 | Technical SEO and structured-data validation | Needs verification | Validate canonical consistency, sitemap/robots responses, redirects, JSON-LD and social metadata on live URLs; fix only confirmed issues. |
+| SEO-06 | Content depth and topical coverage for Kota | Needs verification | Compare each guide against search intent and editorial quality; prioritise missing useful information, original media and genuinely helpful related links. |
+| SEO-07 | Performance and mobile SEO | Needs verification | Measure representative mobile/desktop pages and Core Web Vitals where available; document bottlenecks before proposing optimisations. |
+
+### P1 — Editorial quality and trust
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| EDIT-01 | Verify facts for the six existing Kota place entries | Needs verification | Research authoritative sources or first-hand observations; record source, date checked and uncertainty for timings, fees, access and visitor guidance. |
+| EDIT-02 | Improve incomplete place guides and Kota directory coverage | Needs verification | Identify thin or template-only pages; propose specific useful additions, not generic word-count expansion. |
+| EDIT-03 | Add an actual place-suggestion workflow | Not implemented | Replace the mailto-only placeholder with a usable, spam-conscious submission path and clear privacy expectations. |
+| EDIT-04 | Establish editorial status and review cadence | Partially implemented | Define candidate, research-needed, verified and needs-recheck states; make last-checked dates visible where relevant. |
+| EDIT-05 | Expand original/licensed photo and video coverage | Ongoing | Track media gaps by place and secure rights/permissions before publication. |
+
+### P1 — Analytics and measurement
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| DATA-01 | Verify GA4 is receiving valid production events | Needs verification | Confirm correct property/measurement ID, realtime or debug events, page views and custom events; check consent/privacy behaviour. |
+| DATA-02 | Verify Google Search Console property and sitemap health | Needs verification | Confirm the exact property, submitted sitemap status and current indexing signals. |
+| DATA-03 | Define a small growth dashboard and reporting cadence | Not implemented | Agree core measures: organic clicks/impressions/CTR/position, landing pages, engaged sessions and meaningful content interactions. |
+| DATA-04 | Add or refine events only where measurement gaps are demonstrated | Needs verification | Document event names, parameters and intended decisions; avoid collecting unnecessary personal data. |
+
+### P1 — Operations and maintainability
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| OPS-01 | Maintain this README as the project source of truth | In progress | Update after approved changes with evidence, files changed, tests, deployment state and remaining work. |
+| OPS-02 | Reconcile PLAN.md with this ranked backlog | Ready to do | Remove stale duplicated checklists; make PLAN.md a concise product/technical principles document or link it to this backlog. |
+| OPS-03 | Add repeatable checks for links, sitemap, metadata and JSON validity | Not implemented | Select lightweight checks compatible with the static site; document how to run them. |
+| OPS-04 | Establish an approval and release log | In progress | Keep proposals, approvals, commits, test results and deployment verification traceable. |
+| OPS-05 | Verify production deployment after every approved release | Needs verification | Check the deployed URL and changed behaviour; never equate a Git commit with a successful deployment. |
+
+### P2 — Internationalisation and experience
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| UX-01 | Complete Hindi coverage on static Riverfront, directory and experience pages | Not implemented | Translate navigation, content and metadata; verify typography, language links and mobile layout. |
+| UX-02 | Audit responsive behaviour and accessibility | Needs verification | Test representative pages on narrow and wide viewports, keyboard navigation, focus, contrast, image loading and reduced motion. |
+| UX-03 | Review homepage visual polish and map interactions | Needs verification | Capture concrete issues from live testing before any redesign; preserve the established editorial visual direction. |
+| UX-04 | Complete social profile and sharing destinations | Partially implemented | Confirm official profile URLs and add only active, maintained destinations; test share text and deep links. |
+
+### P2 — Infrastructure and brand
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| INFRA-01 | Decide whether to stay on Netlify or migrate to Cloudflare Pages | Later / decision needed | Compare cost, current deployment workflow, redirects, headers, forms and operational effort. No migration unless there is a measurable benefit. |
+| INFRA-02 | Evaluate and configure a custom domain | Later / decision needed | Check availability, brand fit, renewal cost and canonical/redirect migration plan before purchase or DNS changes. |
+| INFRA-03 | Review hosting security, redirects and response headers | Needs verification | Inspect current production configuration and apply proportionate improvements without breaking clean URLs. |
+
+### P2 — Multi-city architecture and expansion
+
+| ID | Work item | Current status | Next deliverable / acceptance criteria |
+| --- | --- | --- | --- |
+| CITY-01 | Make city selection and content loading data-driven | Not implemented | Use the existing city registry; remove hard-coded Kota assumptions from rendering paths while keeping current Kota URLs stable. |
+| CITY-02 | Move editorial copy and translations into a maintainable content model | Partially implemented | Reduce duplicated Hindi objects and hand-maintained cards; define a migration that does not regress existing pages. |
+| CITY-03 | Define reusable city landing-page and map patterns | Partially implemented | Identify which components can be shared and which should remain city-specific; retain crawlable landing pages. |
+| CITY-04 | Select and launch the second city | Later / gated | Choose only after the Kota content and publishing workflow are reliable and the choice is supported by audience/editorial opportunity. |
+
+### Execution order and decision rules
+
+1. Start with **SEO-01** and **SEO-02**: establish what Google can crawl and what Search Console actually reports before changing copy or metadata.
+2. Use those findings to choose one narrowly scoped SEO fix. The proposal must name the affected URLs/files, evidence, expected benefit, risk and validation method.
+3. Work through editorial verification and analytics validation next, because trustworthy content and measurement underpin growth.
+4. Defer hosting migration, domain purchase and multi-city expansion until evidence shows they are worthwhile.
+5. Re-check this backlog after every completed item. Mark work complete only when its acceptance criteria are met; distinguish repository implementation from verified live behaviour.
+
+### Current active item
+
+**SEO-01 — Crawl and indexability audit.** No website code changes are authorised by this backlog entry. First gather the live URL and Search Console evidence, then present the highest-value SEO change for approval.
+
+---
+
+*Backlog created 30 December 2026 from the repository review. It is a working prioritisation, not a claim that live-site behaviour or external analytics have been verified.*
 
 ---
 
