@@ -36,7 +36,7 @@ Plain HTML, CSS and vanilla JavaScript. There is no framework, bundler, package 
 | Pages | How they are produced | Why |
 | --- | --- | --- |
 | `index.html` | Static shell. `js/app.js` fetches `data/places/kota.json` and renders the places grid, search, filters and map pins. | One interactive page. |
-| `place.html?id=<place-id>` and `experience.html?id=<experience-id>` | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
+| `place.html?id=<place-id>` and `/experience?id=<experience-id>` (served by the `experience.html` template) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
 | `/kota/`, `/kota/places/`, `/kota/places/kota-riverfront/` | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. The Riverfront guide is the first place promoted to a pre-rendered page. |
 
 Legacy Riverfront URLs (`/kota-riverfront.html` and `/place.html?id=chambal-riverfront`) are redirected to the clean URL in `_redirects`, and the homepage links straight to the clean URL.
@@ -131,7 +131,7 @@ Then open <http://localhost:8000>. Serve from the repo root: the static pages un
 
 **An experience**
 1. Add an entry to `data/experiences/kota.json` listing existing place ids in `stops`.
-2. Add its card to the experiences section of `index.html` (hand-written) and its URL to `sitemap.xml`.
+2. Add its card to the experiences section of `index.html` (hand-written) and its clean `/experience?id=<experience-id>` URL to `sitemap.xml`.
 
 ## Content principles
 
