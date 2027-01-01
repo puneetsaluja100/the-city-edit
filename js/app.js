@@ -51,7 +51,7 @@ function placeUrl(place) {
 }
 const pinColors = { food: "#d58b55", heritage: "#b68b5c", outdoors: "#718c7d" };
 
-function createPlaceCard(place, index) {
+function createPlaceCard(place) {
   const article = document.createElement("article");
   article.className = "place-card";
   const artwork = document.createElement("div");
@@ -68,9 +68,6 @@ function createPlaceCard(place, index) {
     artwork.append(cover);
   }
 
-  const number = document.createElement("span");
-  number.className = "place-number";
-  number.textContent = String(index + 1).padStart(2, "0");
   const symbol = document.createElement("span");
   symbol.className = "place-symbol";
   symbol.textContent = "◆";
@@ -78,7 +75,7 @@ function createPlaceCard(place, index) {
   const category = document.createElement("span");
   category.className = "place-category";
   category.textContent = categoryLabel(place.category);
-  artwork.append(number, symbol, category);
+  artwork.append(symbol, category);
 
   const info = document.createElement("div");
   info.className = "place-info";
@@ -283,7 +280,7 @@ function renderPlaces() {
     grid.append(empty);
     return;
   }
-  filtered.forEach((place, index) => grid.append(createPlaceCard(place, index)));
+  filtered.forEach(place => grid.append(createPlaceCard(place)));
 }
 
 function applyMapFilter() {

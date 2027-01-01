@@ -8,7 +8,7 @@ The first edition covers **Kota, Rajasthan**. City content lives in data files r
 
 ## What's in the first edition
 
-- **Homepage** (`index.html`): an illustrated hero, four curated experiences, an interactive illustrated map of Kota, a searchable and filterable grid of places, a short editorial manifesto and a "suggest a place" section.
+- **Homepage** (`index.html`): a photo-led hero, four curated experiences, an interactive illustrated map of Kota, a searchable and filterable grid of places, a short editorial manifesto and a "suggest a place" section.
 - **Kota guide** (`/kota/`) and **places directory** (`/kota/places/`): static, crawlable landing pages for the city.
 - **Six place guides**: Kota Riverfront, Kishore Sagar, Jagmandir Palace, Garh Palace, Seven Wonders Park and the Kota Kachori trail.
 - **Four experiences**: Heritage trail, Lakeside day, Photo stops and Local flavours. Each is a short, ordered route through the places.
@@ -22,8 +22,8 @@ The site is meant to read like a small city magazine written by a local friend (
 
 - **Curation over completeness.** A few places, each with a reason to be there. Experiences are short routes, not endless lists.
 - **Trust first.** Timings, fees and access rules appear only once verified. Otherwise the page says the details are pending. The Riverfront guide shows the date its entry information was checked against the official portal.
-- **Editorial visual language.** Warm paper background (`#f7f5ef`), near-black ink, a terracotta accent and a soft sage, set in Playfair Display (headings, with italic emphasis) and DM Sans (body). Small letter-spaced uppercase labels and numbered cards (`01 / THE HERITAGE EDIT`) give it a printed-edition feel. Noto Sans and Noto Serif Devanagari cover Hindi text.
-- **Illustration instead of stock imagery.** The hero artwork is built from CSS shapes and the city map is an inline SVG drawing ("a curated city map, not to scale"), so neither needs image files.
+- **Editorial visual language.** Warm paper (`#faf8f3`), deep forest green, terracotta accents and soft sand, set in Playfair Display (headings, with italic emphasis) and DM Sans (body). The shared `css/editorial.css` layer aligns spacing, typography, contrast, navigation, card surfaces and touch controls across the site. Noto Sans and Noto Serif Devanagari cover Hindi text.
+- **Real place photography.** The homepage uses an existing photo of the Chambal Riverfront; experience heroes use the first stop’s existing cover. Place and directory cards share a readable photo-led layout. The illustrated SVG atlas remains a curated, approximate map (not to scale). No new stock or generated images were introduced.
 - **Accessible by default.** Skip link, semantic landmarks, `aria-live` regions for results, `aria-pressed` on filter chips and map pins, native `<dialog>` photo viewers (Esc closes them; the Riverfront viewer also supports arrow keys), alt text on images and `prefers-reduced-motion` handling.
 - **Responsive.** Layouts adapt at several breakpoints between 480px and 850px, with a wide-screen rule at 1200px.
 
@@ -90,7 +90,8 @@ the-city-edit/
 │   ├── styles.css              Shared tokens, layout and homepage styles
 │   ├── place.css               Place guide and photo viewer styles
 │   ├── directory.css           /kota/ and /kota/places/ styles
-│   └── experience.css          Experience page styles
+│   ├── experience.css          Experience page styles
+│   └── editorial.css           Shared final visual-system layer (loaded last)
 ├── js/
 │   ├── app.js                  Homepage: places grid, search, filters, map
 │   ├── place.js                Place guide rendering, editorial copy, viewer
@@ -249,8 +250,8 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
 | UX-01 | Complete Hindi coverage on static Riverfront, directory and experience pages | Not implemented | Translate navigation, content and metadata; verify typography, language links and mobile layout. |
-| UX-02 | Audit responsive behaviour and accessibility | Needs verification | Test representative pages on narrow and wide viewports, keyboard navigation, focus, contrast, image loading and reduced motion. |
-| UX-03 | Review homepage visual polish and map interactions | Needs verification | Capture concrete issues from live testing before any redesign; preserve the established editorial visual direction. |
+| UX-02 | Audit responsive behaviour and accessibility | Visual system updated; full device/browser audit remains open | Test representative pages on narrow and wide viewports, keyboard navigation, focus, contrast, image loading and reduced motion. |
+| UX-03 | Review homepage visual polish and map interactions | Visual redesign implemented; production checks pending | Photo-led opening, balanced type, uniform discovery cards, map contrast and responsive controls. Verify the deployed layout and map interactions; continue improving original media coverage. |
 | UX-04 | Complete social profile and sharing destinations | Partially implemented | Confirm official profile URLs and add only active, maintained destinations; test share text and deep links. |
 
 ### P2 — Infrastructure and brand
@@ -316,3 +317,10 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 - **Pre-deployment checks:** All 13 sitemap URLs map to existing templates or static paths; JS/JSON/JSON-LD syntax, link destinations and redirect rules reviewed; Node runtime tests with a minimal DOM test double passed for all five dynamic guides in both languages (including early canonical, rendered metadata, share/related links, missing/unknown IDs), all six homepage link targets, and all four experience canonicals and nine stop links. Local full-browser testing was unavailable because Chromium's executable was missing. Netlify routing requires live verification; no production deployment is implied by these checks.
 - **Production verification:** Implementation commit [2a3d8573f634c345b5a132e141a42f5c288c116b](https://github.com/puneetsaluja100/the-city-edit/commit/2a3d8573f634c345b5a132e141a42f5c288c116b) confirmed on main. The production sitemap lists the five clean place routes (13 URLs total); all five render matching ID-specific canonical, OG URL and JSON-LD, with the new script version. All five legacy aliases with `lang=en` navigated to the clean route, retaining ID and language; Hindi was also observed across the five clean guides. Five Riverfront legacy variants navigated to its static page (query parameters may be retained; canonical remains clean). All four experiences retained their matching metadata; all nine stop links, six homepage cards, a map-pin selection, and Kota city/directory/Riverfront links were checked live. This confirms the production behavior, not yet Google recrawl/indexing; no HTTP status codes were captured from the browser.
 - **Next:** Monitor indexing, Google-selected canonicals and impressions for the newly consolidated URLs over 2–4 weeks. Do not interpret daily changes as causal.
+
+### Change log — 1 January 2027 (visual refresh)
+
+- **User-requested site-wide visual refresh:** reviewed the live homepage, Kota city landing and Riverfront guide. Replaced the generic CSS hero illustration with an existing Riverfront photo and direct guide link, simplified decorative text, introduced a coherent warm-paper/forest/terracotta system, improved responsive navigation and readable typography, aligned experience/place cards, map controls, city and directory pages, five dynamic place guides, four experience heroes, Riverfront and privacy page. Experience heroes now show a photo of their first stop. The existing SVG map remains approximate; its missing closing tag was corrected.
+- **Scope:** `css/editorial.css` (loaded last and cache-versioned across all seven templates), seven HTML templates plus `js/app.js`, `js/place.js`, `js/experience.js`, `js/i18n.js`, README and PLAN. Reused existing photo assets, added lazy loading to below-fold cards, and retained the current translations (the new hero caption is also translated). No route, canonical, Open Graph, JSON-LD, sitemap, redirect, analytics, or data-model changes.
+- **Validation:** all seven HTML templates parsed; 125 local link/asset references, 13 sitemap URLs, six places and four experiences checked; confirmed static metadata unchanged, route/analytics files unchanged, all JS syntax valid, and the SVG marker container is a sibling of the SVG. Runtime tests with a minimal DOM test double passed homepage search/category/trail filtering, six map pins, selected guide links, zoom/reset, all four experience hero photos and stop links, and all five dynamic place guides in English and Hindi including canonical/JSON-LD and sharing links. Local Chromium executable unavailable; real-browser responsive and production checks remain separate. No claims about Core Web Vitals or indexing.
+- **Remaining:** inspect deployed layout and map/gallery interactions; continue sourcing higher-resolution original photos for guides with small covers. The existing partial-language and editorial-verification limitations remain.

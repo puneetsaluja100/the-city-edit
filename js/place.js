@@ -113,6 +113,7 @@ function renderPlace(place) {
   if (place.images?.cover) {
     const image = document.createElement("img");
     image.className = "detail-cover";
+    image.fetchPriority = "high";
     image.src = place.images.cover;
     image.alt = displayName + " in Kota";
     image.onerror = () => imageWrap.replaceChildren(Object.assign(document.createElement("div"), {className:"detail-cover-placeholder",textContent:"KOTA"}));

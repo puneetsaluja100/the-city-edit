@@ -56,3 +56,7 @@ Start with semantic HTML, CSS and vanilla JavaScript. Keep content separate in J
 ## Current SEO maintenance
 
 The ranked backlog and release/validation log in [README.md](README.md#prioritised-product-and-maintenance-backlog) are the operational source of truth. Keep the five dynamic place guides at `/place?id=<id>`, experiences at `/experience?id=<id>`, and the static Riverfront at `/kota/places/kota-riverfront/`. Align links, canonical/OG metadata, JSON-LD and sitemap with these routes; retain and test legacy aliases. Verify deployment independently before marking a release complete.
+
+## Visual direction
+
+January 2027 refresh: a photograph-led city magazine with warm paper, deep forest green and terracotta accents. Keep the atlas interactive, use real place photography, and reuse the shared `css/editorial.css` layer across templates. Prefer readable, useful content and mobile touch targets over decorative labels. Preserve existing routes, metadata, analytics and translations when improving presentation. Validate on desktop and mobile; mark deployment separately from source checks.
