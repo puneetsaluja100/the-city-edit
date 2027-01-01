@@ -60,3 +60,6 @@ The ranked backlog and release/validation log in [README.md](README.md#prioritis
 ## Visual direction
 
 January 2027 refresh: a photograph-led city magazine with warm paper, deep forest green and terracotta accents. Keep the atlas interactive, use real place photography, and reuse the shared `css/editorial.css` layer across templates. Prefer readable, useful content and mobile touch targets over decorative labels. Preserve existing routes, metadata, analytics and translations when improving presentation. Validate on desktop and mobile; mark deployment separately from source checks.
+
+
+Atlas update: retain the schematic SVG rather than imply geographical precision. Use the synchronized photo browser, ordered editorial trails, exclusive trail/category filters and native expanded view. Keep the actual location links, guide URLs and translations intact. Run `node --test tests/map.test.cjs` before map releases, then separately verify live desktop and mobile behaviour.

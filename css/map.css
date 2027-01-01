@@ -1,0 +1,127 @@
+/* Homepage atlas: original illustrated map, synchronized editorial discovery. */
+.map-atlas { background:var(--surface); color:var(--ink); border:1px solid #d3d5c9; border-radius:12px; overflow:hidden; }
+.map-atlas [hidden] { display:none !important; }
+.map-atlas-toolbar { padding:22px 24px 18px; }
+.map-toolbar-heading { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.map-toolbar-heading h3 { font:600 clamp(21px,2.3vw,28px)/1.2 "Playfair Display",Georgia,serif; margin:0; }
+.map-expand,.map-dialog-header button { flex:none; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:0 13px; border:1px solid #bbc5b9; border-radius:6px; color:var(--forest); background:transparent; font:600 13px/1.3 "DM Sans",sans-serif; cursor:pointer; }
+.map-expand span:first-child { font-size:22px; line-height:1; }
+.map-expand:hover,.map-dialog-header button:hover { background:var(--sand); }
+.map-atlas .map-trails { border:0; background:transparent; border-radius:0; padding:0; margin:0; gap:8px; }
+.map-atlas .map-trails-heading span,.map-category-heading { font:700 11px/1.5 "DM Sans",sans-serif; letter-spacing:1px; color:var(--muted); }
+.map-atlas .map-trail-options { gap:7px; padding:3px 1px 4px; flex-wrap:wrap; overflow:visible; }
+.map-atlas .map-trail-chip { font-size:13px; min-height:44px; padding:0 16px; }
+.map-trail-summary { display:flex; gap:6px 18px; align-items:center; flex-wrap:wrap; }
+.map-trail-summary .map-trail-note { flex:1 1 260px; font-size:13px; }
+#map-trail-link { flex:none; font-size:13px; font-weight:700; color:var(--orange-dark); text-decoration:underline; text-underline-offset:3px; min-height:44px; display:inline-flex; align-items:center; }
+.map-category-options { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding-top:12px; margin-top:12px; border-top:1px solid var(--line); }
+.map-category-heading { margin-right:8px; }
+.map-category-options button { min-height:44px; display:inline-flex; align-items:center; gap:6px; padding:0 12px; border:1px solid transparent; border-radius:5px; background:transparent; color:var(--muted); font:600 13px/1.2 "DM Sans",sans-serif; cursor:pointer; }
+.map-category-options button.is-active { color:var(--forest); border-color:#a4b4a7; background:#edf0e9; }
+.map-category-options button:hover { color:var(--ink); background:#f1eee5; }
+.map-category-options .legend-dot,.map-list-indicator { width:9px; height:9px; border-radius:50%; flex:none; display:inline-block; }
+.map-category-options .food { background:#a34d32; }
+.map-category-options .heritage { background:#8b6236; }
+.map-category-options .outdoors { background:#376a57; }
+.map-atlas .map-explorer { display:grid; grid-template-columns:minmax(0,1fr) minmax(275px,320px); grid-template-areas:"canvas panel" "collection collection"; gap:0; border:0; border-top:1px solid var(--line); border-radius:0; overflow:visible; }
+.map-atlas .map-canvas { grid-area:canvas; min-height:480px; cursor:default; touch-action:pan-y; }
+.map-atlas .map-canvas.is-zoomed { cursor:grab; touch-action:none; }
+.map-atlas .map-canvas.is-dragging { cursor:grabbing; }
+.map-atlas .map-canvas:focus-visible { outline:3px solid var(--orange); outline-offset:-3px; }
+.map-atlas .map-topline { top:16px; left:16px; right:16px; font-size:10px; letter-spacing:1px; }
+.map-atlas .map-controls { right:12px; top:48px; gap:2px; border:1px solid #c7cbbf; border-radius:7px; background:var(--surface); padding:3px; box-shadow:0 3px 15px #25352d15; }
+.map-atlas .map-controls button { min-width:44px; min-height:44px; box-shadow:none; border:0; border-radius:4px; background:transparent; font-weight:600; }
+.map-atlas .map-controls button:hover:not(:disabled) { background:var(--forest); color:white; }
+.map-atlas .map-controls button:disabled { opacity:.34; cursor:default; }
+.map-atlas #map-reset { height:auto; font-size:11px; letter-spacing:0; padding:0 5px; }
+#map-zoom-level { text-align:center; font-size:11px; font-weight:700; color:var(--muted); }
+.map-atlas .map-hint { bottom:14px; left:14px; font-size:11px; letter-spacing:0; line-height:1.3; border-radius:4px; color:var(--ink); }
+.map-trail-underlay,.map-trail-line { fill:none; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:none; }
+.map-trail-underlay { stroke:#fffaf1; stroke-width:7px; opacity:.95; }
+.map-trail-line { stroke:#a34d32; stroke-width:3px; stroke-dasharray:6 7; }
+.map-route-key { position:absolute; z-index:6; bottom:14px; right:12px; display:flex; align-items:center; gap:7px; border-radius:4px; padding:7px 9px; color:var(--ink); background:#fffdf8ed; font-size:11px; }
+.map-route-key > span:first-child { border-top:3px dashed #a34d32; width:24px; }
+.map-atlas .map-pin { width:31px; height:31px; border-width:2px; animation:none; background:var(--pin-color); box-shadow:0 2px 9px #25352d50; }
+.map-atlas .map-pin::before { content:none; }
+.map-atlas .map-pin::after { width:8px; height:8px; }
+.map-atlas .map-pin.is-trail-stop { background:var(--forest); }
+.map-atlas .map-pin-number { font-size:13px; }
+.map-atlas .map-pin.is-selected { width:37px; height:37px; scale:1; background:var(--orange); box-shadow:0 0 0 5px #a34d3233,0 3px 12px #25352d40; }
+.map-atlas .map-pin.is-hidden { display:none; }
+.map-atlas .map-pin:hover,.map-atlas .map-pin:focus-visible { scale:1; z-index:7; }
+.map-pin-label { position:absolute; color:var(--ink); white-space:nowrap; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%); padding:4px 7px; border:1px solid #d4d6cb; border-radius:4px; background:#fffdf8ee; box-shadow:0 2px 7px #25352d10; font:600 11px/1.25 "DM Sans",sans-serif; pointer-events:none; }
+.map-pin[data-place-id="jagmandir-palace"] .map-pin-label { left:auto; right:calc(100% + 6px); bottom:50%; transform:translateY(50%); }
+.map-pin[data-place-id="kishore-sagar"] .map-pin-label { left:calc(100% + 6px); bottom:calc(100% + 1px); transform:none; }
+.map-pin[data-place-id="seven-wonders-park"] .map-pin-label { left:calc(100% + 6px); bottom:50%; transform:translateY(50%); }
+.map-pin.is-selected .map-pin-label { background:var(--forest); color:#fff; border-color:var(--forest); font-weight:700; }
+.map-atlas .map-place-panel { grid-area:panel; min-width:0; padding:18px 20px 22px; border-left:1px solid var(--line); border-top:0; display:flex; flex-direction:column; min-height:0; }
+.map-panel-nav { width:100%; display:flex; align-items:center; justify-content:space-between; gap:5px; min-height:44px; }
+.map-atlas .map-panel-nav .eyebrow { margin:0; font-size:10px; }
+.map-panel-steps { display:flex; gap:5px; align-items:center; }
+.map-panel-steps button { width:44px; height:44px; border:1px solid #d8dbd1; border-radius:5px; background:var(--surface); color:var(--forest); font-size:20px; cursor:pointer; }
+.map-panel-steps button:hover:not(:disabled) { background:var(--forest); color:white; }
+.map-panel-steps button:disabled { opacity:.4; cursor:default; }
+#map-panel-counter { font-size:12px; font-weight:600; white-space:nowrap; color:var(--muted); }
+.map-atlas .map-panel-image-wrap { margin:12px 0 0; height:190px; border-radius:6px; }
+.map-atlas .map-panel-category { margin-top:13px; align-self:flex-start; }
+.map-atlas .map-place-panel h3 { margin-top:7px; font-size:clamp(23px,2.3vw,29px); }
+.map-atlas .map-panel-teaser { margin:10px 0 16px; }
+.map-atlas .map-panel-actions { margin-top:auto; padding-top:4px; }
+.map-atlas .map-panel-directions { margin-top:0; min-height:44px; display:flex; align-items:center; }
+.map-collection { grid-area:collection; min-width:0; padding:18px 24px 21px; background:#f5f2ea; border-top:1px solid var(--line); }
+.map-collection-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:13px; }
+.map-collection-heading h3 { font:600 21px/1.3 "Playfair Display",Georgia,serif; margin:0; }
+#map-collection-count { flex:none; font-size:12px; color:var(--muted); font-weight:600; }
+.map-place-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.map-list-item { display:flex; align-items:center; gap:10px; width:100%; min-width:0; min-height:82px; text-align:left; padding:7px; border:1px solid #deded2; border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+.map-list-item:hover { border-color:#788e7e; }
+.map-list-item.is-selected { border:2px solid var(--forest); padding:6px; background:#edf0e9; box-shadow:0 2px 8px #25352d0d; }
+.map-list-photo { flex:none; width:66px; height:66px; display:block; border-radius:4px; object-fit:cover; background:var(--sand); }
+.map-list-copy { flex:1; min-width:0; display:grid; gap:3px; line-height:1.3; }
+.map-list-copy strong { font-size:13px; font-weight:700; overflow-wrap:anywhere; }
+.map-list-copy small { font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
+.map-list-indicator.is-numbered { display:grid; place-items:center; width:23px; height:23px; background:var(--forest)!important; font-size:11px; font-weight:700; color:white; }
+.map-atlas .map-caption { color:var(--muted); padding:10px 24px 14px; margin:0; font-size:12px; }
+.map-dialog { width:min(1150px,96vw); max-width:none; max-height:94dvh; padding:0; border:1px solid #cbd1c4; border-radius:12px; background:var(--surface); color:var(--ink); overflow:auto; }
+.map-dialog::backdrop { background:#172a23bd; }
+.map-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:20; background:var(--surface); padding:9px 18px; border-bottom:1px solid var(--line); }
+.map-dialog-header button span:first-child { font-size:21px; }
+.map-dialog .map-atlas { border:0; border-radius:0; }
+.map-dialog #map-expand,.map-dialog .map-toolbar-heading { display:none; }
+body:has(.map-dialog[open]) { overflow:hidden; }
+@media(max-width:850px) {
+  .map-atlas .map-explorer { grid-template-columns:minmax(0,1fr) minmax(240px,275px); }
+  .map-pin:not(.is-selected):not(:hover):not(:focus-visible) .map-pin-label { display:none; }
+  .map-place-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .map-atlas .map-canvas { min-height:430px; }
+}
+@media(max-width:680px) {
+  .map-atlas-toolbar { padding:15px 13px; }
+  .map-toolbar-heading { margin-bottom:12px; }
+  .map-expand { padding:0 9px; font-size:12px; }
+  .map-atlas .map-trail-options { flex-wrap:nowrap; overflow-x:auto; padding:4px; margin:0 -4px; scrollbar-width:thin; }
+  .map-atlas .map-trail-chip { flex:none; padding:0 13px; }
+  .map-category-options { column-gap:1px; row-gap:4px; }
+  .map-category-heading { flex-basis:100%; }
+  .map-category-options button { padding:0 8px; font-size:12px; }
+  .map-atlas .map-explorer { grid-template-columns:minmax(0,1fr); grid-template-areas:"canvas" "collection" "panel"; }
+  .map-atlas .map-canvas { min-height:330px; height:clamp(330px,95vw,410px); }
+  .map-atlas .map-topline { top:12px; left:10px; right:10px; font-size:8px; }
+  .map-atlas .map-controls { top:39px; right:7px; }
+  .map-atlas .map-pin { width:27px; height:27px; }
+  .map-atlas .map-pin.is-selected { width:33px; height:33px; }
+  .map-pin .map-pin-label { font-size:10px; max-width:110px; text-wrap:wrap; }
+  .map-pin[data-place-id="seven-wonders-park"] .map-pin-label,.map-pin[data-place-id="kishore-sagar"] .map-pin-label { left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); }
+  .map-atlas .map-hint { left:7px; bottom:8px; font-size:10px; padding:5px; }
+  .map-route-key { right:7px; bottom:8px; font-size:10px; padding:5px; }
+  .map-route-key > span:first-child { width:13px; }
+  .map-collection { padding:14px 12px; }
+  .map-collection-heading h3 { font-size:19px; }
+  .map-place-list { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding:4px; margin:-4px; scrollbar-width:thin; }
+  .map-list-item { flex:0 0 min(225px,85%); scroll-snap-align:start; }
+  .map-atlas .map-place-panel { padding:14px 16px 18px; border-left:0; border-top:1px solid var(--line); }
+  .map-atlas .map-panel-image-wrap { height:clamp(160px,52vw,220px); }
+  .map-atlas .map-caption { padding:10px 13px 13px; }
+  .map-dialog { width:96vw; max-height:95dvh; }
+}
+@media(prefers-reduced-motion:reduce) { .map-atlas .map-world,.map-atlas .map-pin { transition:none; } }

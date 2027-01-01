@@ -24,11 +24,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261219-4">
   <link rel="stylesheet" href="/css/editorial.css?v=20270101-2">
+  <link rel="stylesheet" href="/css/map.css?v=20270101-1">
   <script src="js/analytics-config.js?v=20261216-1" defer></script>
   <script src="js/analytics.js?v=20261216-1" defer></script>
   <script src="js/seo.js?v=20261216-1" defer></script>
-  <script src="js/i18n.js?v=20270101-1" defer></script>
-  <script src="js/app.js?v=20270101-2" defer></script>
+  <script src="js/i18n.js?v=20270101-2" defer></script>
+  <script src="js/app.js?v=20270101-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,19 +90,33 @@
         <p class="section-description" data-i18n="mapDesc">A little map of places worth knowing. Pick a pin, find a story, and make a day of it.</p>
       </div>
 
-      <div class="map-trails" aria-label="Explore Kota by curated trail">
-        <div class="map-trails-heading"><span>FOLLOW AN EDIT</span><small>Choose a theme to see its stops on the map.</small></div>
-        <div class="map-trail-options" id="map-trail-options">
-          <button type="button" class="map-trail-chip is-active" data-map-trail="all" aria-pressed="true">All places</button>
+      <div id="map-atlas-home">
+      <div class="map-atlas" id="map-atlas">
+        <div class="map-atlas-toolbar">
+          <div class="map-toolbar-heading">
+            <h3 data-i18n="atlasTitle">Explore the Kota atlas</h3>
+            <button type="button" class="map-expand" id="map-expand" hidden><span aria-hidden="true">⛶</span> <span data-i18n="mapExpand">Expand map</span></button>
+          </div>
+          <div class="map-trails" aria-label="Explore Kota by curated trail">
+            <div class="map-trails-heading"><span data-i18n="mapTrails">CURATED TRAILS</span></div>
+            <div class="map-trail-options" id="map-trail-options" role="group" aria-label="Choose a curated trail">
+              <button type="button" class="map-trail-chip is-active" data-map-trail="all" aria-pressed="true">All places</button>
+            </div>
+            <div class="map-trail-summary"><p class="map-trail-note" id="map-trail-note" aria-live="polite">Explore all the places in our Kota edit.</p><a id="map-trail-link" hidden data-i18n="mapTrailGuide">Read the full trail ↗</a></div>
+          </div>
+          <div class="map-category-options" id="map-category-options" role="group" aria-label="Filter map places">
+            <span class="map-category-heading" data-i18n="mapCategories">BROWSE BY TYPE</span>
+            <button type="button" data-map-category="all" aria-pressed="true" class="is-active" data-i18n="allFinds">All finds</button>
+            <button type="button" data-map-category="food" aria-pressed="false"><i class="legend-dot food"></i><span data-i18n="food">Food</span></button>
+            <button type="button" data-map-category="heritage" aria-pressed="false"><i class="legend-dot heritage"></i><span data-i18n="heritage">Heritage</span></button>
+            <button type="button" data-map-category="outdoors" aria-pressed="false"><i class="legend-dot outdoors"></i><span data-i18n="outdoors">Outdoors</span></button>
+          </div>
         </div>
-        <p class="map-trail-note" id="map-trail-note" aria-live="polite">Explore all the places in our Kota edit.</p>
-      </div>
-
-      <div class="map-explorer">
-        <div class="map-canvas" id="city-map-canvas" aria-label="Illustrated map of Kota with interactive place markers">
+        <div class="map-explorer">
+        <div class="map-canvas" id="city-map-canvas" tabindex="0" aria-label="Illustrated map of Kota. Use plus or minus to zoom, arrow keys to pan, zero to reset.">
           <div class="map-topline"><span>THE KOTA EDIT</span><span>RAJASTHAN · INDIA</span></div>
-          <div class="map-controls" aria-label="Map controls"><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">−</button><button type="button" id="map-reset" aria-label="Reset map">Reset</button></div>
-          <div class="map-hint" id="map-hint">DRAG TO EXPLORE · SCROLL TO ZOOM</div>
+          <div class="map-controls" aria-label="Map controls"><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><output id="map-zoom-level" aria-live="polite">100%</output><button type="button" id="map-zoom-out" aria-label="Zoom out">−</button><button type="button" id="map-reset" aria-label="Reset map" data-i18n="mapReset">Reset</button></div>
+          <div class="map-hint" id="map-hint" data-i18n="atlasHint">Select a pin · +/− to zoom</div>
           <div class="map-world" id="map-world">
           <svg class="city-map-drawing" viewBox="0 0 1000 560" preserveAspectRatio="none" role="img" aria-label="Decorative illustrated map showing the Chambal River, roads, parks and neighbourhoods. Locations are approximate.">
             <defs>
@@ -145,27 +160,37 @@
             <text class="map-water-label" x="385" y="455" transform="rotate(-13 385 455)">CHAMBAL</text>
             <text class="map-scale" x="28" y="530">A CURATED CITY MAP · NOT TO SCALE</text>
 
+            <polyline id="map-trail-underlay" class="map-trail-underlay" aria-hidden="true" points=""/>
+            <polyline id="map-trail-line" class="map-trail-line" aria-hidden="true" points=""/>
           </svg>
             <div class="map-markers" id="map-markers"></div>
           </div>
-          <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
-          <div class="map-legend"><span><i class="legend-dot food"></i>Food</span><span><i class="legend-dot heritage"></i>Heritage</span><span><i class="legend-dot outdoors"></i>Outdoors</span></div>
+          <div class="map-route-key" id="map-route-key" hidden><span aria-hidden="true"></span><span data-i18n="mapSequence">Editorial stop order</span></div>
         </div>
-        <aside class="map-place-panel" id="map-place-panel" aria-live="polite">
-          <p class="eyebrow">YOUR NEXT FIND</p>
+        <aside class="map-place-panel" id="map-place-panel" aria-label="Selected place">
+          <div class="map-panel-nav"><span class="eyebrow" data-i18n="yourNextFind">YOUR NEXT FIND</span><div class="map-panel-steps"><button type="button" id="map-prev" aria-label="Previous place" disabled>←</button><span id="map-panel-counter" aria-live="polite">—</span><button type="button" id="map-next" aria-label="Next place" disabled>→</button></div></div>
           <div class="map-panel-image-wrap"><img class="map-panel-image" id="map-panel-image" alt="" hidden></div>
           <span class="map-panel-category" id="map-panel-category">OUTDOORS</span>
-          <h3 id="map-panel-title">Pick a place on the map</h3>
+          <h3 id="map-panel-title" aria-live="polite">Pick a place on the map</h3>
           <p class="map-panel-area" id="map-panel-area">Kota, Rajasthan</p>
           <p class="map-panel-teaser" id="map-panel-teaser">Tap one of the pins to discover a place, its story and where to find it.</p>
           <div class="map-panel-actions">
             <a class="map-panel-link" id="map-panel-link" href="#discover">Explore the places below ↗</a>
-            <a class="map-panel-directions" id="map-panel-directions" href="#" target="_blank" rel="noopener noreferrer" hidden>Open location in Google Maps ↗</a>
+            <a class="map-panel-directions" id="map-panel-directions" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="openMaps">Open location in Google Maps ↗</a>
           </div>
-          <div class="map-panel-foot"><span class="ornament-dot" aria-hidden="true"></span> <span data-i18n="goodPlaces">GOOD PLACES. GOOD STORIES.</span></div>
         </aside>
+        <div class="map-collection">
+          <div class="map-collection-heading"><h3 id="map-collection-title">Places on the map</h3><span id="map-collection-count" aria-live="polite"></span></div>
+          <div class="map-place-list" id="map-place-list" role="group" aria-label="Select a place to preview"></div>
+        </div>
+        </div>
+        <p class="map-caption" data-i18n="atlasCaption">Illustrated map · not to scale. Trail lines show the editorial sequence, not navigable routes. Open Google Maps for the location.</p>
       </div>
-      <p class="map-caption">Pins are editorial markers, not turn-by-turn directions. Open a place for its map location.</p>
+      </div>
+      <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-dialog-title">
+        <div class="map-dialog-header"><strong id="map-dialog-title" data-i18n="atlasTitle">Explore the Kota atlas</strong><button type="button" id="map-dialog-close" aria-label="Close expanded map"><span aria-hidden="true">×</span> <span data-i18n="mapClose">Close</span></button></div>
+        <div id="map-dialog-content"></div>
+      </dialog>
     </section>
 
     <section class="discover section-wrap" id="discover">
