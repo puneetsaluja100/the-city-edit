@@ -51,3 +51,8 @@ Tagline: **Every city has a story.**
 ## Technical direction
 
 Start with semantic HTML, CSS and vanilla JavaScript. Keep content separate in JSON. Avoid a framework, database, login system or app until real requirements justify the added maintenance.
+
+
+## Current SEO maintenance
+
+The ranked backlog and release/validation log in [README.md](README.md#prioritised-product-and-maintenance-backlog) are the operational source of truth. Keep the five dynamic place guides at `/place?id=<id>`, experiences at `/experience?id=<id>`, and the static Riverfront at `/kota/places/kota-riverfront/`. Align links, canonical/OG metadata, JSON-LD and sitemap with these routes; retain and test legacy aliases. Verify deployment independently before marking a release complete.

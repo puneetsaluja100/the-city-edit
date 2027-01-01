@@ -36,10 +36,10 @@ Plain HTML, CSS and vanilla JavaScript. There is no framework, bundler, package 
 | Pages | How they are produced | Why |
 | --- | --- | --- |
 | `index.html` | Static shell. `js/app.js` fetches `data/places/kota.json` and renders the places grid, search, filters and map pins. | One interactive page. |
-| `place.html?id=<place-id>` and `/experience?id=<experience-id>` (served by the `experience.html` template) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
+| `/place?id=<place-id>` and `/experience?id=<experience-id>` (served by the `place.html` and `experience.html` templates) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
 | `/kota/`, `/kota/places/`, `/kota/places/kota-riverfront/` | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. The Riverfront guide is the first place promoted to a pre-rendered page. |
 
-Legacy Riverfront URLs (`/kota-riverfront.html` and `/place.html?id=chambal-riverfront`) are redirected to the clean URL in `_redirects`, and the homepage links straight to the clean URL.
+Place-guide links, sitemap entries and canonical/OG/JSON-LD URLs use `/place?id=<place-id>` for the five dynamic guides. The static Riverfront guide retains `/kota/places/kota-riverfront/`. The Netlify rules in `_redirects` direct legacy `/place.html` requests to `/place` with their query parameters, and the Riverfront-specific aliases (`/kota-riverfront.html` and either place route with `id=chambal-riverfront`, optionally with `lang`) to the static guide. These redirect rules require a production check after deployment.
 
 ### Data model
 
@@ -125,7 +125,7 @@ Then open <http://localhost:8000>. Serve from the repo root: the static pages un
 
 **A place**
 1. Add images under `assets/images/places/kota/<place-id>/`. Export them as real JPEGs about 2000px on the long edge (roughly 0.2 to 0.5 MB each); the gallery grid loads them directly.
-2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `place.html?id=<place-id>`.
+2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `/place?id=<place-id>` (except the static Riverfront guide).
 3. Optional: add long-form copy to `placeEditorial` in `js/place.js`, plus Hindi text to `placeHindi` in both `js/place.js` and `js/app.js`. Without them the page falls back to the JSON text in English.
 4. Add the URL to `sitemap.xml` and a card to `kota/places/index.html`, which is hand-maintained.
 
@@ -207,11 +207,11 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
-| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | Initial audit complete; experience URL fix committed, live verification pending | Homepage and clean Riverfront URL were indexed in the initial sample; /kota/ and /kota/places/ were unknown to Google. Experience URLs and canonicals have now been standardised to the clean `/experience?id=...` format in homepage links, template metadata, runtime metadata and sitemap. Reinspect all four live URLs and continue the remaining URL inventory. |
+| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | 13 sitemap URLs inspected 1 Jan 2027; continue monitoring | Three were indexed, two discovered but not crawled, eight unknown to Google; this is a URL-inspection sample, not a full coverage report. Experience routes now render their matching canonicals in production. Reinspect all five clean place URLs after deployment and recrawl. |
 | SEO-02 | Google Search Console coverage and performance review | Needs verification | Compare indexed, excluded, discovered and crawled-not-indexed URLs with the sitemap; inspect queries/pages and date range. Separate GSC facts from hypotheses. |
 | SEO-03 | Internal-link and crawl-path audit | Partially implemented | Map links between homepage, Kota, directory, experiences and place guides; identify orphan/weakly linked pages and propose only justified links. |
 | SEO-04 | Search snippet and page-intent improvements | Needs verification | Review title, description, H1 and content intent for pages with impressions but weak/no clicks; avoid changing pages without query evidence. |
-| SEO-05 | Technical SEO and structured-data validation | Code fix committed; live validation pending | Experience URLs now consistently use `/experience?id=...`; the static template canonical uses `/experience` as a safe fallback, and runtime canonical/OG URL metadata includes the selected experience ID. Homepage links and all four sitemap entries use the same clean URL convention. Verify Netlify routing, rendered canonicals, redirects and structured data on all four production URLs; then request reindexing if appropriate. |
+| SEO-05 | Technical SEO and structured-data validation | Experience fix verified live; place URL consistency fix validated in source/runtime tests, production check pending | All five dynamic place-guide links and sitemap entries use `/place?id=...`; canonical/OG and JSON-LD match the selected ID, without language parameters. Netlify aliases have been updated; verify production redirects, rendered metadata and links from all four experiences plus homepage/map, directories and Riverfront after deployment. |
 | SEO-06 | Content depth and topical coverage for Kota | Needs verification | Compare each guide against search intent and editorial quality; prioritise missing useful information, original media and genuinely helpful related links. |
 | SEO-07 | Performance and mobile SEO | Needs verification | Measure representative mobile/desktop pages and Core Web Vitals where available; document bottlenecks before proposing optimisations. |
 
@@ -290,7 +290,7 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 ### Current active item
 
-**SEO-05 — Verify the experience canonical fix in production.** The source changes are committed, but do not mark this item complete until all four clean URLs resolve, render the matching ID-specific canonical and appear consistently in the sitemap. Then inspect Search Console and request indexing only if the evidence supports it.
+**SEO-05 — Verify the dynamic place URL consistency fix in production.** On 1 January all four experience URLs were verified live with their ID-specific canonical and structured-data URL, and the Kota landing page Riverfront link and Riverfront metadata change were verified. The follow-up place fix is source/runtime validated; do not mark it complete until production serves all five clean guides, legacy aliases preserve the selected place/language, metadata and sitemap match, and the special Riverfront redirect remains functional. Then monitor Google-selected canonical and indexing as Google recrawls.
 
 ---
 
@@ -306,3 +306,12 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 - **Approved SEO fix: experience URL/canonical consistency.** Updated the four homepage experience links and four sitemap entries to the clean `/experience?id=<id>` convention; changed the template fallback canonical and Open Graph URL to `/experience`; set the ID-specific canonical and Open Graph URL immediately when the experience script starts (before content fetches), and retained the matching structured-data URL; refreshed the `experience.js` cache-busting suffix. No unrelated site content or design was changed.
 - **Files changed:** `index.html`, `experience.html`, `js/experience.js`, `sitemap.xml`, `README.md`.
 - **Source validation:** passed for all four experience IDs: each is present in the experience data, homepage links and sitemap; runtime canonical generation uses the matching ID; no old `.html?id=` experience URLs remain in the sitemap. Live production verification is still pending. This is not marked fully complete until all four URLs resolve and expose their matching canonical after rendering.
+
+
+### Change log — 1 January 2027
+
+- **Performance baseline:** GSC 24–30 Dec: 162 impressions, 3 clicks, 1.85% CTR and position 9.80 vs 23 impressions, 0 clicks and position 19.78 on 17–23 Dec. Riverfront dominated page-level impressions. Three of 13 inspected sitemap URLs were indexed; two discovered; eight unknown. GA4 hostname-filtered data confirmed for The City Edit (6 sessions, 3 engaged sessions in 24–30 Dec). The sample is small and recent changes cannot yet be credited for traffic gains.
+- **Prior changes:** Verified live on 1 Jan: four experience routes with matching rendered canonical/JSON-LD; updated Riverfront metadata and Kota landing page link. Google may still report older crawled metadata.
+- **Approved SEO fix: place URL consistency.** Standardised five dynamic guides on `/place?id=<id>` across sitemap, canonical (including the early URL before data fetch), Open Graph, structured data, homepage grid/map, experience stops, directory, city and related links. Preserved existing content, English/Hindi behaviour, static Riverfront URL and experience canonicals. Updated cache versions for the three changed scripts. Direct legacy query routes were observed to render instead of redirecting; the narrow Netlify rules now consolidate the .html alias and both Riverfront aliases (with or without the language parameter).
+- **Pre-deployment checks:** All 13 sitemap URLs map to existing templates or static paths; JS/JSON/JSON-LD syntax, link destinations and redirect rules reviewed; Node runtime tests with a minimal DOM test double passed for all five dynamic guides in both languages (including early canonical, rendered metadata, share/related links, missing/unknown IDs), all six homepage link targets, and all four experience canonicals and nine stop links. Local full-browser testing was unavailable because Chromium's executable was missing. Netlify routing requires live verification; no production deployment is implied by these checks.
+- **Next:** Check deployed sitemap, the five clean guides and old aliases (including query/language preservation), the two legacy Riverfront routes, the four experiences, and source links; monitor indexing and impressions for the newly consolidated URLs over 2–4 weeks. Do not interpret daily changes as causal.

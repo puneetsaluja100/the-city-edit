@@ -47,7 +47,7 @@ function categoryLabel(category) {
 function placeUrl(place) {
   return place.id === "chambal-riverfront"
     ? "/kota/places/kota-riverfront/"
-    : `/place.html?id=${encodeURIComponent(place.id)}`;
+    : `/place?id=${encodeURIComponent(place.id)}`;
 }
 const pinColors = { food: "#d58b55", heritage: "#b68b5c", outdoors: "#718c7d" };
 

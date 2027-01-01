@@ -1,2 +1,6 @@
 /kota-riverfront.html /kota/places/kota-riverfront/ 301!
-/place.html?id=chambal-riverfront /kota/places/kota-riverfront/ 301!
+/place.html id=chambal-riverfront lang=:lang /kota/places/kota-riverfront/ 301!
+/place.html id=chambal-riverfront /kota/places/kota-riverfront/ 301!
+/place id=chambal-riverfront lang=:lang /kota/places/kota-riverfront/ 301!
+/place id=chambal-riverfront /kota/places/kota-riverfront/ 301!
+/place.html /place 301!

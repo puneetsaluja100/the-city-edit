@@ -72,6 +72,14 @@ function shareUrl(){
   url.searchParams.set("lang", lang());
   return url.href;
 }
+function placePath(id) {
+  return id === "chambal-riverfront"
+    ? "/kota/places/kota-riverfront/"
+    : "/place?id=" + encodeURIComponent(id);
+}
+function placeCanonical(id) {
+  return "https://thecityedit.netlify.app" + (id ? placePath(id) : "/place");
+}
 function renderPlace(place) {
   const language = lang();
   const editorial = placeEditorial[place.id]?.[language] || null;
@@ -79,7 +87,7 @@ function renderPlace(place) {
   document.title = displayName + " — The City Edit";
   if (window.tceSetSeo) {
     const description = (editorial?.intro || localPlace(place, "teaser") || place.teaser || "Discover this place in Kota with The City Edit.").replace(/\s+/g, " ").slice(0, 155);
-    const canonical = place.id === "chambal-riverfront" ? "https://thecityedit.netlify.app/kota/places/kota-riverfront/" : "https://thecityedit.netlify.app/place.html?id=" + encodeURIComponent(place.id);
+    const canonical = placeCanonical(place.id);
     const image = place.images?.cover ? new URL(place.images.cover, window.location.href).href : "https://thecityedit.netlify.app/assets/images/places/kota/chambal-riverfront/cover.jpg";
     window.tceSetSeo({
       title: displayName + " in Kota, Rajasthan — The City Edit",
@@ -233,7 +241,7 @@ function renderPlace(place) {
       if (!relatedPlace) return;
       const card = document.createElement("a");
       card.className = "related-card";
-      card.href = "place.html?id=" + encodeURIComponent(relatedId) + "&lang=" + language;
+      card.href = placePath(relatedId) + (relatedId === "chambal-riverfront" ? "" : "&lang=" + encodeURIComponent(language));
       addText("span", "related-arrow", "↗", card);
       addText("strong", "", localPlace(relatedPlace, "name") || relatedPlace.name, card);
       addText("small", "", localPlace(relatedPlace, "area") || relatedPlace.area || "Kota", card);
@@ -361,12 +369,17 @@ function openPhotoViewer(paths, startIndex, title, language) {
 async function initialise() {
   const id = new URLSearchParams(window.location.search).get("id");
   if (!id) { showError(); return; }
+  if (window.tceSetSeo) window.tceSetSeo({url: placeCanonical(id)});
   try {
     const response = await fetch("data/places/kota.json");
     if (!response.ok) throw new Error("Could not load places (" + response.status + ")");
     const places = await response.json();
     const place = places.find(item => item.id === id);
-    if (!place) { showError(); return; }
+    if (!place) {
+      if (window.tceSetSeo) window.tceSetSeo({url: placeCanonical()});
+      showError();
+      return;
+    }
     if (window.tceTrack) window.tceTrack("place_view", {place_id: place.id, place_name: place.name, language: lang()});
     window.currentTcePlace = place;
     window.currentTcePlaces = places;
