@@ -138,6 +138,14 @@ function selectMapPlace(place, {track = false, center = false} = {}) {
     item.classList.toggle("is-selected", selected);
     item.setAttribute("aria-pressed", String(selected));
   });
+  // Reveal a selected card within the mobile rail without scrolling the page.
+  const selectedCard = [...mapList.querySelectorAll(".map-list-item")].find(item => item.dataset.placeId === place?.id);
+  if (selectedCard && mapList.scrollWidth > mapList.clientWidth) {
+    const rail = mapList.getBoundingClientRect();
+    const card = selectedCard.getBoundingClientRect();
+    if (card.left < rail.left + 4) mapList.scrollLeft += card.left - rail.left - 4;
+    else if (card.right > rail.right - 4) mapList.scrollLeft += card.right - rail.right + 4;
+  }
   mapCounter.textContent = index < 0 ? "—" : (index + 1) + " / " + visible.length;
   mapPrev.disabled = index <= 0;
   mapNext.disabled = index < 0 || index === visible.length - 1;

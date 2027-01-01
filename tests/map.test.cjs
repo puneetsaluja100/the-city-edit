@@ -94,6 +94,13 @@ test("atlas: selection, trail ordering, exclusive filtering, guide URLs, zoom, m
   trail("all").click();assert.equal(visible().length,6);
   pins().find(el=>el.dataset.placeId==="jagmandir-palace").click();assert.equal(selected(),"jagmandir-palace");
   assert.equal(list().find(el=>el.dataset.placeId==="jagmandir-palace").getAttribute("aria-pressed"),"true");
+  // Narrow photo rail: only its horizontal scroll should change.
+  const rail=$("map-place-list");
+  rail.scrollWidth=1200;rail.clientWidth=300;rail.scrollLeft=0;
+  rail.getBoundingClientRect=()=>({left:0,right:300});
+  const lastCard=list()[5];lastCard.getBoundingClientRect=()=>({left:900,right:1120});
+  lastCard.click();assert.equal(rail.scrollLeft,824);assert.equal(selected(),"kota-kachori");
+  rail.scrollWidth=300;
   $("place-search").value="kachori";$("place-search").dispatch("input");assert.equal($("places-grid").children.length,1);
   const canvas=$("city-map-canvas");
   assert.equal(canvas.dispatch("wheel",{deltaY:-100,ctrlKey:false}).prevented,undefined);

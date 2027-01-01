@@ -82,7 +82,7 @@
 .map-list-copy small { font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
 .map-list-indicator.is-numbered { display:grid; place-items:center; width:23px; height:23px; background:var(--forest)!important; font-size:11px; font-weight:700; color:white; }
 .map-atlas .map-caption { color:var(--muted); padding:10px 24px 14px; margin:0; font-size:12px; }
-.map-dialog { width:min(1150px,96vw); max-width:none; max-height:94dvh; padding:0; border:1px solid #cbd1c4; border-radius:12px; background:var(--surface); color:var(--ink); overflow:auto; }
+.map-dialog { width:min(1440px,96vw); max-width:none; max-height:94dvh; padding:0; border:1px solid #cbd1c4; border-radius:12px; background:var(--surface); color:var(--ink); overflow:auto; }
 .map-dialog::backdrop { background:#172a23bd; }
 .map-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:20; background:var(--surface); padding:9px 18px; border-bottom:1px solid var(--line); }
 .map-dialog-header button span:first-child { font-size:21px; }
@@ -111,7 +111,9 @@ body:has(.map-dialog[open]) { overflow:hidden; }
   .map-atlas .map-pin { width:27px; height:27px; }
   .map-atlas .map-pin.is-selected { width:33px; height:33px; }
   .map-pin .map-pin-label { font-size:10px; max-width:110px; text-wrap:wrap; }
-  .map-pin[data-place-id="seven-wonders-park"] .map-pin-label,.map-pin[data-place-id="kishore-sagar"] .map-pin-label { left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); }
+  .map-pin[data-place-id="seven-wonders-park"] .map-pin-label { left:50%; bottom:auto; top:calc(100% + 6px); transform:translateX(-50%); }
+  .map-pin[data-place-id="kishore-sagar"] .map-pin-label { left:calc(100% + 5px); bottom:50%; transform:translateY(50%); max-width:88px; }
+  .map-atlas .map-pin:not(.is-selected):not(:focus-visible) .map-pin-label { display:none; }
   .map-atlas .map-hint { left:7px; bottom:8px; font-size:10px; padding:5px; }
   .map-route-key { right:7px; bottom:8px; font-size:10px; padding:5px; }
   .map-route-key > span:first-child { width:13px; }
@@ -124,4 +126,5 @@ body:has(.map-dialog[open]) { overflow:hidden; }
   .map-atlas .map-caption { padding:10px 13px 13px; }
   .map-dialog { width:96vw; max-height:95dvh; }
 }
+@media(max-width:400px) { .map-pin[data-place-id="kishore-sagar"] .map-pin-label { max-width:64px; } }
 @media(prefers-reduced-motion:reduce) { .map-atlas .map-world,.map-atlas .map-pin { transition:none; } }
