@@ -55,7 +55,7 @@ Start with semantic HTML, CSS and vanilla JavaScript. Keep content separate in J
 
 ## Current SEO maintenance
 
-The ranked backlog and release/validation log in [README.md](README.md#prioritised-product-and-maintenance-backlog) are the operational source of truth. Keep the five dynamic place guides at `/place?id=<id>`, experiences at `/experience?id=<id>`, and the static Riverfront at `/kota/places/kota-riverfront/`. Align links, canonical/OG metadata, JSON-LD and sitemap with these routes; retain and test legacy aliases. Verify deployment independently before marking a release complete.
+The ranked backlog and release/validation log in [README.md](README.md#prioritised-product-and-maintenance-backlog) are the operational source of truth. Keep the four remaining dynamic place guides at `/place?id=<id>`, experiences at `/experience?id=<id>`, and the static guides at `/kota/places/kota-riverfront/` and `/kota/places/kishore-sagar/`. Kishore Sagar has a progressive Hindi enhancement and legacy redirects. Align links, canonical/OG metadata, JSON-LD and sitemap with these routes; retain and test legacy aliases. Verify deployment independently before marking a release complete.
 
 ## Visual direction
 

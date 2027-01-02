@@ -55,6 +55,7 @@ function categoryLabel(category) {
   return window.tceLanguage?.() === "hi" ? (categoryLabelsHi[category] || "खोजें") : (categoryLabels[category] || "Discover");
 }
 function placeUrl(place) {
+  if (place.id === "kishore-sagar") return "/kota/places/kishore-sagar/";
   return place.id === "chambal-riverfront"
     ? "/kota/places/kota-riverfront/"
     : `/place?id=${encodeURIComponent(place.id)}`;

@@ -37,9 +37,9 @@ Plain HTML, CSS and vanilla JavaScript. There is no framework, bundler, package 
 | --- | --- | --- |
 | `index.html` | Static shell. `js/app.js` fetches `data/places/kota.json` and renders the places grid, search, filters and map pins. | One interactive page. |
 | `/place?id=<place-id>` and `/experience?id=<experience-id>` (served by the `place.html` and `experience.html` templates) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
-| `/kota/`, `/kota/places/`, `/kota/places/kota-riverfront/` | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. The Riverfront guide is the first place promoted to a pre-rendered page. |
+| `/kota/`, `/kota/places/`, `/kota/places/kota-riverfront/`, `/kota/places/kishore-sagar/` | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. Riverfront and Kishore Sagar are pre-rendered; Kishore Sagar retains English/Hindi switching. |
 
-Place-guide links, sitemap entries and canonical/OG/JSON-LD URLs use `/place?id=<place-id>` for the five dynamic guides. The static Riverfront guide retains `/kota/places/kota-riverfront/`. The Netlify rules in `_redirects` direct legacy `/place.html` requests to `/place` with their query parameters, and the Riverfront-specific aliases (`/kota-riverfront.html` and either place route with `id=chambal-riverfront`, optionally with `lang`) to the static guide. These routes and redirects were verified on production on 1 January 2027; Riverfront query aliases may retain query parameters in the address bar, while the static canonical remains parameter-free.
+Place-guide links, sitemap entries and canonical/OG/JSON-LD URLs use `/place?id=<place-id>` for the four remaining dynamic guides. The static guides use `/kota/places/kota-riverfront/` and `/kota/places/kishore-sagar/`. Kishore Sagar legacy `/place` and `/place.html` query aliases have dedicated redirects above the generic rule, including explicit language forwarding. The Netlify rules in `_redirects` direct legacy `/place.html` requests to `/place` with their query parameters, and the Riverfront-specific aliases (`/kota-riverfront.html` and either place route with `id=chambal-riverfront`, optionally with `lang`) to the static guide. These routes and redirects were verified on production on 1 January 2027; Riverfront query aliases may retain query parameters in the address bar, while the static canonical remains parameter-free.
 
 ### Data model
 
@@ -84,8 +84,10 @@ the-city-edit/
 │   ├── index.html              Kota city guide (static)
 │   └── places/
 │       ├── index.html          Places directory (static)
-│       └── kota-riverfront/
-│           └── index.html      Riverfront guide (static, English only)
+│       ├── kota-riverfront/
+│       │   └── index.html      Riverfront guide (static, English only)
+│       └── kishore-sagar/
+│           └── index.html      Kishore Sagar guide (static, English/Hindi)
 ├── css/
 │   ├── styles.css              Shared tokens, layout and homepage styles
 │   ├── place.css               Place guide and photo viewer styles
@@ -126,7 +128,7 @@ Then open <http://localhost:8000>. Serve from the repo root: the static pages un
 
 **A place**
 1. Add images under `assets/images/places/kota/<place-id>/`. Export them as real JPEGs about 2000px on the long edge (roughly 0.2 to 0.5 MB each); the gallery grid loads them directly.
-2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `/place?id=<place-id>` (except the static Riverfront guide).
+2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `/place?id=<place-id>` (except the static Riverfront and Kishore Sagar guides).
 3. Optional: add long-form copy to `placeEditorial` in `js/place.js`, plus Hindi text to `placeHindi` in both `js/place.js` and `js/app.js`. Without them the page falls back to the JSON text in English.
 4. Add the URL to `sitemap.xml` and a card to `kota/places/index.html`, which is hand-maintained.
 
@@ -174,7 +176,7 @@ This section is the working source of truth for future maintenance. Before propo
 | Internal discovery links | Homepage links to the Riverfront guide and Kota city guide; Riverfront links to related place guides | Partially implemented; audit the full linking graph before changing |
 | SEO foundations | Canonical/meta/social tags, structured data, `sitemap.xml`, `robots.txt`, and Google Search Console verification markup are present | Implemented; validate live indexing separately |
 | GA4 tracking | `js/analytics-config.js` and `js/analytics.js` are loaded by the homepage; custom events are documented in this README | Implemented in code; live data/consent behaviour should be checked separately |
-| English/Hindi | Homepage and JS-rendered place template have language support | Partially implemented; static Riverfront, directory and experience pages remain English-only |
+| English/Hindi | Homepage, Kishore Sagar and JS-rendered place template have language support | Partially implemented; static Riverfront, directory and experience pages remain English-only |
 | WhatsApp sharing and directions | Homepage and Riverfront page include share/directions actions | Implemented on those pages; check other page templates separately |
 | Kota content model | Six place entries and four experience routes are described in the data model | Implemented as an initial editorial set, not yet fully fact-verified |
 | Multi-city architecture | `data/cities.json` exists, but current rendering scripts still load Kota-specific data | Not implemented |
@@ -208,11 +210,11 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
-| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | 13 sitemap URLs inspected 1 Jan 2027; continue monitoring | Three were indexed, two discovered but not crawled, eight unknown to Google; this is a URL-inspection sample, not a full coverage report. Experience routes now render their matching canonicals in production. Reinspect all five clean place URLs after deployment and recrawl. |
+| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | 13 sitemap URLs inspected 1 Jan 2027; continue monitoring | Three were indexed, two discovered but not crawled, eight unknown to Google; this is a URL-inspection sample, not a full coverage report. Experience routes now render their matching canonicals in production. Reinspect the four dynamic place URLs and new Kishore Sagar canonical after deployment and recrawl. |
 | SEO-02 | Google Search Console coverage and performance review | Needs verification | Compare indexed, excluded, discovered and crawled-not-indexed URLs with the sitemap; inspect queries/pages and date range. Separate GSC facts from hypotheses. |
 | SEO-03 | Internal-link and crawl-path audit | Partially implemented | Map links between homepage, Kota, directory, experiences and place guides; identify orphan/weakly linked pages and propose only justified links. |
 | SEO-04 | Search snippet and page-intent improvements | Needs verification | Review title, description, H1 and content intent for pages with impressions but weak/no clicks; avoid changing pages without query evidence. |
-| SEO-05 | Technical SEO and structured-data validation | Experience and place URL consistency fixes verified live on 1 Jan 2027 | All five dynamic place-guide links and sitemap entries use `/place?id=...`; canonical/OG and JSON-LD match the selected ID, without language parameters. Netlify aliases, rendered metadata, all four experiences plus homepage/map, city, directory and Riverfront links verified on production. Monitor Google-selected canonicals and indexing after recrawl. |
+| SEO-05 | Technical SEO and structured-data validation | Experience and place URL consistency fixes verified live on 1 Jan 2027 | Four remaining dynamic place-guide links and sitemap entries use `/place?id=...`; Kishore Sagar now has a dedicated static URL; canonical/OG and JSON-LD match the selected ID, without language parameters. Netlify aliases, rendered metadata, all four experiences plus homepage/map, city, directory and Riverfront links verified on production. Monitor Google-selected canonicals and indexing after recrawl. |
 | SEO-06 | Content depth and topical coverage for Kota | Needs verification | Compare each guide against search intent and editorial quality; prioritise missing useful information, original media and genuinely helpful related links. |
 | SEO-07 | Performance and mobile SEO | Needs verification | Measure representative mobile/desktop pages and Core Web Vitals where available; document bottlenecks before proposing optimisations. |
 
@@ -334,3 +336,10 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 - **Source verification:** run `node --test tests/map.test.cjs` (built-in Node test runner, no dependencies). Asserts all six pins and guide links, all four trail orders and connecting points, synchronized selection and mode switching, directory search, keyboard/zoom/pan/reset, dialog relocation/return, Hindi selection retention, and interaction-only analytics. The automated DOM double is not a real browser; deployment and responsive visual checks are separate.
 
 - **Production review (1 January):** [24d7098b102a2f5be6b9d79aea9aaff4f1ce705c](https://github.com/puneetsaluja100/the-city-edit/commit/24d7098b102a2f5be6b9d79aea9aaff4f1ce705c) deployed on Netlify. Inspected desktop and a 500px narrow browser viewport; verified no document overflow, six initial pins and guide cards, lakeside stop order and next-stop preview, native expand/Escape restore, zoom/reset, Food-to-Heritage mode switching, Hindi selection and translation retention, photo-list selection and loaded cover photos, and unchanged homepage canonical. Follow-up improves mobile selected-marker label placement, keeps the selected card visible within the horizontal rail and widens the expanded atlas on larger screens. No physical phone test or live analytics-delivery verification.
+
+### 2 January 2027 — Kishore Sagar static guide pilot
+
+- **Evidence:** Search Console showed Riverfront indexed (matching canonical, last crawl 18 December); Kishore Sagar and Seven Wonders Park query URLs were unknown to Google and never crawled. Sitemap read 28 December with no errors or warnings. Search impressions were concentrated on the static Riverfront guide; that is a reason to pilot, not proof that JavaScript caused non-indexing. Riverfront snippet was already updated 31 December; preserve it.
+- **Approved scope:** Promote just Kishore Sagar to `/kota/places/kishore-sagar/` with complete static English HTML, Hindi enhancement, existing original cover, canonical/social/JSON-LD, useful visitor notes, shared editorial CSS and one existing `place_view` event. Source: [Rajasthan Tourism Kota guide](https://www.tourism.rajasthan.gov.in/kota.html), checked 2 January. Current boating, availability, opening hours and fees remain unverified. No other guide rewrite or analytics configuration change.
+- **Routing:** Sitemap replaces one URL (13 total); directory, Riverfront related link, homepage grid/map, experience stops and dynamic related links use the new route. Legacy query aliases have dedicated 301 rules retaining explicit language; query-free canonical remains stable. Cache suffixes changed for modified scripts.
+- **Validation:** Run `node --test tests/map.test.cjs tests/kishore-sagar.test.cjs`, JS syntax and HTML/JSON-LD/sitemap checks before pushing. Source checks do not substitute for live Netlify, redirect or responsive verification. Monitor indexing/Google canonical and first impressions separately over the next weeks; no ranking guarantee.
