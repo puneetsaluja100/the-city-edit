@@ -81,7 +81,7 @@ test("atlas: selection, trail ordering, exclusive filtering, guide URLs, zoom, m
       assert.equal(pins().find(el=>el.dataset.placeId===stop).querySelector(".map-pin-number").textContent,String(i+1));
       assert.equal(selected(),stop);
       assert.equal($("map-panel-counter").textContent,(i+1)+" / "+data.stops.length);
-      assert.equal($("map-panel-link").href,stop==="chambal-riverfront"?"/kota/places/kota-riverfront/":stop==="kishore-sagar"?"/kota/places/kishore-sagar/":"/place?id="+stop);
+      assert.equal($("map-panel-link").href,stop==="chambal-riverfront"?"/kota/places/kota-riverfront/":"/kota/places/"+stop+"/");
       assert.equal($("map-panel-directions").hidden,false);
       $("map-next").click();
     }

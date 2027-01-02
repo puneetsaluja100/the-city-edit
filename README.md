@@ -36,10 +36,10 @@ Plain HTML, CSS and vanilla JavaScript. There is no framework, bundler, package 
 | Pages | How they are produced | Why |
 | --- | --- | --- |
 | `index.html` | Static shell. `js/app.js` fetches `data/places/kota.json` and renders the places grid, search, filters and map pins. | One interactive page. |
-| `/place?id=<place-id>` and `/experience?id=<experience-id>` (served by the `place.html` and `experience.html` templates) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | One template serves every place or experience without a hand-written page per entry. |
-| `/kota/`, `/kota/places/`, `/kota/places/kota-riverfront/`, `/kota/places/kishore-sagar/` | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. Riverfront and Kishore Sagar are pre-rendered; Kishore Sagar retains English/Hindi switching. |
+| `/place?id=<place-id>` and `/experience?id=<experience-id>` (served by the `place.html` and `experience.html` templates) | One template each. JS reads `id` from the query string, fetches the JSON, builds the page and updates the title, meta tags and structured data at runtime. | The shared place template remains as legacy fallback; all four experiences remain JS-rendered. |
+| `/kota/`, `/kota/places/`, `/kota/places/<slug>/` (six guides) | Hand-written static HTML with clean URLs and absolute asset paths. | Fully crawlable without JavaScript. All six place guides are pre-rendered; five retain English/Hindi switching. Riverfront remains English-only. |
 
-Place-guide links, sitemap entries and canonical/OG/JSON-LD URLs use `/place?id=<place-id>` for the four remaining dynamic guides. The static guides use `/kota/places/kota-riverfront/` and `/kota/places/kishore-sagar/`. Kishore Sagar legacy `/place` and `/place.html` query aliases have dedicated redirects above the generic rule, including explicit language forwarding. The Netlify rules in `_redirects` direct legacy `/place.html` requests to `/place` with their query parameters, and the Riverfront-specific aliases (`/kota-riverfront.html` and either place route with `id=chambal-riverfront`, optionally with `lang`) to the static guide. These routes and redirects were verified on production on 1 January 2027; Riverfront query aliases may retain query parameters in the address bar, while the static canonical remains parameter-free.
+Place-guide links, sitemap entries and canonical/OG/JSON-LD URLs no longer use `/place?id=<place-id>` for the six published IDs; all six published place guides now have static canonical URLs under `/kota/places/` (Riverfront uses `kota-riverfront`). All six place guides have dedicated legacy `/place` and `/place.html` query redirects above the generic rule, including explicit language forwarding for the five bilingual guides. The Netlify rules in `_redirects` direct legacy `/place.html` requests to `/place` with their query parameters, and the Riverfront-specific aliases (`/kota-riverfront.html` and either place route with `id=chambal-riverfront`, optionally with `lang`) to the static guide. The earlier Riverfront route and redirects were verified on production on 1 January 2027; Riverfront query aliases may retain query parameters in the address bar, while the static canonical remains parameter-free.
 
 ### Data model
 
@@ -86,8 +86,11 @@ the-city-edit/
 │       ├── index.html          Places directory (static)
 │       ├── kota-riverfront/
 │       │   └── index.html      Riverfront guide (static, English only)
-│       └── kishore-sagar/
-│           └── index.html      Kishore Sagar guide (static, English/Hindi)
+│       ├── kishore-sagar/       Kishore Sagar guide (static, English/Hindi)
+│       ├── jagmandir-palace/    Jagmandir guide (static, English/Hindi)
+│       ├── garh-palace/         Garh Palace guide (static, English/Hindi)
+│       ├── seven-wonders-park/  Seven Wonders guide (static, English/Hindi)
+│       └── kota-kachori/        Kachori trail (static, English/Hindi)
 ├── css/
 │   ├── styles.css              Shared tokens, layout and homepage styles
 │   ├── place.css               Place guide and photo viewer styles
@@ -128,7 +131,7 @@ Then open <http://localhost:8000>. Serve from the repo root: the static pages un
 
 **A place**
 1. Add images under `assets/images/places/kota/<place-id>/`. Export them as real JPEGs about 2000px on the long edge (roughly 0.2 to 0.5 MB each); the gallery grid loads them directly.
-2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid, on the map (if it has `mapPosition`) and at `/place?id=<place-id>` (except the static Riverfront and Kishore Sagar guides).
+2. Add an entry to `data/places/kota.json`. It then appears in the homepage grid and map (if it has `mapPosition`). For each published guide, use the static route convention and update the JS routing surfaces, sitemap and redirects together.
 3. Optional: add long-form copy to `placeEditorial` in `js/place.js`, plus Hindi text to `placeHindi` in both `js/place.js` and `js/app.js`. Without them the page falls back to the JSON text in English.
 4. Add the URL to `sitemap.xml` and a card to `kota/places/index.html`, which is hand-maintained.
 
@@ -152,7 +155,7 @@ The site is hosted on Netlify at <https://thecityedit.netlify.app>. The reposito
 
 - **Front end is still Kota-specific.** `js/app.js`, `js/place.js` and `js/experience.js` fetch `data/places/kota.json` (and the Kota experiences) directly, and `data/cities.json` is unused. A second city needs small code changes as well as new data files.
 - **Some content is outside JSON.** Long-form place copy and Hindi text are in JS, and `placeHindi` is duplicated in two files. Homepage experience cards and the directory cards are hand-written HTML, so a new place or experience means edits in several files.
-- **Hindi is partial.** The static Riverfront guide, the directory pages and the experience pages are English only.
+- **Hindi is partial.** The static Riverfront guide, the directory pages and the experience pages are English only; the other five static place guides support Hindi.
 - **Verification is incomplete.** No place has `lastChecked` set, and only the Riverfront guide has verified visit details. "Suggest a place" is a `mailto:` placeholder rather than a form.
 
 ## Roadmap
@@ -176,7 +179,7 @@ This section is the working source of truth for future maintenance. Before propo
 | Internal discovery links | Homepage links to the Riverfront guide and Kota city guide; Riverfront links to related place guides | Partially implemented; audit the full linking graph before changing |
 | SEO foundations | Canonical/meta/social tags, structured data, `sitemap.xml`, `robots.txt`, and Google Search Console verification markup are present | Implemented; validate live indexing separately |
 | GA4 tracking | `js/analytics-config.js` and `js/analytics.js` are loaded by the homepage; custom events are documented in this README | Implemented in code; live data/consent behaviour should be checked separately |
-| English/Hindi | Homepage, Kishore Sagar and JS-rendered place template have language support | Partially implemented; static Riverfront, directory and experience pages remain English-only |
+| English/Hindi | Homepage, five static place guides and legacy JS-rendered place template have language support | Partially implemented; static Riverfront, directory and experience pages remain English-only |
 | WhatsApp sharing and directions | Homepage and Riverfront page include share/directions actions | Implemented on those pages; check other page templates separately |
 | Kota content model | Six place entries and four experience routes are described in the data model | Implemented as an initial editorial set, not yet fully fact-verified |
 | Multi-city architecture | `data/cities.json` exists, but current rendering scripts still load Kota-specific data | Not implemented |
@@ -210,11 +213,11 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 
 | ID | Work item | Current status | Next deliverable / acceptance criteria |
 | --- | --- | --- | --- |
-| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | 13 sitemap URLs inspected 1 Jan 2027; continue monitoring | Three were indexed, two discovered but not crawled, eight unknown to Google; this is a URL-inspection sample, not a full coverage report. Experience routes now render their matching canonicals in production. Reinspect the four dynamic place URLs and new Kishore Sagar canonical after deployment and recrawl. |
+| SEO-01 | Crawl and indexability audit across homepage, Kota landing pages, directory, six place guides and four experiences | 13 sitemap URLs inspected 1 Jan 2027; continue monitoring | Three were indexed, two discovered but not crawled, eight unknown to Google; this is a URL-inspection sample, not a full coverage report. Experience routes now render their matching canonicals in production. Reinspect the six static canonical place URLs after deployment and recrawl. |
 | SEO-02 | Google Search Console coverage and performance review | Needs verification | Compare indexed, excluded, discovered and crawled-not-indexed URLs with the sitemap; inspect queries/pages and date range. Separate GSC facts from hypotheses. |
 | SEO-03 | Internal-link and crawl-path audit | Partially implemented | Map links between homepage, Kota, directory, experiences and place guides; identify orphan/weakly linked pages and propose only justified links. |
 | SEO-04 | Search snippet and page-intent improvements | Needs verification | Review title, description, H1 and content intent for pages with impressions but weak/no clicks; avoid changing pages without query evidence. |
-| SEO-05 | Technical SEO and structured-data validation | Experience and place URL consistency fixes verified live on 1 Jan 2027 | Four remaining dynamic place-guide links and sitemap entries use `/place?id=...`; Kishore Sagar now has a dedicated static URL; canonical/OG and JSON-LD match the selected ID, without language parameters. Netlify aliases, rendered metadata, all four experiences plus homepage/map, city, directory and Riverfront links verified on production. Monitor Google-selected canonicals and indexing after recrawl. |
+| SEO-05 | Technical SEO and structured-data validation | Experience and place URL consistency fixes verified live on 1 Jan 2027 | All six place-guide links and sitemap entries now use static routes; canonical/OG and JSON-LD match the selected ID, without language parameters. Netlify aliases, rendered metadata, all four experiences plus homepage/map, city, directory and Riverfront links verified on production. Monitor Google-selected canonicals and indexing after recrawl. |
 | SEO-06 | Content depth and topical coverage for Kota | Needs verification | Compare each guide against search intent and editorial quality; prioritise missing useful information, original media and genuinely helpful related links. |
 | SEO-07 | Performance and mobile SEO | Needs verification | Measure representative mobile/desktop pages and Core Web Vitals where available; document bottlenecks before proposing optimisations. |
 
@@ -345,3 +348,10 @@ Status key: **Ready to audit** = evidence gathering can start; **Needs verificat
 - **Validation:** Run `node --test tests/map.test.cjs tests/kishore-sagar.test.cjs`, JS syntax and HTML/JSON-LD/sitemap checks before pushing. Source checks do not substitute for live Netlify, redirect or responsive verification. Monitor indexing/Google canonical and first impressions separately over the next weeks; no ranking guarantee.
 
 - **Production verification (2 January):** [33a5958e7e3afae0f4b0ba06ab075c0439110f4e](https://github.com/puneetsaluja100/the-city-edit/commit/33a5958e7e3afae0f4b0ba06ab075c0439110f4e) is live. All three automated tests passed, JS syntax and 13 unique sitemap routes passed, candidate commit diff was exactly 16 intended files and remote content matched local checks. Verified the live guide (1363px desktop, no horizontal overflow, existing cover loaded at 515px natural width), matching canonical/OG/JSON-LD, Hindi/English switching and localized WhatsApp, all four legacy URL variants (both paths, with and without explicit language), current directory, Riverfront related link, homepage (six map pins), Lakeside Day stop links, Hindi Jagmandir related link and sitemap. Browser did not expose a mobile viewport or verify GA4 event delivery; the existing low-resolution cover is a future original-photo opportunity. GSC inspection of the new URL immediately after release reports unknown to Google / never crawled; monitor, do not claim indexing.
+
+### 2 January 2027 — remaining four place guides, approved batch
+
+- Search Console inspected the four legacy query URLs (Jagmandir, Garh, Seven Wonders and Kota Kachori); all were unknown to Google and never crawled. The Riverfront is indexed; Kishore Sagar's new static URL was unknown at release. Migration improves independent crawlability, not a guaranteed ranking or indexation outcome.
+- All six existing destinations now have static HTML canonical routes. Preserve the five bilingual guides, original covers, editorial stories/highlights, Google Maps, localized sharing and existing `place_view` event via `js/static-place.js` for the four new pages. Kishore Sagar keeps its tested script. No other guide or experience rewrite. Add the missing static directory card for the existing Kachori Trail.
+- Added destination-specific sourced background from Rajasthan Tourism (Kota, museums/Seven Wonders, Hindi heritage walk). No new vendor recommendation, hours, prices or access claims. Kachori is explicitly an exploratory food article with WebPage schema, not a single tourist attraction.
+- Legacy query aliases for all five bilingual guides (plus existing Riverfront aliases) redirect to their clean routes including explicit languages. Update homepage atlas/grid, experience stops, city and directory links, related links, sitemap, cache versions and route regression tests. Four experience pages remain dynamic and out of this batch. Five automated tests passed (atlas, Kishore and shared static guides); all 13 unique sitemap targets and six static guide anchor/link checks passed; JavaScript and JSON syntax passed. Production verification follows separately.

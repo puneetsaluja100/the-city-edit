@@ -73,7 +73,7 @@ function shareUrl(){
   return url.href;
 }
 function placePath(id) {
-  if (id === "kishore-sagar") return "/kota/places/kishore-sagar/";
+  if (["kishore-sagar","jagmandir-palace","garh-palace","seven-wonders-park","kota-kachori"].includes(id)) return "/kota/places/" + id + "/";
   return id === "chambal-riverfront"
     ? "/kota/places/kota-riverfront/"
     : "/place?id=" + encodeURIComponent(id);
@@ -243,7 +243,7 @@ function renderPlace(place) {
       if (!relatedPlace) return;
       const card = document.createElement("a");
       card.className = "related-card";
-      card.href = placePath(relatedId) + (relatedId === "chambal-riverfront" ? "" : (relatedId === "kishore-sagar" ? "?lang=" : "&lang=") + encodeURIComponent(language));
+      card.href = placePath(relatedId) + (relatedId === "chambal-riverfront" ? "" : (placePath(relatedId).includes("?") ? "&lang=" : "?lang=") + encodeURIComponent(language));
       addText("span", "related-arrow", "↗", card);
       addText("strong", "", localPlace(relatedPlace, "name") || relatedPlace.name, card);
       addText("small", "", localPlace(relatedPlace, "area") || relatedPlace.area || "Kota", card);

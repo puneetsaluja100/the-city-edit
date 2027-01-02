@@ -23,7 +23,8 @@ test('static Kishore Sagar guide: metadata, body, route references and redirects
   const sitemap=read('sitemap.xml');
   assert.equal((sitemap.match(/<loc>/g)||[]).length,13);
   assert.ok(sitemap.includes('<loc>'+canonical+'</loc>') && !sitemap.includes('/place?id=kishore-sagar'));
-  for (const p of ['js/app.js','js/place.js','js/experience.js','kota/places/index.html','kota/places/kota-riverfront/index.html']) assert.ok(read(p).includes(route),p);
+  for (const p of ['js/app.js','js/place.js','js/experience.js']) assert.ok(read(p).includes('kishore-sagar') && read(p).includes('/kota/places/'),p);
+  for (const p of ['kota/places/index.html','kota/places/kota-riverfront/index.html']) assert.ok(read(p).includes(route),p);
   const rules=read('_redirects').trim().split('\n');
   for (const old of ['/place.html','/place']) {
     assert.ok(rules.includes(old+' id=kishore-sagar lang=:lang '+route+'?lang=:lang 301!'));
@@ -36,7 +37,7 @@ test('language switch preserves canonical, shares new URL, localizes related lin
   for(const initial of ['en','hi']){
     const text={textContent:'Lake',dataset:{hi:'झील'}};
     const img={alt:'Lake',dataset:{altHi:'झील'}};
-    const related={getAttribute:()=>'/place?id=jagmandir-palace'};
+    const related={getAttribute:()=>'/kota/places/jagmandir-palace/'};
     const share={href:''};
     const eventMap={}, events=[], replacement=[];
     const window={location:{href:canonical+'?id=kishore-sagar&lang='+initial},tceLanguage:()=>initial,tceTrack:(...args)=>events.push(args),history:{replaceState:(...args)=>replacement.push(args)}};
@@ -46,7 +47,7 @@ test('language switch preserves canonical, shares new URL, localizes related lin
     assert.equal(text.textContent,initial==='hi'?'झील':'Lake');
     assert.equal(img.alt,text.textContent);
     assert.ok(decodeURIComponent(share.href).includes(canonical+'?lang='+initial));
-    assert.equal(related.href,'/place?id=jagmandir-palace&lang='+initial);
+    assert.equal(related.href,'/kota/places/jagmandir-palace/?lang='+initial);
     assert.equal(replacement[0][2],canonical+'?lang='+initial);
     const next=initial==='hi'?'en':'hi';
     eventMap['tce-language-change']({detail:{language:next}});
